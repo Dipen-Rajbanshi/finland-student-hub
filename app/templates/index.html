@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finland Student Hub</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #003580;
+      --accent-light: #e8f0fe;
+      --accent-2: #0ea5e9;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px 96px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .desktop-nav {
+      display: none;
+      gap: 4px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .desktop-nav button {
+      border: 0;
+      background: transparent;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .desktop-nav button.active { background: var(--accent); color: #fff; }
+    @media (min-width: 760px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      .app-shell { padding-bottom: 40px; }
+    }
+    .view { display: none; animation: fadeIn .18s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .hero {
+      background: linear-gradient(135deg, #003580 0%, #0254b8 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .hero h2 { margin: 0 0 4px; font-size: 1.4rem; }
+    .hero p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
+    .pill-toggle { display: inline-flex; background: rgba(255,255,255,0.16); border-radius: 999px; padding: 3px; }
+    .pill-toggle button {
+      border: 0; background: transparent; color: #e2e8f0;
+      padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .pill-toggle button.active { background: #fff; color: var(--accent); }
+    .progress-wrap { margin-top: 18px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
+    .progress-track { height: 10px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; width: 0%; background: #38bdf8; border-radius: 999px; transition: width .25s ease; }
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .quick-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow);
+    }
+    .quick-card .q-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .quick-card strong { display: block; font-size: 0.96rem; }
+    .quick-card span { font-size: 0.82rem; color: var(--muted); }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .deadlines-grid, .services-grid, .school-grid, .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .deadline-card, .service-card, .school-card, .course-card { border-top: 4px solid var(--accent); margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .school-card.selected { border-color: var(--accent); background: var(--accent-light); }
+    .meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .stage-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .task { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; }
+    .task:first-of-type { border-top: 0; }
+    .task input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .task.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-title { font-weight: 700; font-size: 0.96rem; }
+    .task-desc { font-size: 0.88rem; color: var(--muted); margin: 3px 0; }
+    .search-box {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.95rem; margin-bottom: 12px;
+    }
+    .cat-badge {
+      display: inline-block; background: var(--accent-light); color: var(--accent);
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-sm.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-sm.saved { background: #ecfdf5; color: #047857; border-color: #10b981; }
+    .chat-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; height: calc(100vh - 210px); min-height: 420px; overflow: hidden;
+    }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--surface-2); }
+    .msg { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 0.92rem; max-width: 92%; white-space: pre-wrap; }
+    .msg.user { background: var(--accent); color: #fff; border-color: var(--accent); align-self: flex-end; }
+    .badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+    .quick-prompts { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); }
+    .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: var(--surface); }
+    .chat-form input { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 0.94rem; }
+    .chat-form button { background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font-weight: 700; cursor: pointer; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px 10px; z-index: 40;
+    }
+    .bottom-nav button {
+      border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.68rem; font-weight: 600; color: var(--muted); padding: 6px 2px; cursor: pointer;
+    }
+    .bottom-nav button .ico { font-size: 1.15rem; }
+    .bottom-nav button.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FI</div>
+        <div>
+          <h1>Finland Student Hub</h1>
+          <span>Helsinki Region ? Free MVP</span>
+        </div>
+      </div>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button data-tab="home" class="active" onclick="switchTab('home')">Home</button>
+        <button data-tab="journey" onclick="switchTab('journey')">Journey</button>
+        <button data-tab="schools" onclick="switchTab('schools')">Schools</button>
+        <button data-tab="directory" onclick="switchTab('directory')">Directory</button>
+        <button data-tab="chat" onclick="switchTab('chat')">AI Chat</button>
+      </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="tab-home" class="view active">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h2>Your Study in Finland Roadmap</h2>
+            <p>Everything from applying to settling in Helsinki ? in one place.</p>
+          </div>
+          <div class="pill-toggle">
+            <button id="btn-non-eu" type="button" onclick="setResidency('non_eu')">Non-EU/EEA</button>
+            <button id="btn-eu" type="button" onclick="setResidency('eu')">EU/EEA</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Checklist Progress</span>
+            <span id="home-progress-text">0 / 0 completed</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="home-progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card" onclick="switchTab('journey')"><div class="q-icon">???</div><strong>4-Stage Checklist</strong><span>Apply, Migri, Hoas &amp; DVV</span></button>
+        <button class="quick-card" onclick="switchTab('schools')"><div class="q-icon">??</div><strong>Universities &amp; UAS</strong><span>Research vs UAS &amp; English courses</span></button>
+        <button class="quick-card" onclick="switchTab('directory')"><div class="q-icon">??</div><strong>Service Directory</strong><span>Contacts, YTHS &amp; crisis lines</span></button>
+        <button class="quick-card" onclick="switchTab('chat')"><div class="q-icon">?</div><strong>Ask AI Assistant</strong><span>Grounded in official sources</span></button>
+      </div>
+
+      <div class="section-title"><span>Key Upcoming Deadlines (2027)</span></div>
+      <div class="deadlines-grid" id="deadlines-grid"></div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="tab-journey" class="view">
+      <div class="section-title">
+        <span>Step-by-Step Journey</span>
+        <span class="meta" id="journey-residency-label">Non-EU/EEA</span>
+      </div>
+      <div class="stage-tabs" id="stage-chips">
+        <button class="chip active" onclick="setStageFilter('all')">All Stages</button>
+        <button class="chip" onclick="setStageFilter('apply')">1. Apply</button>
+        <button class="chip" onclick="setStageFilter('immigration')">2. Immigration</button>
+        <button class="chip" onclick="setStageFilter('housing')">3. Housing</button>
+        <button class="chip" onclick="setStageFilter('after_arrival')">4. After Arrival</button>
+      </div>
+      <div id="journey-list"></div>
+    </section>
+
+    <!-- SCHOOLS (Guided 3-step selector) -->
+    <section id="tab-schools" class="view">
+      <div class="section-title">
+        <span>Step 1: Choose Institution Type</span>
+        <a href="https://opintopolku.fi/" target="_blank" rel="noopener">All 600+ on Studyinfo ?</a>
+      </div>
+      <div class="stage-tabs" id="type-chips">
+        <button class="chip active" data-type="uas" onclick="selectType('uas')">UAS (Ammattikorkeakoulu)</button>
+        <button class="chip" data-type="university" onclick="selectType('university')">Research Universities</button>
+      </div>
+
+      <div class="section-title"><span>Step 2: Select a School</span></div>
+      <div class="school-grid" id="schools-grid"></div>
+
+      <div class="section-title" style="margin-top:22px;">
+        <span id="courses-heading">Step 3: English Courses</span>
+        <span class="meta" id="shortlist-count">Shortlisted: 0 / 6 Studyinfo picks</span>
+      </div>
+      <div class="course-grid" id="courses-grid"></div>
+    </section>
+
+    <!-- DIRECTORY -->
+    <section id="tab-directory" class="view">
+      <div class="section-title"><span>Helsinki &amp; Finland Services</span></div>
+      <input id="dir-search" class="search-box" type="search" placeholder="Search Hoas, Migri, YTHS, crisis, HSL..." oninput="renderServices()" />
+      <div class="stage-tabs" id="cat-chips">
+        <button class="chip active" onclick="setCategory('all')">All</button>
+        <button class="chip" onclick="setCategory('admissions')">Admissions</button>
+        <button class="chip" onclick="setCategory('immigration')">Immigration</button>
+        <button class="chip" onclick="setCategory('housing')">Housing</button>
+        <button class="chip" onclick="setCategory('health')">Health</button>
+        <button class="chip" onclick="setCategory('transit')">Transit</button>
+        <button class="chip" onclick="setCategory('crisis')">Crisis</button>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </section>
+
+    <!-- AI CHAT -->
+    <section id="tab-chat" class="view">
+      <div class="section-title">
+        <span>AI Student Assistant</span>
+        <span class="meta" id="chat-scope-label">Scope: Non-EU/EEA</span>
+      </div>
+      <div class="chat-box">
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg">Hi! Ask me about Migri residence permit funds, DVV registration, YTHS/FSHS healthcare fees, Hoas housing, or HSL student discounts.</div>
+        </div>
+        <div class="quick-prompts">
+          <button class="chip" type="button" onclick="askPreset('How much money do I need for a Migri student permit?')">Migri funds</button>
+          <button class="chip" type="button" onclick="askPreset('How much is the YTHS/FSHS healthcare fee in 2027?')">YTHS 2027 fee</button>
+          <button class="chip" type="button" onclick="askPreset('How do I register at DVV for a personal identity code?')">DVV registration</button>
+          <button class="chip" type="button" onclick="askPreset('When should I apply for Hoas student housing?')">Hoas housing</button>
+        </div>
+        <form class="chat-form" onsubmit="sendChat(event)">
+          <input id="chat-input" type="text" placeholder="Ask a question about studying in Finland..." required />
+          <button type="submit" id="chat-send">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <button data-tab="home" class="active" onclick="switchTab('home')"><span class="ico">??</span><span>Home</span></button>
+    <button data-tab="journey" onclick="switchTab('journey')"><span class="ico">???</span><span>Journey</span></button>
+    <button data-tab="schools" onclick="switchTab('schools')"><span class="ico">??</span><span>Schools</span></button>
+    <button data-tab="directory" onclick="switchTab('directory')"><span class="ico">??</span><span>Directory</span></button>
+    <button data-tab="chat" onclick="switchTab('chat')"><span class="ico">?</span><span>AI Chat</span></button>
+  </nav>
+
+  <script>
+    const STAGE_LABELS = {
+      apply: "1. Discover & Apply",
+      immigration: "2. Immigration",
+      housing: "3. Housing & Pre-Arrival",
+      after_arrival: "4. After Arrival"
+    };
+    let residency = localStorage.getItem("fsh_residency") || "non_eu";
+    let stageFilter = "all";
+    let categoryFilter = "all";
+    let selectedType = "uas";
+    let selectedSchoolId = null;
+    let doneIds = new Set(JSON.parse(localStorage.getItem("fsh_done_items") || "[]"));
+    let shortlistIds = new Set(JSON.parse(localStorage.getItem("fsh_shortlist") || "[]"));
+    let allItems = [];
+    let allServices = [];
+    let allProgrammes = [];
+
+    function esc(s) {
+      return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+    }
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`tab-${tab}`).classList.add("active");
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function syncResidencyUI() {
+      document.getElementById("btn-non-eu").classList.toggle("active", residency === "non_eu");
+      document.getElementById("btn-eu").classList.toggle("active", residency === "eu");
+      const label = residency === "eu" ? "EU/EEA" : "Non-EU/EEA";
+      document.getElementById("journey-residency-label").textContent = label;
+      document.getElementById("chat-scope-label").textContent = `Scope: ${label}`;
+    }
+    function setResidency(val) { residency = val; localStorage.setItem("fsh_residency", val); syncResidencyUI(); loadData(); }
+    function setStageFilter(stage) {
+      stageFilter = stage;
+      const keys = ["all", "apply", "immigration", "housing", "after_arrival"];
+      document.querySelectorAll("#stage-chips .chip").forEach((c, i) => c.classList.toggle("active", keys[i] === stage));
+      renderJourney();
+    }
+    function setCategory(cat) {
+      categoryFilter = cat;
+      const keys = ["all", "admissions", "immigration", "housing", "health", "transit", "crisis"];
+      document.querySelectorAll("#cat-chips .chip").forEach((c, i) => c.classList.toggle("active", keys[i] === cat));
+      renderServices();
+    }
+    function selectType(type) {
+      selectedType = type;
+      selectedSchoolId = null;
+      document.querySelectorAll("#type-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.type === type));
+      renderSchoolsAndCourses();
+    }
+    function selectSchool(schoolId) {
+      selectedSchoolId = schoolId;
+      renderSchoolsAndCourses();
+    }
+    function toggleItem(id) {
+      doneIds.has(id) ? doneIds.delete(id) : doneIds.add(id);
+      localStorage.setItem("fsh_done_items", JSON.stringify([...doneIds]));
+      renderJourney();
+    }
+    function toggleShortlist(e, id) {
+      e.stopPropagation();
+      if (shortlistIds.has(id)) shortlistIds.delete(id);
+      else {
+        if (shortlistIds.size >= 6) {
+          alert("Studyinfo allows up to 6 joint application choices.");
+          return;
+        }
+        shortlistIds.add(id);
+      }
+      localStorage.setItem("fsh_shortlist", JSON.stringify([...shortlistIds]));
+      renderSchoolsAndCourses();
+    }
+    function renderDeadlines(deadlines) {
+      document.getElementById("deadlines-grid").innerHTML = deadlines.map(d => `
+        <div class="card deadline-card">
+          <strong>${esc(d.label)}</strong>
+          <div class="meta">${esc(d.start_date || "")}${d.end_date && d.end_date !== d.start_date ? " ? " + esc(d.end_date) : ""}</div>
+          <div class="meta"><a href="${esc(d.source_url)}" target="_blank" rel="noopener">Official source ?</a> ? Verified ${esc(d.last_verified)}</div>
+        </div>
+      `).join("");
+    }
+    function renderJourney() {
+      const total = allItems.length;
+      const done = allItems.filter(i => doneIds.has(i.id)).length;
+      document.getElementById("home-progress-text").textContent = `${done} / ${total} completed`;
+      document.getElementById("home-progress-fill").style.width = total ? `${(done / total) * 100}%` : "0%";
+      const stagesToShow = stageFilter === "all" ? Object.keys(STAGE_LABELS) : [stageFilter];
+      document.getElementById("journey-list").innerHTML = stagesToShow.map(stage => {
+        const items = allItems.filter(i => i.stage === stage);
+        const sDone = items.filter(i => doneIds.has(i.id)).length;
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>${STAGE_LABELS[stage]}</strong>
+              <span class="meta">${sDone}/${items.length} done</span>
+            </div>
+            ${items.map(item => `
+              <div class="task ${doneIds.has(item.id) ? "done" : ""}">
+                <input type="checkbox" ${doneIds.has(item.id) ? "checked" : ""} onchange="toggleItem(${item.id})" />
+                <div>
+                  <div class="task-title">${esc(item.title)}</div>
+                  <div class="task-desc">${esc(item.description)}</div>
+                  <div class="meta"><a href="${esc(item.source_url)}" target="_blank" rel="noopener">Official source ?</a> ? Verified ${esc(item.last_verified)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+    function renderSchoolsAndCourses() {
+      document.getElementById("shortlist-count").textContent = `Shortlisted: ${shortlistIds.size} / 6 Studyinfo picks`;
+      const byType = allProgrammes.filter(p => p.institution_type === selectedType);
+      const schoolMap = new Map();
+      for (const p of byType) {
+        if (!schoolMap.has(p.university_id)) {
+          schoolMap.set(p.university_id, {
+            id: p.university_id,
+            name: p.university_name,
+            city: p.city,
+            website_url: p.website_url,
+            count: 0
+          });
+        }
+        schoolMap.get(p.university_id).count += 1;
+      }
+      const schools = [...schoolMap.values()];
+      if (!selectedSchoolId && schools.length) selectedSchoolId = schools[0].id;
+
+      document.getElementById("schools-grid").innerHTML = schools.length ? schools.map(s => `
+        <div class="card school-card ${s.id === selectedSchoolId ? "selected" : ""}" style="cursor:pointer;" onclick="selectSchool(${s.id})">
+          <div>
+            <span class="cat-badge">${esc(selectedType === "uas" ? "UAS" : "Research University")} ? ${esc(s.city)}</span>
+            <div style="font-weight:700;font-size:1rem;">${esc(s.name)}</div>
+            <div class="meta">${s.count} English course(s) in catalog</div>
+          </div>
+          <div class="actions">
+            <button class="btn-sm primary" type="button" onclick="event.stopPropagation(); selectSchool(${s.id})">View Courses</button>
+            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">School Site ?</a>
+          </div>
+        </div>
+      `).join("") : `<div class="card meta">No schools found for this type.</div>`;
+
+      const activeSchool = schools.find(s => s.id === selectedSchoolId);
+      const courses = byType.filter(p => p.university_id === selectedSchoolId);
+      document.getElementById("courses-heading").textContent = activeSchool
+        ? `Step 3: English Courses at ${activeSchool.name}`
+        : "Step 3: English Courses";
+
+      document.getElementById("courses-grid").innerHTML = courses.length ? courses.map(c => {
+        const saved = shortlistIds.has(c.id);
+        return `
+          <a class="card course-card" href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:inherit;">
+            <div>
+              <span class="cat-badge">${esc(c.language)} ? ${esc(c.degree_level)}</span>
+              <div style="font-weight:700;font-size:1rem;">${esc(c.title)}</div>
+              <div class="meta">${esc(c.field)} ? ${esc(c.application_route)}</div>
+            </div>
+            <div class="actions">
+              <span class="btn-sm primary">Open Course Page ?</span>
+              <button class="btn-sm ${saved ? "saved" : ""}" type="button" onclick="toggleShortlist(event, ${c.id})">${saved ? "? Shortlisted" : "+ Shortlist"}</button>
+            </div>
+          </a>
+        `;
+      }).join("") : `<div class="card meta">Select a school above to view its English courses.</div>`;
+    }
+    function renderServices() {
+      const q = (document.getElementById("dir-search").value || "").trim().toLowerCase();
+      const filtered = allServices.filter(s => {
+        const catOk = categoryFilter === "all" || s.category === categoryFilter;
+        const qOk = !q || `${s.name} ${s.summary} ${s.category}`.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      document.getElementById("services-grid").innerHTML = filtered.length ? filtered.map(s => `
+        <div class="card service-card">
+          <div>
+            <span class="cat-badge">${esc(s.category)}</span>
+            <div style="font-weight:700;font-size:1rem;">${esc(s.name)}</div>
+            <div class="meta" style="font-size:0.86rem;margin-top:6px;">${esc(s.summary)}</div>
+          </div>
+          <div class="actions">
+            <a class="btn-sm primary" href="${esc(s.website_url)}" target="_blank" rel="noopener">Open Site ?</a>
+            ${s.phone ? `<a class="btn-sm" href="tel:${esc(s.phone)}">?? ${esc(s.phone)}</a>` : ""}
+          </div>
+        </div>
+      `).join("") : `<div class="card meta">No services match your search.</div>`;
+    }
+    function askPreset(text) {
+      document.getElementById("chat-input").value = text;
+      sendChat(new Event("submit"));
+    }
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const btn = document.getElementById("chat-send");
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById("chat-messages");
+      box.innerHTML += `<div class="msg user">${esc(q)}</div>`;
+      input.value = "";
+      btn.disabled = true;
+      box.scrollTop = box.scrollHeight;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q, residency })
+        });
+        const data = await res.json();
+        const cites = (data.citations || []).map(c =>
+          `<li><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.topic || c.source_url)}</a> (${esc(c.last_verified || "")})</li>`
+        ).join("");
+        box.innerHTML += `
+          <div class="msg">
+            <div>${esc(data.answer || data.detail || "Error")}</div>
+            <div class="meta" style="margin-top:8px;"><span class="badge">${data.cached ? "Cached" : "Live"}</span><span>${esc(data.model || "n/a")}</span></div>
+            ${cites ? `<div class="meta"><ul style="margin:6px 0 0;padding-left:18px;">${cites}</ul></div>` : ""}
+          </div>
+        `;
+      } catch {
+        box.innerHTML += `<div class="msg">Network error calling /api/chat.</div>`;
+      } finally {
+        btn.disabled = false;
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+    async function loadData() {
+      const [jRes, dRes, sRes, pRes] = await Promise.all([
+        fetch(`/api/journey?residency=${encodeURIComponent(residency)}&city=helsinki`).then(r => r.json()),
+        fetch(`/api/deadlines?residency=${encodeURIComponent(residency)}`).then(r => r.json()),
+        fetch(`/api/services?city=helsinki`).then(r => r.json()),
+        fetch(`/api/programmes`).then(r => r.json())
+      ]);
+      allItems = jRes.items || [];
+      allServices = sRes.services || [];
+      allProgrammes = pRes.programmes || [];
+      renderDeadlines(dRes.deadlines || []);
+      renderJourney();
+      renderServices();
+      renderSchoolsAndCourses();
+    }
+    syncResidencyUI();
+    loadData();
+  </script>
+</body>
+</html>

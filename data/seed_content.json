@@ -1,0 +1,415 @@
+{
+  "deadlines": [
+    {
+      "stage": "apply",
+      "label": "Spring 2027 Joint Application",
+      "start_date": "2027-01-07",
+      "end_date": "2027-01-21",
+      "residency_scope": "all",
+      "source_url": "https://opintopolku.fi/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "apply",
+      "label": "Candour ID Pre-identification Window",
+      "start_date": "2027-03-10",
+      "end_date": "2027-03-12",
+      "residency_scope": "all",
+      "source_url": "https://www.uasinfo.fi/international-uas-exam/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "apply",
+      "label": "International UAS Exam",
+      "start_date": "2027-03-23",
+      "end_date": "2027-03-23",
+      "residency_scope": "all",
+      "source_url": "https://www.uasinfo.fi/international-uas-exam/",
+      "last_verified": "2026-12-25"
+    }
+  ],
+  "checklist_items": [
+    {
+      "stage": "apply",
+      "title": "Pick up to 6 programmes on Studyinfo",
+      "description": "Compare English-taught Bachelor's and Master's degrees across Finnish universities and UAS schools.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 1,
+      "source_url": "https://opintopolku.fi/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "apply",
+      "title": "Complete Candour ID pre-identification",
+      "description": "Required before the International UAS Exam. Have your original valid passport or biometric EU/EEA ID card ready.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 2,
+      "source_url": "https://www.uasinfo.fi/international-uas-exam/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "apply",
+      "title": "Accept study place & enroll for attendance",
+      "description": "Confirm your offer in Studyinfo and register as attending so you can access Hoas housing, HSL discounts, and YTHS.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 3,
+      "source_url": "https://opintopolku.fi/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "immigration",
+      "title": "Apply for residence permit on Enter Finland",
+      "description": "Submit your acceptance letter, passport, health insurance, and 6-month bank statement proving EUR 9,600/year (EUR 800/month) plus unpaid tuition.",
+      "residency_scope": "non_eu",
+      "city_scope": "all",
+      "sort_order": 1,
+      "source_url": "https://migri.fi/en/information-for-students",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "immigration",
+      "title": "Book embassy/VFS appointment for fingerprints",
+      "description": "Verify your identity in person at a Finnish mission or VFS center shortly after submitting your Enter Finland application.",
+      "residency_scope": "non_eu",
+      "city_scope": "all",
+      "sort_order": 2,
+      "source_url": "https://migri.fi/en/information-for-students",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "immigration",
+      "title": "Register EU right of residence (if staying 3+ months)",
+      "description": "Submit your EU citizen registration on Enter Finland with your study certificate and proof of sufficient funds & health insurance.",
+      "residency_scope": "eu",
+      "city_scope": "all",
+      "sort_order": 1,
+      "source_url": "https://migri.fi/en/eu-citizen",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "housing",
+      "title": "Apply for Hoas student housing (Helsinki region)",
+      "description": "Apply as soon as you receive your admission letter. Keep your application active and updated.",
+      "residency_scope": "all",
+      "city_scope": "helsinki",
+      "sort_order": 1,
+      "source_url": "https://hoas.fi/en/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "housing",
+      "title": "Prepare deposit, home insurance & tenancy docs",
+      "description": "Most Finnish landlords require a security deposit and basic home insurance (kotivakuutus) before handing over keys.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 2,
+      "source_url": "https://hoas.fi/en/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "after_arrival",
+      "title": "Register at DVV for personal identity code",
+      "description": "Submit DVV's online request and visit in person with your passport, residence permit/entry proof, and study certificate.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 1,
+      "source_url": "https://dvv.fi/en/foreigner-registration",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "after_arrival",
+      "title": "Pay FSHS / YTHS student healthcare fee to Kela",
+      "description": "Degree students pay EUR 71.10/year (EUR 35.55/term) in 2027 to Kela unless exempt under EU/EEA/UK/Swiss social security.",
+      "residency_scope": "all",
+      "city_scope": "all",
+      "sort_order": 2,
+      "source_url": "https://www.yths.fi/en/news/2026/the-healthcare-fee-for-higher-education-students-is-eur-71-10-in-2027/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "after_arrival",
+      "title": "Activate HSL student discount & digital student ID",
+      "description": "Update your student status in the HSL app for discounted Helsinki transit.",
+      "residency_scope": "all",
+      "city_scope": "helsinki",
+      "sort_order": 3,
+      "source_url": "https://www.hsl.fi/en/tickets-and-fares/discounted-tickets",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "stage": "after_arrival",
+      "title": "Get a Helmet library card (free)",
+      "description": "Access free books, quiet study spaces, and meeting rooms across Helsinki, Espoo, and Vantaa.",
+      "residency_scope": "all",
+      "city_scope": "helsinki",
+      "sort_order": 4,
+      "source_url": "https://helmet.finna.fi/",
+      "last_verified": "2026-12-25"
+    }
+  ],
+  "services": [
+    {
+      "name": "Studyinfo (Opintopolku)",
+      "category": "admissions",
+      "summary": "Official portal for degree search, joint applications, and accepting study places in Finland.",
+      "phone": null,
+      "website_url": "https://opintopolku.fi/",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "UASinfo",
+      "category": "admissions",
+      "summary": "Official International UAS Exam instructions, Candour ID rules, and exam dates.",
+      "phone": null,
+      "website_url": "https://www.uasinfo.fi/international-uas-exam/",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "Migri (Finnish Immigration Service)",
+      "category": "immigration",
+      "summary": "Student residence permits (non-EU), EU right-of-residence registration, and Enter Finland portal.",
+      "phone": "+358295419600",
+      "website_url": "https://migri.fi/en/information-for-students",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "DVV (Digital & Population Data)",
+      "category": "immigration",
+      "summary": "Finnish personal identity code (henkilotunnus) and municipality of residence registration.",
+      "phone": "+358295536220",
+      "website_url": "https://dvv.fi/en/foreigner-registration",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "Hoas Student Housing",
+      "category": "housing",
+      "summary": "Affordable student apartments across Helsinki, Espoo, Vantaa, and Kauniainen.",
+      "phone": "+3589549900",
+      "website_url": "https://hoas.fi/en/",
+      "city_scope": "helsinki",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "YTHS / FSHS Student Health",
+      "category": "health",
+      "summary": "General, mental, and oral healthcare for higher education degree students in Finland.",
+      "phone": "+358467101073",
+      "website_url": "https://www.yths.fi/en/",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "Kela",
+      "category": "health",
+      "summary": "Collects the mandatory student healthcare fee and handles Finnish social security.",
+      "phone": "+35820692200",
+      "website_url": "https://www.kela.fi/students",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "HSL Public Transit",
+      "category": "transit",
+      "summary": "Buses, trams, metro, commuter trains, and ferries in the Helsinki region with student discounts.",
+      "phone": "+358947664000",
+      "website_url": "https://www.hsl.fi/en",
+      "city_scope": "helsinki",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "Medical Helpline (Urgent Care)",
+      "category": "crisis",
+      "summary": "Call 116 117 for urgent medical advice. For life-threatening emergencies, call 112.",
+      "phone": "116117",
+      "website_url": "https://116117.fi/",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "name": "MIELI Crisis Helpline (English)",
+      "category": "crisis",
+      "summary": "Free, confidential mental health crisis support in Finland.",
+      "phone": "+358925250116",
+      "website_url": "https://mieli.fi/en/support-and-help/crisis-helpline/",
+      "city_scope": "all",
+      "last_verified": "2026-12-25"
+    }
+  ],
+  "kb_chunks": [
+    {
+      "topic": "migri_funds",
+      "content": "Non-EU/EEA students applying for a Finnish residence permit generally need EUR 9,600 in their own bank account for studies of 1 year or longer (or EUR 800/month for shorter studies), plus tuition fees if unpaid. Bank statements typically cover the past 6 months.",
+      "source_url": "https://migri.fi/en/information-for-students",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "topic": "yths_fshs_fee",
+      "content": "Higher education degree students attending a Finnish university or UAS pay the FSHS/YTHS healthcare fee to Kela (EUR 71.10/year or EUR 35.55/term in 2027; EU/EEA/UK/Switzerland students with EHIC/GHIC social security coverage may be exempt).",
+      "source_url": "https://www.yths.fi/en/news/2026/the-healthcare-fee-for-higher-education-students-is-eur-71-10-in-2027/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "topic": "dvv_registration",
+      "content": "International students who do not yet have a Finnish personal identity code (henkilotunnus) can submit DVV's online request and visit DVV in person with passport/ID, residence permit or legal entry proof, and study certificate.",
+      "source_url": "https://dvv.fi/en/foreigner-registration",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "topic": "hoas_housing",
+      "content": "Hoas provides affordable student housing in the Helsinki metropolitan area (Helsinki, Espoo, Vantaa, Kauniainen). Apply immediately after admission and keep your application updated.",
+      "source_url": "https://hoas.fi/en/",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "topic": "hsl_discount",
+      "content": "Students residing in the HSL area who study full-time at a degree-awarding school can unlock discounted public transit tickets in the HSL mobile app.",
+      "source_url": "https://www.hsl.fi/en/tickets-and-fares/discounted-tickets",
+      "last_verified": "2026-12-25"
+    }
+  ],
+  "universities": [
+    {
+      "id": 1,
+      "name": "Haaga-Helia University of Applied Sciences",
+      "short_name": "Haaga-Helia",
+      "institution_type": "uas",
+      "city": "helsinki",
+      "website_url": "https://www.haaga-helia.fi/en",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": 2,
+      "name": "Metropolia University of Applied Sciences",
+      "short_name": "Metropolia",
+      "institution_type": "uas",
+      "city": "helsinki",
+      "website_url": "https://www.metropolia.fi/en",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": 3,
+      "name": "Arcada University of Applied Sciences",
+      "short_name": "Arcada",
+      "institution_type": "uas",
+      "city": "helsinki",
+      "website_url": "https://www.arcada.fi/en",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": 4,
+      "name": "University of Helsinki",
+      "short_name": "UH",
+      "institution_type": "university",
+      "city": "helsinki",
+      "website_url": "https://www.helsinki.fi/en",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": 5,
+      "name": "Aalto University",
+      "short_name": "Aalto",
+      "institution_type": "university",
+      "city": "espoo",
+      "website_url": "https://www.aalto.fi/en",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "id": 6,
+      "name": "Tampere University",
+      "short_name": "TUNI",
+      "institution_type": "university",
+      "city": "tampere",
+      "website_url": "https://www.tuni.fi/en",
+      "last_verified": "2026-12-25"
+    }
+  ],
+  "programmes": [
+    {
+      "university_id": 1,
+      "title": "Business Information Technology (Bachelor)",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "ICT & Business",
+      "application_route": "Joint Application",
+      "source_url": "https://www.haaga-helia.fi/en/education/bachelors-degree-programmes",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 1,
+      "title": "International Business (Bachelor)",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "Business",
+      "application_route": "Joint Application",
+      "source_url": "https://www.haaga-helia.fi/en/education/bachelors-degree-programmes",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 2,
+      "title": "Information Technology (Bachelor)",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "Engineering & ICT",
+      "application_route": "Joint Application",
+      "source_url": "https://www.metropolia.fi/en/academics/bachelors-degrees",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 2,
+      "title": "Smart Systems (Bachelor)",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "Engineering",
+      "application_route": "Joint Application",
+      "source_url": "https://www.metropolia.fi/en/academics/bachelors-degrees",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 3,
+      "title": "International Business (Bachelor)",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "Business",
+      "application_route": "Joint Application",
+      "source_url": "https://www.arcada.fi/en/education/degree-programmes",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 4,
+      "title": "Bachelor's Programme in Science",
+      "degree_level": "bachelor",
+      "language": "English",
+      "field": "Sciences & Data",
+      "application_route": "Joint Application",
+      "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 5,
+      "title": "Computer, Communication and Information Sciences (Master)",
+      "degree_level": "master",
+      "language": "English",
+      "field": "Tech & AI",
+      "application_route": "Separate Application",
+      "source_url": "https://www.aalto.fi/en/study-options",
+      "last_verified": "2026-12-25"
+    },
+    {
+      "university_id": 6,
+      "title": "Computing Sciences / Electrical Engineering (Master)",
+      "degree_level": "master",
+      "language": "English",
+      "field": "Engineering & ICT",
+      "application_route": "Joint / Separate",
+      "source_url": "https://www.tuni.fi/en/study-with-us/programmes",
+      "last_verified": "2026-12-25"
+    }
+  ]
+}

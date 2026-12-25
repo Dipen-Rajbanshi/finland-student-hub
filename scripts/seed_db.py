@@ -1,0 +1,128 @@
+import json
+import sqlite3
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / "data" / "app.db"
+SEED_PATH = BASE_DIR / "data" / "seed_content.json"
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS checklist_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    stage TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    residency_scope TEXT DEFAULT 'all',
+    city_scope TEXT DEFAULT 'all',
+    sort_order INTEGER NOT NULL,
+    source_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS deadlines (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    stage TEXT NOT NULL,
+    label TEXT NOT NULL,
+    start_date TEXT,
+    end_date TEXT,
+    residency_scope TEXT DEFAULT 'all',
+    source_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS services (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    phone TEXT,
+    website_url TEXT NOT NULL,
+    city_scope TEXT DEFAULT 'all',
+    last_verified TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS kb_chunks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    topic TEXT NOT NULL,
+    content TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS chat_cache (
+    question_hash TEXT PRIMARY KEY,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    citations_json TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS universities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    short_name TEXT NOT NULL,
+    institution_type TEXT NOT NULL,
+    city TEXT NOT NULL,
+    website_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS programmes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    university_id INTEGER NOT NULL REFERENCES universities(id),
+    title TEXT NOT NULL,
+    degree_level TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'English',
+    field TEXT NOT NULL,
+    application_route TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
+"""
+
+
+def seed() -> None:
+    if not SEED_PATH.exists():
+        raise FileNotFoundError(f"Missing seed file: {SEED_PATH}")
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.loads(SEED_PATH.read_text(encoding="utf-8-sig"))
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.executescript(SCHEMA_SQL)
+        for tbl in ["programmes", "universities", "checklist_items", "deadlines", "services", "kb_chunks"]:
+            conn.execute(f"DELETE FROM {tbl}")
+        for item in payload.get("checklist_items", []):
+            conn.execute(
+                "INSERT INTO checklist_items (stage, title, description, residency_scope, city_scope, sort_order, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (item["stage"], item["title"], item["description"], item.get("residency_scope", "all"), item.get("city_scope", "all"), item["sort_order"], item["source_url"], item["last_verified"]),
+            )
+        for d in payload.get("deadlines", []):
+            conn.execute(
+                "INSERT INTO deadlines (stage, label, start_date, end_date, residency_scope, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (d["stage"], d["label"], d.get("start_date"), d.get("end_date"), d.get("residency_scope", "all"), d["source_url"], d["last_verified"]),
+            )
+        for s in payload.get("services", []):
+            conn.execute(
+                "INSERT INTO services (name, category, summary, phone, website_url, city_scope, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (s["name"], s["category"], s["summary"], s.get("phone"), s["website_url"], s.get("city_scope", "all"), s["last_verified"]),
+            )
+        for c in payload.get("kb_chunks", []):
+            conn.execute(
+                "INSERT INTO kb_chunks (topic, content, source_url, last_verified) VALUES (?, ?, ?, ?)",
+                (c["topic"], c["content"], c["source_url"], c["last_verified"]),
+            )
+        for u in payload.get("universities", []):
+            conn.execute(
+                "INSERT INTO universities (id, name, short_name, institution_type, city, website_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (u["id"], u["name"], u["short_name"], u["institution_type"], u["city"], u["website_url"], u["last_verified"]),
+            )
+        for p in payload.get("programmes", []):
+            conn.execute(
+                "INSERT INTO programmes (university_id, title, degree_level, language, field, application_route, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (p["university_id"], p["title"], p["degree_level"], p.get("language", "English"), p["field"], p["application_route"], p["source_url"], p["last_verified"]),
+            )
+        conn.commit()
+    print(f"Seeded {DB_PATH}")
+
+
+if __name__ == "__main__":
+    seed()
