@@ -6,6 +6,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "app.db"
 SEED_PATH = BASE_DIR / "data" / "seed_content.json"
 
+# Child tables first so deletes are safe when foreign keys are enforced.
+CONTENT_TABLES = (
+    "programmes",
+    "universities",
+    "checklist_items",
+    "deadlines",
+    "services",
+    "kb_chunks",
+)
+
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS checklist_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -81,47 +91,64 @@ CREATE TABLE IF NOT EXISTS programmes (
 """
 
 
-def seed() -> None:
-    if not SEED_PATH.exists():
-        raise FileNotFoundError(f"Missing seed file: {SEED_PATH}")
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.loads(SEED_PATH.read_text(encoding="utf-8-sig"))
-    with sqlite3.connect(DB_PATH) as conn:
+def seed(db_path: Path = DB_PATH, seed_path: Path = SEED_PATH) -> None:
+    """Rebuild all content tables from seed_path in one transaction.
+
+    chat_cache is deliberately preserved. Cached answers are keyed by a
+    fingerprint of kb_chunks, so entries tied to old content stop matching and
+    entries for unchanged content stay valid.
+    """
+    if not seed_path.exists():
+        raise FileNotFoundError(f"Missing seed file: {seed_path}")
+    payload = json.loads(seed_path.read_text(encoding="utf-8-sig"))
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(SCHEMA_SQL)
-        for tbl in ["programmes", "universities", "checklist_items", "deadlines", "services", "kb_chunks"]:
-            conn.execute(f"DELETE FROM {tbl}")
-        for item in payload.get("checklist_items", []):
-            conn.execute(
-                "INSERT INTO checklist_items (stage, title, description, residency_scope, city_scope, sort_order, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                (item["stage"], item["title"], item["description"], item.get("residency_scope", "all"), item.get("city_scope", "all"), item["sort_order"], item["source_url"], item["last_verified"]),
-            )
-        for d in payload.get("deadlines", []):
-            conn.execute(
-                "INSERT INTO deadlines (stage, label, start_date, end_date, residency_scope, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (d["stage"], d["label"], d.get("start_date"), d.get("end_date"), d.get("residency_scope", "all"), d["source_url"], d["last_verified"]),
-            )
-        for s in payload.get("services", []):
-            conn.execute(
-                "INSERT INTO services (name, category, summary, phone, website_url, city_scope, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (s["name"], s["category"], s["summary"], s.get("phone"), s["website_url"], s.get("city_scope", "all"), s["last_verified"]),
-            )
-        for c in payload.get("kb_chunks", []):
-            conn.execute(
-                "INSERT INTO kb_chunks (topic, content, source_url, last_verified) VALUES (?, ?, ?, ?)",
-                (c["topic"], c["content"], c["source_url"], c["last_verified"]),
-            )
-        for u in payload.get("universities", []):
-            conn.execute(
-                "INSERT INTO universities (id, name, short_name, institution_type, city, website_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (u["id"], u["name"], u["short_name"], u["institution_type"], u["city"], u["website_url"], u["last_verified"]),
-            )
-        for p in payload.get("programmes", []):
-            conn.execute(
-                "INSERT INTO programmes (university_id, title, degree_level, language, field, application_route, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                (p["university_id"], p["title"], p["degree_level"], p.get("language", "English"), p["field"], p["application_route"], p["source_url"], p["last_verified"]),
-            )
-        conn.commit()
-    print(f"Seeded {DB_PATH}")
+
+        # The connection context manager commits on success and rolls back on error.
+        with conn:
+            for tbl in CONTENT_TABLES:
+                conn.execute(f'DELETE FROM "{tbl}"')
+            # Restart AUTOINCREMENT counters so every seed produces the same IDs.
+            placeholders = ", ".join("?" for _ in CONTENT_TABLES)
+            conn.execute(f"DELETE FROM sqlite_sequence WHERE name IN ({placeholders})", CONTENT_TABLES)
+
+            for item in payload.get("checklist_items", []):
+                conn.execute(
+                    "INSERT INTO checklist_items (stage, title, description, residency_scope, city_scope, sort_order, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (item["stage"], item["title"], item["description"], item.get("residency_scope", "all"), item.get("city_scope", "all"), item["sort_order"], item["source_url"], item["last_verified"]),
+                )
+            for d in payload.get("deadlines", []):
+                conn.execute(
+                    "INSERT INTO deadlines (stage, label, start_date, end_date, residency_scope, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (d["stage"], d["label"], d.get("start_date"), d.get("end_date"), d.get("residency_scope", "all"), d["source_url"], d["last_verified"]),
+                )
+            for s in payload.get("services", []):
+                conn.execute(
+                    "INSERT INTO services (name, category, summary, phone, website_url, city_scope, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (s["name"], s["category"], s["summary"], s.get("phone"), s["website_url"], s.get("city_scope", "all"), s["last_verified"]),
+                )
+            for c in payload.get("kb_chunks", []):
+                conn.execute(
+                    "INSERT INTO kb_chunks (topic, content, source_url, last_verified) VALUES (?, ?, ?, ?)",
+                    (c["topic"], c["content"], c["source_url"], c["last_verified"]),
+                )
+            for u in payload.get("universities", []):
+                conn.execute(
+                    "INSERT INTO universities (id, name, short_name, institution_type, city, website_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (u["id"], u["name"], u["short_name"], u["institution_type"], u["city"], u["website_url"], u["last_verified"]),
+                )
+            for p in payload.get("programmes", []):
+                conn.execute(
+                    "INSERT INTO programmes (university_id, title, degree_level, language, field, application_route, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (p["university_id"], p["title"], p["degree_level"], p.get("language", "English"), p["field"], p["application_route"], p["source_url"], p["last_verified"]),
+                )
+    finally:
+        conn.close()
+    print(f"Seeded {db_path}")
 
 
 if __name__ == "__main__":
