@@ -178,7 +178,7 @@
         <div class="logo">FI</div>
         <div>
           <h1>Finland Student Hub</h1>
-          <span>Helsinki Region ? Free MVP</span>
+          <span>Helsinki Region &middot; Free MVP</span>
         </div>
       </div>
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -196,7 +196,7 @@
         <div class="hero-top">
           <div>
             <h2>Your Study in Finland Roadmap</h2>
-            <p>Everything from applying to settling in Helsinki ? in one place.</p>
+            <p>Everything from applying to settling in Helsinki &mdash; in one place.</p>
           </div>
           <div class="pill-toggle">
             <button id="btn-non-eu" type="button" onclick="setResidency('non_eu')">Non-EU/EEA</button>
@@ -213,10 +213,10 @@
       </div>
 
       <div class="quick-grid">
-        <button class="quick-card" onclick="switchTab('journey')"><div class="q-icon">???</div><strong>4-Stage Checklist</strong><span>Apply, Migri, Hoas &amp; DVV</span></button>
-        <button class="quick-card" onclick="switchTab('schools')"><div class="q-icon">??</div><strong>Universities &amp; UAS</strong><span>Research vs UAS &amp; English courses</span></button>
-        <button class="quick-card" onclick="switchTab('directory')"><div class="q-icon">??</div><strong>Service Directory</strong><span>Contacts, YTHS &amp; crisis lines</span></button>
-        <button class="quick-card" onclick="switchTab('chat')"><div class="q-icon">?</div><strong>Ask AI Assistant</strong><span>Grounded in official sources</span></button>
+        <button class="quick-card" onclick="switchTab('journey')"><div class="q-icon">&#128203;</div><strong>4-Stage Checklist</strong><span>Apply, Migri, Hoas &amp; DVV</span></button>
+        <button class="quick-card" onclick="switchTab('schools')"><div class="q-icon">&#127891;</div><strong>Universities &amp; UAS</strong><span>Research vs UAS &amp; English courses</span></button>
+        <button class="quick-card" onclick="switchTab('directory')"><div class="q-icon">&#128222;</div><strong>Service Directory</strong><span>Contacts, YTHS &amp; crisis lines</span></button>
+        <button class="quick-card" onclick="switchTab('chat')"><div class="q-icon">&#10024;</div><strong>Ask AI Assistant</strong><span>Grounded in official sources</span></button>
       </div>
 
       <div class="section-title"><span>Key Upcoming Deadlines (2027)</span></div>
@@ -243,7 +243,7 @@
     <section id="tab-schools" class="view">
       <div class="section-title">
         <span>Step 1: Choose Institution Type</span>
-        <a href="https://opintopolku.fi/" target="_blank" rel="noopener">All 600+ on Studyinfo ?</a>
+        <a href="https://opintopolku.fi/" target="_blank" rel="noopener">All 600+ on Studyinfo &rarr;</a>
       </div>
       <div class="stage-tabs" id="type-chips">
         <button class="chip active" data-type="uas" onclick="selectType('uas')">UAS (Ammattikorkeakoulu)</button>
@@ -301,11 +301,11 @@
   </div>
 
   <nav class="bottom-nav" aria-label="Bottom navigation">
-    <button data-tab="home" class="active" onclick="switchTab('home')"><span class="ico">??</span><span>Home</span></button>
-    <button data-tab="journey" onclick="switchTab('journey')"><span class="ico">???</span><span>Journey</span></button>
-    <button data-tab="schools" onclick="switchTab('schools')"><span class="ico">??</span><span>Schools</span></button>
-    <button data-tab="directory" onclick="switchTab('directory')"><span class="ico">??</span><span>Directory</span></button>
-    <button data-tab="chat" onclick="switchTab('chat')"><span class="ico">?</span><span>AI Chat</span></button>
+    <button data-tab="home" class="active" onclick="switchTab('home')"><span class="ico">&#127968;</span><span>Home</span></button>
+    <button data-tab="journey" onclick="switchTab('journey')"><span class="ico">&#129517;</span><span>Journey</span></button>
+    <button data-tab="schools" onclick="switchTab('schools')"><span class="ico">&#127891;</span><span>Schools</span></button>
+    <button data-tab="directory" onclick="switchTab('directory')"><span class="ico">&#128222;</span><span>Directory</span></button>
+    <button data-tab="chat" onclick="switchTab('chat')"><span class="ico">&#128172;</span><span>AI Chat</span></button>
   </nav>
 
   <script>
@@ -315,13 +315,28 @@
       housing: "3. Housing & Pre-Arrival",
       after_arrival: "4. After Arrival"
     };
-    let residency = localStorage.getItem("fsh_residency") || "non_eu";
+    function readStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function writeStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch { /* Storage unavailable: keep state in memory only. */ }
+    }
+    function loadIdSet(key) {
+      try {
+        const parsed = JSON.parse(readStorage(key) || "[]");
+        if (!Array.isArray(parsed)) return new Set();
+        return new Set(parsed.filter(id => Number.isInteger(id) && id > 0));
+      } catch {
+        return new Set();
+      }
+    }
+    let residency = readStorage("fsh_residency") === "eu" ? "eu" : "non_eu";
     let stageFilter = "all";
     let categoryFilter = "all";
     let selectedType = "uas";
     let selectedSchoolId = null;
-    let doneIds = new Set(JSON.parse(localStorage.getItem("fsh_done_items") || "[]"));
-    let shortlistIds = new Set(JSON.parse(localStorage.getItem("fsh_shortlist") || "[]"));
+    let doneIds = loadIdSet("fsh_done_items");
+    let shortlistIds = loadIdSet("fsh_shortlist");
     let allItems = [];
     let allServices = [];
     let allProgrammes = [];
@@ -342,7 +357,7 @@
       document.getElementById("journey-residency-label").textContent = label;
       document.getElementById("chat-scope-label").textContent = `Scope: ${label}`;
     }
-    function setResidency(val) { residency = val; localStorage.setItem("fsh_residency", val); syncResidencyUI(); loadData(); }
+    function setResidency(val) { residency = val; writeStorage("fsh_residency", val); syncResidencyUI(); loadData(); }
     function setStageFilter(stage) {
       stageFilter = stage;
       const keys = ["all", "apply", "immigration", "housing", "after_arrival"];
@@ -367,7 +382,7 @@
     }
     function toggleItem(id) {
       doneIds.has(id) ? doneIds.delete(id) : doneIds.add(id);
-      localStorage.setItem("fsh_done_items", JSON.stringify([...doneIds]));
+      writeStorage("fsh_done_items", JSON.stringify([...doneIds]));
       renderJourney();
     }
     function toggleShortlist(e, id) {
@@ -380,15 +395,15 @@
         }
         shortlistIds.add(id);
       }
-      localStorage.setItem("fsh_shortlist", JSON.stringify([...shortlistIds]));
+      writeStorage("fsh_shortlist", JSON.stringify([...shortlistIds]));
       renderSchoolsAndCourses();
     }
     function renderDeadlines(deadlines) {
       document.getElementById("deadlines-grid").innerHTML = deadlines.map(d => `
         <div class="card deadline-card">
           <strong>${esc(d.label)}</strong>
-          <div class="meta">${esc(d.start_date || "")}${d.end_date && d.end_date !== d.start_date ? " ? " + esc(d.end_date) : ""}</div>
-          <div class="meta"><a href="${esc(d.source_url)}" target="_blank" rel="noopener">Official source ?</a> ? Verified ${esc(d.last_verified)}</div>
+          <div class="meta">${esc(d.start_date || "")}${d.end_date && d.end_date !== d.start_date ? " &ndash; " + esc(d.end_date) : ""}</div>
+          <div class="meta"><a href="${esc(d.source_url)}" target="_blank" rel="noopener">Official source &rarr;</a> &middot; Verified ${esc(d.last_verified)}</div>
         </div>
       `).join("");
     }
@@ -413,7 +428,7 @@
                 <div>
                   <div class="task-title">${esc(item.title)}</div>
                   <div class="task-desc">${esc(item.description)}</div>
-                  <div class="meta"><a href="${esc(item.source_url)}" target="_blank" rel="noopener">Official source ?</a> ? Verified ${esc(item.last_verified)}</div>
+                  <div class="meta"><a href="${esc(item.source_url)}" target="_blank" rel="noopener">Official source &rarr;</a> &middot; Verified ${esc(item.last_verified)}</div>
                 </div>
               </div>
             `).join("")}
@@ -443,13 +458,13 @@
       document.getElementById("schools-grid").innerHTML = schools.length ? schools.map(s => `
         <div class="card school-card ${s.id === selectedSchoolId ? "selected" : ""}" style="cursor:pointer;" onclick="selectSchool(${s.id})">
           <div>
-            <span class="cat-badge">${esc(selectedType === "uas" ? "UAS" : "Research University")} ? ${esc(s.city)}</span>
+            <span class="cat-badge">${esc(selectedType === "uas" ? "UAS" : "Research University")} &middot; ${esc(s.city)}</span>
             <div style="font-weight:700;font-size:1rem;">${esc(s.name)}</div>
             <div class="meta">${s.count} English course(s) in catalog</div>
           </div>
           <div class="actions">
             <button class="btn-sm primary" type="button" onclick="event.stopPropagation(); selectSchool(${s.id})">View Courses</button>
-            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">School Site ?</a>
+            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">School Site &rarr;</a>
           </div>
         </div>
       `).join("") : `<div class="card meta">No schools found for this type.</div>`;
@@ -465,13 +480,13 @@
         return `
           <a class="card course-card" href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:inherit;">
             <div>
-              <span class="cat-badge">${esc(c.language)} ? ${esc(c.degree_level)}</span>
+              <span class="cat-badge">${esc(c.language)} &middot; ${esc(c.degree_level)}</span>
               <div style="font-weight:700;font-size:1rem;">${esc(c.title)}</div>
-              <div class="meta">${esc(c.field)} ? ${esc(c.application_route)}</div>
+              <div class="meta">${esc(c.field)} &middot; ${esc(c.application_route)}</div>
             </div>
             <div class="actions">
-              <span class="btn-sm primary">Open Course Page ?</span>
-              <button class="btn-sm ${saved ? "saved" : ""}" type="button" onclick="toggleShortlist(event, ${c.id})">${saved ? "? Shortlisted" : "+ Shortlist"}</button>
+              <span class="btn-sm primary">Open Course Page &rarr;</span>
+              <button class="btn-sm ${saved ? "saved" : ""}" type="button" onclick="toggleShortlist(event, ${c.id})">${saved ? "&#10003; Shortlisted" : "+ Shortlist"}</button>
             </div>
           </a>
         `;
@@ -492,8 +507,8 @@
             <div class="meta" style="font-size:0.86rem;margin-top:6px;">${esc(s.summary)}</div>
           </div>
           <div class="actions">
-            <a class="btn-sm primary" href="${esc(s.website_url)}" target="_blank" rel="noopener">Open Site ?</a>
-            ${s.phone ? `<a class="btn-sm" href="tel:${esc(s.phone)}">?? ${esc(s.phone)}</a>` : ""}
+            <a class="btn-sm primary" href="${esc(s.website_url)}" target="_blank" rel="noopener">Open Site &rarr;</a>
+            ${s.phone ? `<a class="btn-sm" href="tel:${esc(s.phone)}">&#9742; ${esc(s.phone)}</a>` : ""}
           </div>
         </div>
       `).join("") : `<div class="card meta">No services match your search.</div>`;
