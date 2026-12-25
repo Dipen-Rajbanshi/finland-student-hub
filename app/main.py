@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 import sqlite3
 from fastapi import FastAPI, Query, Request
@@ -14,10 +16,16 @@ app = FastAPI(title="Finland Student Hub MVP")
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
 
 
-def get_conn():
+@contextmanager
+def get_conn() -> Iterator[sqlite3.Connection]:
+    """Yield a connection that commits on success, rolls back on error and always closes."""
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 class ChatRequest(BaseModel):
@@ -41,7 +49,13 @@ def get_journey(
             SELECT * FROM checklist_items
             WHERE residency_scope IN ('all', ?)
               AND city_scope IN ('all', ?)
-            ORDER BY stage, sort_order
+            ORDER BY CASE stage
+                WHEN 'apply' THEN 1
+                WHEN 'immigration' THEN 2
+                WHEN 'housing' THEN 3
+                WHEN 'after_arrival' THEN 4
+                ELSE 5
+            END, sort_order
             """,
             (residency, city),
         ).fetchall()
