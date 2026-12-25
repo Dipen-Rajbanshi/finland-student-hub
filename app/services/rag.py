@@ -1,16 +1,18 @@
-﻿import hashlib
+import hashlib
+import http.client
 import json
 import os
 import re
 import sqlite3
-import urllib.error
 import urllib.request
-from pathlib import Path
 from typing import Any
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "45"))
+
+# Bump this whenever the cache-key format changes so older rows stop matching.
+CACHE_SCHEMA_VERSION = "v2"
 
 SYSTEM_PROMPT = """You are the Finland Student Hub assistant.
 Answer ONLY using the provided CONTEXT chunks.
@@ -21,14 +23,38 @@ Rules:
 """
 
 
-def _normalize_question(question: str, residency: str) -> str:
+def _normalize_question(question: str, residency: str, namespace: str) -> str:
     cleaned = re.sub(r"\s+", " ", question.strip().lower())
-    return f"{residency}|{OLLAMA_MODEL}|{cleaned}"
+    return f"{CACHE_SCHEMA_VERSION}|{residency}|{OLLAMA_MODEL}|{namespace}|{cleaned}"
 
 
-def _question_hash(question: str, residency: str) -> str:
-    key = _normalize_question(question, residency).encode("utf-8")
+def _question_hash(question: str, residency: str, namespace: str) -> str:
+    key = _normalize_question(question, residency, namespace).encode("utf-8")
     return hashlib.sha256(key).hexdigest()
+
+
+def _knowledge_fingerprint(conn: sqlite3.Connection) -> str:
+    """Hash the current knowledge-base rows so edited notes invalidate cached answers."""
+    rows = conn.execute(
+        "SELECT id, topic, content, source_url, last_verified FROM kb_chunks ORDER BY id"
+    ).fetchall()
+    digest = hashlib.sha256()
+    for row in rows:
+        record = json.dumps(list(row), ensure_ascii=False, separators=(",", ":"))
+        digest.update(record.encode("utf-8"))
+        digest.update(b"\n")
+    return digest.hexdigest()
+
+
+def _cache_namespace(conn: sqlite3.Connection) -> str:
+    """Combined fingerprint of the cache format, system prompt and knowledge base."""
+    digest = hashlib.sha256()
+    digest.update(CACHE_SCHEMA_VERSION.encode("utf-8"))
+    digest.update(b"\0")
+    digest.update(SYSTEM_PROMPT.encode("utf-8"))
+    digest.update(b"\0")
+    digest.update(_knowledge_fingerprint(conn).encode("ascii"))
+    return digest.hexdigest()
 
 
 def retrieve_chunks(conn: sqlite3.Connection, question: str, limit: int = 4) -> list[dict[str, Any]]:
@@ -79,13 +105,18 @@ def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) ->
     try:
         with urllib.request.urlopen(req, timeout=OLLAMA_TIMEOUT) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            return (data.get("message") or {}).get("content", "").strip() or None
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            message = data.get("message") if isinstance(data, dict) else None
+            if not isinstance(message, dict):
+                return None
+            content = message.get("content")
+            return content.strip() if isinstance(content, str) and content.strip() else None
+    except (OSError, TimeoutError, ValueError, http.client.HTTPException):
         return None
 
 
 def answer_question(conn: sqlite3.Connection, question: str, residency: str = "non_eu") -> dict[str, Any]:
-    q_hash = _question_hash(question, residency)
+    namespace = _cache_namespace(conn)
+    q_hash = _question_hash(question, residency, namespace)
 
     cached = conn.execute(
         "SELECT question, answer, citations_json, created_at FROM chat_cache WHERE question_hash = ?",
@@ -114,6 +145,16 @@ def answer_question(conn: sqlite3.Connection, question: str, residency: str = "n
     if llm_answer:
         answer = llm_answer
         engine = OLLAMA_MODEL
+        # Only genuine model answers are cached. Fallback output is cheap to
+        # rebuild and would otherwise pin the assistant to degraded replies.
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO chat_cache (question_hash, question, answer, citations_json)
+            VALUES (?, ?, ?, ?)
+            """,
+            (q_hash, question, answer, json.dumps(citations)),
+        )
+        conn.commit()
     else:
         bullets = "\n".join(
             f"- {c['content']} (Source: {c['source_url']}, verified {c['last_verified']})"
@@ -124,15 +165,6 @@ def answer_question(conn: sqlite3.Connection, question: str, residency: str = "n
             + bullets
         )
         engine = "fallback-kb"
-
-    conn.execute(
-        """
-        INSERT OR REPLACE INTO chat_cache (question_hash, question, answer, citations_json)
-        VALUES (?, ?, ?, ?)
-        """,
-        (q_hash, question, answer, json.dumps(citations)),
-    )
-    conn.commit()
 
     return {
         "question": question,
