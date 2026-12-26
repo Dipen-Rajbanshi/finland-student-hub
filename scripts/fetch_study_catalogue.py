@@ -164,6 +164,26 @@ def html_to_text(fragment: str | None) -> str:
     return " ".join(line for line in lines if line)
 
 
+def html_to_blocks(fragment: str | None) -> list[str]:
+    """Convert an API HTML fragment into readable plain-text paragraphs/lines.
+
+    Unlike html_to_text (used for compact summaries), this preserves paragraph,
+    heading and list-item boundaries for the programme detail view.
+    """
+    if not fragment:
+        return []
+    text = re.sub(r"<li\b[^>]*>", "\n\u2022 ", fragment, flags=re.IGNORECASE)
+    text = _BLOCK_TAG_RE.sub("\n", text)
+    text = _ANY_TAG_RE.sub(" ", text)
+    text = html.unescape(text).replace("\xa0", " ").replace("\u00ad", "")
+    blocks = []
+    for line in text.splitlines():
+        cleaned = re.sub(r"\s+", " ", line).strip()
+        if cleaned and cleaned not in ("\u2022", "."):
+            blocks.append(cleaned)
+    return blocks
+
+
 def summarize_description(fragment: str | None, max_length: int = DESCRIPTION_MAX_LENGTH) -> str:
     """Return a concise plain-text summary, preferring a complete sentence."""
     text = html_to_text(fragment)
@@ -234,6 +254,111 @@ def build_description(
         "Visit the official Studyinfo page for the curriculum, admission requirements and application dates."
     )
     return summarize_description(fallback)
+
+
+def _english_names(items: Any) -> list[str]:
+    """Extract unique English names from a Konfo code-list such as opetustapa."""
+    names: list[str] = []
+    for item in items or []:
+        name = ((item.get("nimi") or {}).get("en") or "").strip()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def build_details(
+    detail: dict[str, Any],
+    parent_hit: dict[str, Any],
+    title: str,
+    degree_level: str,
+    institution_name: str,
+) -> dict[str, Any]:
+    """Build the structured detail payload stored for the programme dialog.
+
+    Everything is extracted from the official English fields of the Studyinfo
+    record. Finnish/Swedish-only prose is never shown in this English catalogue.
+    """
+    meta = detail.get("metadata") or {}
+    opetus = meta.get("opetus") or {}
+    goals_blocks = html_to_blocks((meta.get("osaamistavoitteet") or {}).get("en"))
+    parent_blocks = html_to_blocks((parent_hit.get("kuvaus") or {}).get("en"))
+    extra_sections: list[dict[str, Any]] = []
+    for item in opetus.get("lisatiedot") or []:
+        title_text = (((item.get("otsikko") or {}).get("nimi") or {}).get("en") or "Further information").strip()
+        blocks = html_to_blocks((item.get("teksti") or {}).get("en"))
+        if blocks:
+            extra_sections.append({"title": title_text, "paragraphs": blocks})
+
+    def total(blocks: list[str]) -> int:
+        return len(" ".join(blocks))
+
+    overview: list[str] = []
+    overview_source = ""
+    learning_outcomes: list[str] = []
+    candidates = [
+        ("overview", html_to_blocks((meta.get("kuvaus") or {}).get("en"))),
+        ("goals", goals_blocks),
+        ("parent", parent_blocks),
+    ]
+    for source, blocks in candidates:
+        if total(blocks) >= MIN_SOURCE_TEXT:
+            overview, overview_source = blocks, source
+            break
+    for section in extra_sections:
+        if overview:
+            break
+        if total(section["paragraphs"]) >= MIN_SOURCE_TEXT:
+            overview, overview_source = section["paragraphs"], "section:" + section["title"]
+            break
+    override = DESCRIPTION_OVERRIDES.get(str(detail.get("oid", "")))
+    if not overview and override:
+        overview, overview_source = [override], "override"
+    if not overview:
+        fallback = (
+            f"English-taught {DEGREE_LABELS.get(degree_level, 'degree')} programme at {institution_name}. "
+            "Visit the official Studyinfo page for the curriculum, admission requirements and application dates."
+        )
+        overview, overview_source = [fallback], "fallback"
+    if overview_source == "overview" and total(goals_blocks) >= MIN_SOURCE_TEXT:
+        learning_outcomes = goals_blocks
+
+    sections = [
+        section for section in extra_sections
+        if overview_source != "section:" + section["title"]
+    ]
+    tuition = html_to_blocks((opetus.get("maksullisuusKuvaus") or {}).get("en"))
+    scholarships = html_to_blocks((((opetus.get("apuraha") or {}).get("kuvaus") or {}).get("en")))
+    career_titles = _unique_strings(
+        str(item.get("arvo", "")).strip()
+        for item in meta.get("ammattinimikkeet") or []
+        if isinstance(item, dict) and item.get("kieli") == "en"
+    )
+    keywords = _unique_strings(
+        re.sub(r"\s+", " ", str(item.get("arvo", ""))).strip()
+        for item in meta.get("asiasanat") or []
+        if isinstance(item, dict) and item.get("kieli") == "en"
+    )[:20]
+    modified = str(detail.get("modified") or "")
+    return {
+        "overview": overview,
+        "learning_outcomes": learning_outcomes,
+        "sections": sections,
+        "study_modes": _english_names(opetus.get("opetustapa")),
+        "study_times": _english_names(opetus.get("opetusaika")),
+        "tuition": tuition,
+        "scholarships": scholarships,
+        "career_titles": career_titles,
+        "keywords": keywords,
+        "record_updated": modified[:10] if re.match(r"\d{4}-\d{2}-\d{2}", modified) else "",
+    }
+
+
+def _unique_strings(values: Any) -> list[str]:
+    seen: list[str] = []
+    for value in values:
+        if value and value not in seen:
+            seen.append(value)
+    return seen
 
 
 def _normalise_website(url: str) -> str:
@@ -312,6 +437,7 @@ def build_catalogue(
                         "credits": credits,
                         "duration_months": duration_in_months(detail),
                         "description": build_description(detail, hit, title, degree_level, university["name"]),
+                        "details": build_details(detail, hit, title, degree_level, university["name"]),
                         "source_url": STUDYINFO_PAGE.format(oid=toteutus_oid),
                         "last_verified": verified_on,
                     }

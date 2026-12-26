@@ -86,6 +86,7 @@ CREATE TABLE IF NOT EXISTS programmes (
     credits INTEGER,
     duration_months INTEGER,
     description TEXT NOT NULL,
+    details_json TEXT NOT NULL DEFAULT '{}',
     source_url TEXT NOT NULL,
     last_verified TEXT NOT NULL
 );
@@ -93,7 +94,7 @@ CREATE TABLE IF NOT EXISTS programmes (
 
 EXPECTED_PROGRAMME_COLUMNS = {
     "id", "oid", "university_id", "title", "degree_level", "credits",
-    "duration_months", "description", "source_url", "last_verified",
+    "duration_months", "description", "details_json", "source_url", "last_verified",
 }
 
 
@@ -115,6 +116,7 @@ def _migrate_programmes_table(conn: sqlite3.Connection) -> None:
             credits INTEGER,
             duration_months INTEGER,
             description TEXT NOT NULL,
+            details_json TEXT NOT NULL DEFAULT '{}',
             source_url TEXT NOT NULL,
             last_verified TEXT NOT NULL
         )
@@ -176,8 +178,8 @@ def seed(db_path: Path = DB_PATH, seed_path: Path = SEED_PATH) -> None:
                 )
             for p in payload.get("programmes", []):
                 conn.execute(
-                    "INSERT INTO programmes (oid, university_id, title, degree_level, credits, duration_months, description, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (p["oid"], p["university_id"], p["title"], p["degree_level"], p.get("credits"), p.get("duration_months"), p["description"], p["source_url"], p["last_verified"]),
+                    "INSERT INTO programmes (oid, university_id, title, degree_level, credits, duration_months, description, details_json, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (p["oid"], p["university_id"], p["title"], p["degree_level"], p.get("credits"), p.get("duration_months"), p["description"], json.dumps(p.get("details") or {}, ensure_ascii=False), p["source_url"], p["last_verified"]),
                 )
     finally:
         conn.close()

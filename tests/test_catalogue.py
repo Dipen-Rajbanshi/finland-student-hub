@@ -169,9 +169,98 @@ def test_build_catalogue_maps_types_providers_descriptions_and_links():
         "credits": 120,
         "duration_months": 24,
         "description": "A focused master's programme teaching responsible computing and applied research skills.",
+        "details": {
+            "overview": ["A focused master's programme teaching responsible computing and applied research skills."],
+            "learning_outcomes": [],
+            "sections": [],
+            "study_modes": [],
+            "study_times": [],
+            "tuition": [],
+            "scholarships": [],
+            "career_titles": [],
+            "keywords": [],
+            "record_updated": "",
+        },
         "source_url": f"https://opintopolku.fi/konfo/en/toteutus/{implementation_oid}",
         "last_verified": "2026-12-27",
     }
+
+
+def test_html_to_blocks_preserves_paragraphs_and_list_items():
+    html = "<p>First paragraph.</p><p></p><h3>Structure</h3><ul><li>Core studies 60 ECTS</li><li>Thesis 30 ECTS</li></ul><p>Final&nbsp;note.</p>"
+    assert catalogue.html_to_blocks(html) == [
+        "First paragraph.",
+        "Structure",
+        "\u2022 Core studies 60 ECTS",
+        "\u2022 Thesis 30 ECTS",
+        "Final note.",
+    ]
+    assert catalogue.html_to_blocks("<p>.</p>") == []
+
+
+def test_build_details_extracts_only_english_structured_information():
+    detail = _detail(
+        oid="1.2.246.562.17.42",
+        kuvaus="<p>Overview first paragraph with enough detail for students.</p><p>Second paragraph.</p>",
+        goals="<p>Graduates can analyse and design sustainable systems.</p>",
+        lisatiedot=[
+            {"otsikko": {"nimi": {"en": "Structure of studies"}}, "teksti": {"en": "<p>Core studies and thesis.</p><ul><li>30 ECTS thesis</li></ul>"}},
+            {"otsikko": {"nimi": {"en": "Career opportunities"}}, "teksti": {"en": "<p>Many opportunities.</p>"}},
+            {"otsikko": {"nimi": {"en": "Only Finnish"}}, "teksti": {"fi": "<p>Vain suomeksi.</p>"}},
+        ],
+    )
+    opetus = detail["metadata"]["opetus"]
+    opetus["opetustapa"] = [{"nimi": {"en": "Contact teaching"}}, {"nimi": {"en": "Online teaching"}}]
+    opetus["opetusaika"] = [{"nimi": {"en": "Day time teaching"}}]
+    opetus["maksullisuusKuvaus"] = {"en": "<p>A tuition fee may apply.</p>", "fi": "<p>Lukuvuosimaksu.</p>"}
+    opetus["apuraha"] = {"kuvaus": {"en": "<p>Scholarships are available.</p>"}}
+    detail["metadata"]["ammattinimikkeet"] = [{"kieli": "en", "arvo": "analyst"}, {"kieli": "fi", "arvo": "analyytikko"}]
+    detail["metadata"]["asiasanat"] = [{"kieli": "en", "arvo": "sustainability"}, {"kieli": "fi", "arvo": "kestävyys"}]
+    detail["modified"] = "2026-12-01T10:00:00"
+
+    result = catalogue.build_details(detail, {}, "Test Programme", "master", "Test University")
+
+    assert result["overview"] == ["Overview first paragraph with enough detail for students.", "Second paragraph."]
+    assert result["learning_outcomes"] == ["Graduates can analyse and design sustainable systems."]
+    assert result["sections"] == [
+        {"title": "Structure of studies", "paragraphs": ["Core studies and thesis.", "\u2022 30 ECTS thesis"]},
+        {"title": "Career opportunities", "paragraphs": ["Many opportunities."]},
+    ]
+    assert result["study_modes"] == ["Contact teaching", "Online teaching"]
+    assert result["study_times"] == ["Day time teaching"]
+    assert result["tuition"] == ["A tuition fee may apply."]
+    assert result["scholarships"] == ["Scholarships are available."]
+    assert result["career_titles"] == ["analyst"]
+    assert result["keywords"] == ["sustainability"]
+    assert result["record_updated"] == "2026-12-01"
+
+
+def test_build_details_uses_goals_or_parent_text_as_overview_without_duplication():
+    parent = {"kuvaus": {"en": f"<p>{LONG_ENGLISH}</p>"}}
+    goals_detail = _detail(kuvaus="", goals=f"<p>{LONG_ENGLISH}</p>")
+    goals_result = catalogue.build_details(goals_detail, parent, "T", "master", "U")
+    assert goals_result["overview"] == [LONG_ENGLISH]
+    assert goals_result["learning_outcomes"] == []
+
+    parent_result = catalogue.build_details(_detail(kuvaus=""), parent, "T", "master", "U")
+    assert parent_result["overview"] == [LONG_ENGLISH]
+
+
+def test_build_details_promotes_structured_section_when_no_main_description_exists():
+    detail = _detail(
+        oid="1.2.246.562.17.7",
+        lisatiedot=[
+            {"otsikko": {"nimi": {"en": "Co-operation with other parties"}}, "teksti": {"en": "<p>Students work with partner organisations on real projects.</p><p>These projects form an important part of the programme.</p>"}},
+            {"otsikko": {"nimi": {"en": "Career opportunities"}}, "teksti": {"en": "<p>Career text.</p>"}},
+        ],
+    )
+    result = catalogue.build_details(detail, {}, "T", "master", "U")
+    assert result["overview"] == [
+        "Students work with partner organisations on real projects.",
+        "These projects form an important part of the programme.",
+    ]
+    # The promoted section is not shown twice.
+    assert [section["title"] for section in result["sections"]] == ["Career opportunities"]
 
 
 def test_checked_in_snapshot_is_complete_and_consistent():

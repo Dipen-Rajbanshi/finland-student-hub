@@ -15,7 +15,7 @@ project is easy to run, read and extend.
 | --- | --- |
 | **Home** | Shows checklist progress and upcoming application deadlines for 2027. |
 | **Journey** | Four-stage checklist (apply, immigration, housing, after arrival) filtered by EU/EEA or non-EU/EEA residency. Ticks are saved in the browser. |
-| **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Each programme card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Includes course search, degree-level filters and a shortlist capped at six choices. |
+| **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Selecting an institution scrolls directly to its programme list. Each card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Clicking a card opens a detailed dialog with the full official overview, study facts, structure and specialisations, career opportunities, tuition and scholarship information where officially published. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
 | **AI Chat** | Answers questions from curated knowledge-base notes. Uses a local Ollama model when available and falls back to quoting the closest notes when it is not. |
 
@@ -103,6 +103,7 @@ answers as soon as Ollama is available.
 | `GET` | `/api/services` | `city`, `category` | Directory services |
 | `GET` | `/api/universities` | `institution_type=all\|university\|uas` | Every institution with its type, city, official website and English-taught programme count |
 | `GET` | `/api/programmes` | `institution_type=all\|university\|uas`, `degree_level=all\|bachelor\|master\|bachelor_master`, `university_id`, `q` | English-taught programmes with institution, credits, duration, description and official Studyinfo URL |
+| `GET` | `/api/programmes/{oid}` | – | One programme with its full structured `details` object for the detail dialog (404 if unknown) |
 | `POST` | `/api/chat` | `{"question": "...", "residency": "non_eu"}` | Answer, citations, `cached` flag and `model` used |
 
 Question length is validated between 2 and 500 characters. Residency, type,
@@ -166,6 +167,16 @@ characters. Twelve implementations have no usable English prose of their own:
 seven use English text from their parent degree, learning outcomes or structured
 sections, and five use short curated summaries in `DESCRIPTION_OVERRIDES`. A
 factual template is kept only as a last-resort fallback for future refreshes.
+
+The same official records also supply the structured detail content: full
+English overview paragraphs, learning outcomes, structured sections (structure
+of studies, specialisations, career opportunities, internationalisation, thesis,
+further study and similar), study modes and times, tuition and scholarship text
+when published in English, possible career titles and keywords. This is stored
+per programme in `details_json`. The list endpoint deliberately omits it so
+programme lists stay light; `/api/programmes/{oid}` returns it when a learner
+opens a programme card. Finnish/Swedish-only prose is never mixed into the
+English detail view.
 
 This is a catalogue of degree programmes, not the individual course units
 inside each degree. Some official titles include admission-round labels or

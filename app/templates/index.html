@@ -127,10 +127,15 @@
     .course-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .course-badges .cat-badge { margin-bottom: 0; }
     .cat-badge.alt { background: #f1f5f9; color: #475569; }
-    .course-title { font-weight: 700; font-size: 1rem; line-height: 1.4; margin: 10px 0 6px; overflow-wrap: anywhere; }
+    .course-card { cursor: pointer; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+    .course-card:hover, .course-card:focus-visible { border-color: var(--accent-2); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1); outline: none; }
+    .course-card:hover .course-title { color: var(--accent); }
+    .course-title { font-weight: 700; font-size: 1rem; line-height: 1.4; margin: 10px 0 6px; overflow-wrap: anywhere; transition: color .15s ease; }
     .course-desc { margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.55; overflow-wrap: anywhere; }
     .course-empty { grid-column: 1 / -1; text-align: center; padding: 26px 18px; }
     .course-empty .btn-sm { margin-top: 10px; }
+    .course-hint { margin-top: 0; }
+    #courses-heading { scroll-margin-top: 16px; }
     .city { text-transform: capitalize; }
     .meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
@@ -184,6 +189,37 @@
     }
     .bottom-nav button .ico { font-size: 1.15rem; }
     .bottom-nav button.active { color: var(--accent); }
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.62); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay[hidden] { display: none; }
+    .modal-panel { position: relative; width: min(940px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border-radius: 22px; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.35); outline: none; }
+    .modal-close { position: absolute; top: 14px; right: 16px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+    .modal-close:hover { background: var(--surface-2); color: var(--text); }
+    .modal-body { overflow-y: auto; padding: 28px 30px 30px; }
+    .modal-kicker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; padding-right: 38px; }
+    .modal-kicker .cat-badge { margin-bottom: 0; }
+    .modal-title { margin: 0 0 8px; padding-right: 34px; font-size: 1.5rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .modal-institution { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .modal-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .modal-fact { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .modal-fact span { display: block; margin-bottom: 3px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .modal-fact strong { font-size: 0.88rem; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .modal-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .modal-section h3 { margin: 0 0 9px; font-size: 1.03rem; color: var(--accent); }
+    .modal-section p { margin: 0 0 10px; font-size: 0.93rem; line-height: 1.68; color: #334155; overflow-wrap: anywhere; }
+    .modal-section p:last-child { margin-bottom: 0; }
+    .modal-section p.bullet { padding-left: 16px; text-indent: -12px; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .modal-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; color: #334155; font-size: 0.8rem; font-weight: 600; }
+    .modal-note { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+    .modal-loading, .modal-error { padding: 42px 12px; text-align: center; color: var(--muted); font-size: 0.94rem; }
+    .modal-error .btn-sm { margin-top: 12px; }
+    @media (max-width: 600px) {
+      .modal-overlay { padding: 8px; }
+      .modal-panel { border-radius: 16px; max-height: 95vh; }
+      .modal-body { padding: 22px 18px 24px; }
+      .modal-title { font-size: 1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -280,6 +316,7 @@
           <button class="chip" type="button" data-level="master" onclick="setLevelFilter('master')">Master's</button>
           <button class="chip" type="button" data-level="bachelor_master" onclick="setLevelFilter('bachelor_master')">Bachelor + Master</button>
         </div>
+        <div class="meta course-hint">Select any programme card to read its full overview, structure, career opportunities and tuition information.</div>
       </div>
       <div class="course-grid" id="courses-grid"></div>
     </section>
@@ -332,6 +369,13 @@
     <button data-tab="chat" onclick="switchTab('chat')"><span class="ico">&#128172;</span><span>AI Chat</span></button>
   </nav>
 
+  <div class="modal-overlay" id="programme-modal" hidden onclick="if (event.target === this) closeProgramme()">
+    <div class="modal-panel" id="programme-modal-panel" role="dialog" aria-modal="true" aria-labelledby="programme-modal-title" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="Close programme details" onclick="closeProgramme()">&times;</button>
+      <div class="modal-body" id="programme-modal-body"></div>
+    </div>
+  </div>
+
   <script>
     const STAGE_LABELS = {
       apply: "1. Discover & Apply",
@@ -376,6 +420,9 @@
     let coursesLoading = false;
     let coursesError = "";
     let courseRequestSeq = 0;
+    const programmeDetailCache = new Map();
+    let programmeDetailSeq = 0;
+    let lastFocusedBeforeModal = null;
     let allItems = [];
     let allServices = [];
     let allUniversities = [];
@@ -431,6 +478,11 @@
       coursesError = "";
       allProgrammes = [];
       loadCoursesForSchool(schoolId);
+      scrollToCourseSection();
+    }
+    function scrollToCourseSection() {
+      const heading = document.getElementById("courses-heading");
+      if (heading && heading.scrollIntoView) heading.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     async function loadCoursesForSchool(schoolId) {
       const requestId = ++courseRequestSeq;
@@ -454,6 +506,7 @@
         coursesError = "Could not load programmes for this institution. Please try again.";
       }
       renderSchoolsAndCourses();
+      if (requestId === courseRequestSeq && selectedSchoolId === schoolId) scrollToCourseSection();
     }
     function setLevelFilter(level) {
       courseLevelFilter = level;
@@ -481,6 +534,12 @@
       }
       writeStorage("fsh_shortlist_oids", JSON.stringify([...shortlistIds]));
       renderCourseResults();
+      const modalButton = document.getElementById("modal-shortlist-btn");
+      if (modalButton) {
+        const saved = shortlistIds.has(oid);
+        modalButton.classList.toggle("saved", saved);
+        modalButton.innerHTML = saved ? "&#10003; Shortlisted" : "+ Shortlist";
+      }
     }
     function renderDeadlines(deadlines) {
       document.getElementById("deadlines-grid").innerHTML = deadlines.map(d => `
@@ -587,7 +646,7 @@
         const saved = shortlistIds.has(c.oid);
         const levelLabel = DEGREE_LABELS[c.degree_level] || c.degree_level;
         return `
-          <article class="card course-card">
+          <article class="card course-card" role="button" tabindex="0" aria-label="View details: ${esc(c.title)}" onclick="openProgramme('${esc(c.oid)}', event)" onkeydown="if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openProgramme('${esc(c.oid)}'); }">
             <div>
               <div class="course-badges">
                 <span class="cat-badge">${esc(levelLabel)}</span>
@@ -602,6 +661,98 @@
             </div>
           </article>`;
       }).join("") : `<div class="card meta course-empty">No programmes match your search or level filter. Try clearing the search or choosing "All levels".</div>`;
+    }
+    function formatDuration(months) {
+      if (!months) return "";
+      if (months < 12) return `${months} month${months === 1 ? "" : "s"}`;
+      const years = Math.round((months / 12) * 10) / 10;
+      return `${years} year${years === 1 ? "" : "s"}`;
+    }
+    function paragraphsHtml(blocks) {
+      return (blocks || []).map(text => `<p${text.startsWith("\u2022 ") ? ' class="bullet"' : ""}>${esc(text)}</p>`).join("");
+    }
+    function closeProgramme() {
+      programmeDetailSeq++;
+      const modal = document.getElementById("programme-modal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) lastFocusedBeforeModal.focus();
+    }
+    async function openProgramme(oid, event) {
+      if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
+      const modal = document.getElementById("programme-modal");
+      const panel = document.getElementById("programme-modal-panel");
+      const body = document.getElementById("programme-modal-body");
+      if (modal.hidden) lastFocusedBeforeModal = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      body.innerHTML = `<div class="modal-loading">Loading official programme details...</div>`;
+      panel.scrollTop = 0;
+      panel.focus();
+      const seq = ++programmeDetailSeq;
+      try {
+        let programme = programmeDetailCache.get(oid);
+        if (!programme) {
+          const res = await fetch(`/api/programmes/${encodeURIComponent(oid)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          programme = data.programme;
+          programmeDetailCache.set(oid, programme);
+        }
+        if (seq !== programmeDetailSeq) return;
+        renderProgrammeDetail(programme);
+      } catch {
+        if (seq !== programmeDetailSeq) return;
+        body.innerHTML = `<div class="modal-error"><div>Could not load the details for this programme.</div><button class="btn-sm primary" type="button" onclick="openProgramme('${esc(oid)}')">Try again</button></div>`;
+      }
+    }
+    function renderProgrammeDetail(p) {
+      const d = p.details || {};
+      const body = document.getElementById("programme-modal-body");
+      const levelLabel = DEGREE_LABELS[p.degree_level] || p.degree_level;
+      const duration = formatDuration(p.duration_months);
+      const facts = [];
+      facts.push(["Degree level", levelLabel]);
+      if (p.credits != null) facts.push(["Credits", `${p.credits} ECTS`]);
+      if (duration) facts.push(["Planned duration", duration]);
+      facts.push(["Language", "English"]);
+      if ((d.study_modes || []).length) facts.push(["Study mode", d.study_modes.join(", ")]);
+      if ((d.study_times || []).length) facts.push(["Study time", d.study_times.join(", ")]);
+      const factsHtml = facts.map(([label, value]) => `<div class="modal-fact"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`).join("");
+      const sections = [];
+      sections.push(`<div class="modal-section"><h3>Programme overview</h3>${paragraphsHtml((d.overview && d.overview.length) ? d.overview : [p.description])}</div>`);
+      if ((d.learning_outcomes || []).length) sections.push(`<div class="modal-section"><h3>Learning outcomes</h3>${paragraphsHtml(d.learning_outcomes)}</div>`);
+      for (const section of d.sections || []) {
+        sections.push(`<div class="modal-section"><h3>${esc(section.title)}</h3>${paragraphsHtml(section.paragraphs)}</div>`);
+      }
+      if ((d.tuition || []).length) sections.push(`<div class="modal-section"><h3>Tuition fees</h3>${paragraphsHtml(d.tuition)}</div>`);
+      if ((d.scholarships || []).length) sections.push(`<div class="modal-section"><h3>Scholarships and funding</h3>${paragraphsHtml(d.scholarships)}</div>`);
+      if ((d.career_titles || []).length) {
+        sections.push(`<div class="modal-section"><h3>Possible career titles</h3><div class="modal-tags">${d.career_titles.map(x => `<span class="modal-tag">${esc(x)}</span>`).join("")}</div></div>`);
+      }
+      if ((d.keywords || []).length) {
+        sections.push(`<div class="modal-section"><h3>Keywords</h3><div class="modal-tags">${d.keywords.map(x => `<span class="modal-tag">${esc(x)}</span>`).join("")}</div></div>`);
+      }
+      const saved = shortlistIds.has(p.oid);
+      const updated = d.record_updated ? `Official Studyinfo record updated ${esc(d.record_updated)}. ` : "";
+      body.innerHTML = `
+        <div class="modal-kicker">
+          <span class="cat-badge">${esc(levelLabel)}</span>
+          ${p.credits != null ? `<span class="cat-badge alt">${esc(p.credits)} ECTS</span>` : ""}
+          ${duration ? `<span class="cat-badge alt">${esc(duration)}</span>` : ""}
+        </div>
+        <h2 class="modal-title" id="programme-modal-title">${esc(p.title)}</h2>
+        <p class="modal-institution"><a href="${esc(p.website_url)}" target="_blank" rel="noopener">${esc(p.university_name)}</a> &middot; <span class="city">${esc(p.city)}</span> &middot; Taught in English</p>
+        <div class="modal-facts">${factsHtml}</div>
+        <div class="modal-actions">
+          <a class="btn-sm primary" href="${esc(p.source_url)}" target="_blank" rel="noopener">View official Studyinfo page &rarr;</a>
+          <button class="btn-sm ${saved ? "saved" : ""}" id="modal-shortlist-btn" type="button" onclick="toggleShortlist(event, '${esc(p.oid)}')">${saved ? "&#10003; Shortlisted" : "+ Shortlist"}</button>
+        </div>
+        ${sections.join("")}
+        <p class="modal-note">${updated}This information was extracted from the official English programme record on Studyinfo and verified ${esc(p.last_verified)}. Always confirm current curriculum, fees, admission requirements and application dates on the official page.</p>
+      `;
+      body.scrollTop = 0;
     }
     function renderServices() {
       const q = (document.getElementById("dir-search").value || "").trim().toLowerCase();
@@ -678,6 +829,9 @@
       renderServices();
       renderSchoolsAndCourses();
     }
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && !document.getElementById("programme-modal").hidden) closeProgramme();
+    });
     syncResidencyUI();
     loadData();
   </script>

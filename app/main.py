@@ -1,8 +1,9 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
+import json
 from pathlib import Path
 import sqlite3
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -162,3 +163,29 @@ def get_programmes(
 def chat(payload: ChatRequest):
     with get_conn() as conn:
         return answer_question(conn, payload.question, payload.residency)
+
+
+@app.get("/api/programmes/{oid}")
+def get_programme(oid: str):
+    with get_conn() as conn:
+        row = conn.execute(
+            """
+            SELECT
+                p.id, p.oid, p.university_id, p.title, p.degree_level, p.credits,
+                p.duration_months, p.description, p.details_json, p.source_url,
+                p.last_verified, u.name AS university_name, u.short_name,
+                u.institution_type, u.city, u.website_url
+            FROM programmes p
+            JOIN universities u ON u.id = p.university_id
+            WHERE p.oid = ?
+            """,
+            (oid,),
+        ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Programme not found")
+    programme = dict(row)
+    try:
+        programme["details"] = json.loads(programme.pop("details_json") or "{}")
+    except json.JSONDecodeError:
+        programme["details"] = {}
+    return {"programme": programme}

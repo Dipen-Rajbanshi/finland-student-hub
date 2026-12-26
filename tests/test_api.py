@@ -232,6 +232,51 @@ def test_programme_filters_cover_type_level_institution_and_search(client):
     assert get(university_id=26) and len(get(university_id=26)) == 1
 
 
+def test_programme_list_stays_light_and_detail_endpoint_returns_full_official_information(client):
+    listed = client.get("/api/programmes", params={"university_id": 1}).json()["programmes"]
+    assert len(listed) == 20
+    assert all("details" not in p and "details_json" not in p for p in listed)
+
+    oid = "1.2.246.562.17.00000000000000010027"
+    response = client.get(f"/api/programmes/{oid}")
+    assert response.status_code == 200
+    programme = response.json()["programme"]
+    assert programme["oid"] == oid
+    assert programme["title"] == "Bachelor of Business Administration, Aviation Business"
+    assert programme["university_name"] == "Haaga-Helia University of Applied Sciences"
+    assert programme["credits"] == 210
+    assert programme["duration_months"] == 42
+    assert programme["source_url"] == f"https://opintopolku.fi/konfo/en/toteutus/{oid}"
+    assert "details_json" not in programme
+
+    details = programme["details"]
+    assert len(details["overview"]) >= 4
+    assert details["overview"][0].startswith("Aviation is a unique, continuously developing industry")
+    assert len(" ".join(details["overview"])) > len(programme["description"])
+    section_titles = [section["title"] for section in details["sections"]]
+    assert section_titles == [
+        "Structure of studies",
+        "Specialisations",
+        "Career opportunities",
+        "Internationalisation",
+        "Co-operation with other parties",
+        "Thesis",
+        "Further study opportunities",
+    ]
+    assert all(section["paragraphs"] for section in details["sections"])
+    assert details["study_modes"] == ["Contact teaching", "Online teaching"]
+    assert details["study_times"] == ["Day time teaching"]
+    assert details["tuition"] and "tuition fee" in " ".join(details["tuition"]).lower()
+    assert details["scholarships"]
+    assert "sales manager" in details["career_titles"]
+    assert "Aviation business" in details["keywords"]
+    assert details["record_updated"]
+
+    missing = client.get("/api/programmes/1.2.246.562.17.99999999999999999999")
+    assert missing.status_code == 404
+    assert missing.json()["detail"] == "Programme not found"
+
+
 @pytest.mark.parametrize(
     ("path", "params"),
     [
