@@ -131,30 +131,105 @@ def test_services_directory_lists_city_and_category_matches(client):
     assert client.get("/api/services", params={"category": "does-not-exist"}).json()["services"] == []
 
 
-def test_programmes_include_institution_and_support_filters(client):
-    all_programmes = client.get("/api/programmes").json()["programmes"]
-    assert len(all_programmes) == 8
-    assert all(p["university_name"] and p["short_name"] and p["institution_type"] for p in all_programmes)
+def test_universities_endpoint_lists_every_institution_with_programme_counts(client):
+    response = client.get("/api/universities")
+    assert response.status_code == 200
+    universities = response.json()["universities"]
 
-    uas = client.get("/api/programmes", params={"institution_type": "uas"}).json()["programmes"]
-    assert len(uas) == 5
-    assert {p["institution_type"] for p in uas} == {"uas"}
+    assert len(universities) == 36
+    assert sorted(u["id"] for u in universities) == list(range(1, 37))
+    assert sum(u["institution_type"] == "uas" for u in universities) == 23
+    assert sum(u["institution_type"] == "university" for u in universities) == 13
+    assert sum(u["programme_count"] for u in universities) == 931
+    assert all(u["programme_count"] >= 1 for u in universities)
+    assert all(u["name"] and u["short_name"] and u["city"] for u in universities)
+    assert all(u["website_url"].startswith("https://") for u in universities)
+    assert all(u["last_verified"] == "2026-12-26" for u in universities)
 
-    university = client.get("/api/programmes", params={"institution_type": "university", "degree_level": "master"}).json()["programmes"]
-    assert len(university) == 2
-    assert {p["institution_type"] for p in university} == {"university"}
-    assert {p["degree_level"] for p in university} == {"master"}
+    by_short = {u["short_name"]: u for u in universities}
+    assert by_short["Haaga-Helia"]["programme_count"] == 20
+    assert by_short["Metropolia"]["programme_count"] == 57
+    assert by_short["Aalto"]["programme_count"] == 120
+    assert by_short["Aalto"]["city"] == "espoo"
+    assert by_short["TUNI"]["institution_type"] == "university"
+    assert by_short["TAMK"]["institution_type"] == "uas"
+    assert by_short["Diak"]["programme_count"] == 2
+    assert by_short["HÅ"]["name"] == "Högskolan på Åland"
+    assert by_short["Åbo Akademi"]["website_url"] == "https://www.abo.fi/en"
 
-    offered_by_metropolia = client.get("/api/programmes", params={"q": "  metropolia  "}).json()["programmes"]
-    assert len(offered_by_metropolia) == 2
-    assert {p["university_name"] for p in offered_by_metropolia} == {"Metropolia University of Applied Sciences"}
+    uas = client.get("/api/universities", params={"institution_type": "uas"}).json()["universities"]
+    research = client.get("/api/universities", params={"institution_type": "university"}).json()["universities"]
+    assert len(uas) == 23 and {u["institution_type"] for u in uas} == {"uas"}
+    assert len(research) == 13 and {u["institution_type"] for u in research} == {"university"}
+    assert sum(u["programme_count"] for u in uas) == 468
+    assert sum(u["programme_count"] for u in research) == 463
 
-    # Search also covers title, field and city, and is case-insensitive.
-    assert len(client.get("/api/programmes", params={"q": "ENGINEERING"}).json()["programmes"]) == 3
-    assert len(client.get("/api/programmes", params={"q": "tampere"}).json()["programmes"]) == 1
-    assert client.get("/api/programmes", params={"institution_type": "uas", "degree_level": "master"}).json()["programmes"] == []
-    assert client.get("/api/programmes", params={"q": "no-such-programme"}).json()["programmes"] == []
-    assert len(client.get("/api/programmes", params={"q": "   "}).json()["programmes"]) == 8
+
+def test_programmes_include_description_official_link_and_institution(client):
+    programmes = client.get("/api/programmes").json()["programmes"]
+    assert len(programmes) == 931
+    assert len({p["oid"] for p in programmes}) == 931
+    assert all(p["university_name"] and p["short_name"] and p["institution_type"] for p in programmes)
+    assert all(p["description"] and len(p["description"]) <= 281 for p in programmes)
+    assert all(p["source_url"] == f"https://opintopolku.fi/konfo/en/toteutus/{p['oid']}" for p in programmes)
+    assert all(p["last_verified"] == "2026-12-26" for p in programmes)
+    assert all(p["credits"] is None or isinstance(p["credits"], int) for p in programmes)
+    assert {p["degree_level"] for p in programmes} == {"bachelor", "master", "bachelor_master"}
+
+    # The old demo-only fields are gone; language is always English by construction.
+    assert "language" not in programmes[0] and "field" not in programmes[0] and "application_route" not in programmes[0]
+
+    by_oid = {p["oid"]: p for p in programmes}
+    aviation = by_oid["1.2.246.562.17.00000000000000010027"]
+    assert aviation["university_id"] == 1
+    assert aviation["title"] == "Bachelor of Business Administration, Aviation Business"
+    assert aviation["degree_level"] == "bachelor"
+    assert aviation["credits"] == 210
+    assert aviation["description"].startswith("Aviation is a unique, continuously developing industry")
+
+
+def test_programme_filters_cover_type_level_institution_and_search(client):
+    def get(**params):
+        return client.get("/api/programmes", params=params).json()["programmes"]
+
+    assert len(get(institution_type="uas")) == 468
+    assert len(get(institution_type="university")) == 463
+    assert len(get(degree_level="bachelor")) == 294
+    assert len(get(degree_level="master")) == 573
+    assert len(get(degree_level="bachelor_master")) == 64
+
+    uas_masters = get(institution_type="uas", degree_level="master")
+    assert len(uas_masters) == 183
+    assert {p["institution_type"] for p in uas_masters} == {"uas"}
+    assert {p["degree_level"] for p in uas_masters} == {"master"}
+
+    research_bachelors = get(institution_type="university", degree_level="bachelor")
+    assert len(research_bachelors) == 9
+    assert {p["institution_type"] for p in research_bachelors} == {"university"}
+
+    haaga = get(university_id=1)
+    assert len(haaga) == 20
+    assert {p["university_id"] for p in haaga} == {1}
+    assert {p["university_name"] for p in haaga} == {"Haaga-Helia University of Applied Sciences"}
+    assert "Bachelor of Business Administration, Aviation Business" in {p["title"] for p in haaga}
+
+    # Institution, level and search filters combine.
+    haaga_masters = get(university_id=1, degree_level="master")
+    assert len(haaga_masters) == 10 and {p["university_id"] for p in haaga_masters} == {1}
+
+    aalto_combined = get(university_id=5, degree_level="bachelor_master")
+    assert aalto_combined and {p["university_id"] for p in aalto_combined} == {5}
+
+    # Search covers title, description, short/full institution name and city, case-insensitively.
+    assert len(get(q="  metropolia  ")) == 57
+    assert len(get(q="BIOTECHNOLOGY")) == 5
+    assert len(get(q="ESPOO")) == 120
+    metropolia_hits = get(q="  metropolia  ")
+    assert {p["university_name"] for p in metropolia_hits} == {"Metropolia University of Applied Sciences"}
+    assert get(q="no-such-programme") == []
+    assert len(get(q="   ")) == 931
+    assert get(institution_type="uas", degree_level="bachelor_master") == []
+    assert get(university_id=26) and len(get(university_id=26)) == 1
 
 
 @pytest.mark.parametrize(
@@ -164,6 +239,9 @@ def test_programmes_include_institution_and_support_filters(client):
         ("/api/deadlines", {"residency": "uk"}),
         ("/api/programmes", {"institution_type": "college"}),
         ("/api/programmes", {"degree_level": "phd"}),
+        ("/api/programmes", {"university_id": "abc"}),
+        ("/api/programmes", {"university_id": 0}),
+        ("/api/universities", {"institution_type": "college"}),
     ],
 )
 def test_invalid_filter_values_are_rejected(client, path, params):

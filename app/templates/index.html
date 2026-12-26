@@ -116,7 +116,22 @@
       padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
     }
     .deadline-card, .service-card, .school-card, .course-card { border-top: 4px solid var(--accent); margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .school-card { cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+    .school-card:hover { border-color: var(--accent-2); }
     .school-card.selected { border-color: var(--accent); background: var(--accent-light); }
+    .chip-count { opacity: 0.75; font-weight: 700; margin-left: 4px; }
+    .courses-toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .courses-toolbar[hidden] { display: none; }
+    .courses-toolbar .search-box { margin-bottom: 0; }
+    .courses-toolbar .stage-tabs { margin-bottom: 0; }
+    .course-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .course-badges .cat-badge { margin-bottom: 0; }
+    .cat-badge.alt { background: #f1f5f9; color: #475569; }
+    .course-title { font-weight: 700; font-size: 1rem; line-height: 1.4; margin: 10px 0 6px; overflow-wrap: anywhere; }
+    .course-desc { margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.55; overflow-wrap: anywhere; }
+    .course-empty { grid-column: 1 / -1; text-align: center; padding: 26px 18px; }
+    .course-empty .btn-sm { margin-top: 10px; }
+    .city { text-transform: capitalize; }
     .meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
@@ -246,16 +261,25 @@
         <a href="https://opintopolku.fi/" target="_blank" rel="noopener">All 600+ on Studyinfo &rarr;</a>
       </div>
       <div class="stage-tabs" id="type-chips">
-        <button class="chip active" data-type="uas" onclick="selectType('uas')">UAS (Ammattikorkeakoulu)</button>
-        <button class="chip" data-type="university" onclick="selectType('university')">Research Universities</button>
+        <button class="chip active" data-type="uas" onclick="selectType('uas')">UAS &middot; Universities of Applied Sciences <span class="chip-count" id="type-count-uas"></span></button>
+        <button class="chip" data-type="university" onclick="selectType('university')">Research Universities <span class="chip-count" id="type-count-university"></span></button>
       </div>
 
-      <div class="section-title"><span>Step 2: Select a School</span></div>
+      <div class="section-title"><span>Step 2: Select an Institution</span><span class="meta" id="schools-count"></span></div>
       <div class="school-grid" id="schools-grid"></div>
 
       <div class="section-title" style="margin-top:22px;">
-        <span id="courses-heading">Step 3: English Courses</span>
+        <span id="courses-heading">Step 3: English-Taught Programmes</span>
         <span class="meta" id="shortlist-count">Shortlisted: 0 / 6 Studyinfo picks</span>
+      </div>
+      <div class="courses-toolbar" id="courses-toolbar" hidden>
+        <input id="course-search" class="search-box" type="search" placeholder="Search programmes at this institution..." oninput="setCourseQuery(this.value)" />
+        <div class="stage-tabs" id="level-chips">
+          <button class="chip active" type="button" data-level="all" onclick="setLevelFilter('all')">All levels</button>
+          <button class="chip" type="button" data-level="bachelor" onclick="setLevelFilter('bachelor')">Bachelor's</button>
+          <button class="chip" type="button" data-level="master" onclick="setLevelFilter('master')">Master's</button>
+          <button class="chip" type="button" data-level="bachelor_master" onclick="setLevelFilter('bachelor_master')">Bachelor + Master</button>
+        </div>
       </div>
       <div class="course-grid" id="courses-grid"></div>
     </section>
@@ -330,15 +354,31 @@
         return new Set();
       }
     }
+    function loadOidSet(key) {
+      try {
+        const parsed = JSON.parse(readStorage(key) || "[]");
+        if (!Array.isArray(parsed)) return new Set();
+        return new Set(parsed.filter(oid => typeof oid === "string" && /^[0-9.]+$/.test(oid)));
+      } catch {
+        return new Set();
+      }
+    }
+    const DEGREE_LABELS = { bachelor: "Bachelor's", master: "Master's", bachelor_master: "Bachelor + Master" };
     let residency = readStorage("fsh_residency") === "eu" ? "eu" : "non_eu";
     let stageFilter = "all";
     let categoryFilter = "all";
     let selectedType = "uas";
     let selectedSchoolId = null;
     let doneIds = loadIdSet("fsh_done_items");
-    let shortlistIds = loadIdSet("fsh_shortlist");
+    let shortlistIds = loadOidSet("fsh_shortlist_oids");
+    let courseLevelFilter = "all";
+    let courseQuery = "";
+    let coursesLoading = false;
+    let coursesError = "";
+    let courseRequestSeq = 0;
     let allItems = [];
     let allServices = [];
+    let allUniversities = [];
     let allProgrammes = [];
 
     function esc(s) {
@@ -373,30 +413,74 @@
     function selectType(type) {
       selectedType = type;
       selectedSchoolId = null;
+      courseRequestSeq++;
+      coursesLoading = false;
+      coursesError = "";
+      courseLevelFilter = "all";
+      courseQuery = "";
+      allProgrammes = [];
       document.querySelectorAll("#type-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.type === type));
       renderSchoolsAndCourses();
     }
     function selectSchool(schoolId) {
+      if (!allUniversities.some(u => u.id === schoolId && u.institution_type === selectedType)) return;
+      if (selectedSchoolId === schoolId && !coursesError) return;
       selectedSchoolId = schoolId;
+      courseLevelFilter = "all";
+      courseQuery = "";
+      coursesError = "";
+      allProgrammes = [];
+      loadCoursesForSchool(schoolId);
+    }
+    async function loadCoursesForSchool(schoolId) {
+      const requestId = ++courseRequestSeq;
+      coursesLoading = true;
+      coursesError = "";
+      allProgrammes = [];
+      document.querySelectorAll("#level-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.level === "all"));
+      const searchInput = document.getElementById("course-search");
+      if (searchInput) searchInput.value = "";
       renderSchoolsAndCourses();
+      try {
+        const res = await fetch(`/api/programmes?university_id=${encodeURIComponent(schoolId)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (requestId !== courseRequestSeq || selectedSchoolId !== schoolId) return;
+        allProgrammes = data.programmes || [];
+        coursesLoading = false;
+      } catch {
+        if (requestId !== courseRequestSeq || selectedSchoolId !== schoolId) return;
+        coursesLoading = false;
+        coursesError = "Could not load programmes for this institution. Please try again.";
+      }
+      renderSchoolsAndCourses();
+    }
+    function setLevelFilter(level) {
+      courseLevelFilter = level;
+      document.querySelectorAll("#level-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.level === level));
+      renderCourseResults();
+    }
+    function setCourseQuery(value) {
+      courseQuery = value || "";
+      renderCourseResults();
     }
     function toggleItem(id) {
       doneIds.has(id) ? doneIds.delete(id) : doneIds.add(id);
       writeStorage("fsh_done_items", JSON.stringify([...doneIds]));
       renderJourney();
     }
-    function toggleShortlist(e, id) {
+    function toggleShortlist(e, oid) {
       e.stopPropagation();
-      if (shortlistIds.has(id)) shortlistIds.delete(id);
+      if (shortlistIds.has(oid)) shortlistIds.delete(oid);
       else {
         if (shortlistIds.size >= 6) {
-          alert("Studyinfo allows up to 6 joint application choices.");
+          alert("You can shortlist up to 6 programmes.");
           return;
         }
-        shortlistIds.add(id);
+        shortlistIds.add(oid);
       }
-      writeStorage("fsh_shortlist", JSON.stringify([...shortlistIds]));
-      renderSchoolsAndCourses();
+      writeStorage("fsh_shortlist_oids", JSON.stringify([...shortlistIds]));
+      renderCourseResults();
     }
     function renderDeadlines(deadlines) {
       document.getElementById("deadlines-grid").innerHTML = deadlines.map(d => `
@@ -437,60 +521,87 @@
       }).join("");
     }
     function renderSchoolsAndCourses() {
-      document.getElementById("shortlist-count").textContent = `Shortlisted: ${shortlistIds.size} / 6 Studyinfo picks`;
-      const byType = allProgrammes.filter(p => p.institution_type === selectedType);
-      const schoolMap = new Map();
-      for (const p of byType) {
-        if (!schoolMap.has(p.university_id)) {
-          schoolMap.set(p.university_id, {
-            id: p.university_id,
-            name: p.university_name,
-            city: p.city,
-            website_url: p.website_url,
-            count: 0
-          });
-        }
-        schoolMap.get(p.university_id).count += 1;
-      }
-      const schools = [...schoolMap.values()];
-      if (!selectedSchoolId && schools.length) selectedSchoolId = schools[0].id;
-
-      document.getElementById("schools-grid").innerHTML = schools.length ? schools.map(s => `
-        <div class="card school-card ${s.id === selectedSchoolId ? "selected" : ""}" style="cursor:pointer;" onclick="selectSchool(${s.id})">
+      const uas = allUniversities.filter(u => u.institution_type === "uas");
+      const research = allUniversities.filter(u => u.institution_type === "university");
+      document.getElementById("type-count-uas").textContent = `(${uas.length})`;
+      document.getElementById("type-count-university").textContent = `(${research.length})`;
+      const schools = selectedType === "uas" ? uas : research;
+      const typeBadge = selectedType === "uas" ? "UAS" : "Research university";
+      document.getElementById("schools-count").textContent = schools.length
+        ? `${schools.length} ${selectedType === "uas" ? "universities of applied sciences" : "research universities"}`
+        : "";
+      document.getElementById("schools-grid").innerHTML = schools.length ? schools.map(s => {
+        const count = Number(s.programme_count) || 0;
+        return `
+        <div class="card school-card ${s.id === selectedSchoolId ? "selected" : ""}" role="button" tabindex="0" aria-pressed="${s.id === selectedSchoolId}" onclick="selectSchool(${s.id})" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); selectSchool(${s.id}); }">
           <div>
-            <span class="cat-badge">${esc(selectedType === "uas" ? "UAS" : "Research University")} &middot; ${esc(s.city)}</span>
+            <span class="cat-badge">${typeBadge} &middot; <span class="city">${esc(s.city)}</span></span>
             <div style="font-weight:700;font-size:1rem;">${esc(s.name)}</div>
-            <div class="meta">${s.count} English course(s) in catalog</div>
+            <div class="meta">${count} English-taught programme${count === 1 ? "" : "s"}</div>
           </div>
           <div class="actions">
-            <button class="btn-sm primary" type="button" onclick="event.stopPropagation(); selectSchool(${s.id})">View Courses</button>
-            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">School Site &rarr;</a>
+            <button class="btn-sm primary" type="button" onclick="event.stopPropagation(); selectSchool(${s.id})">${s.id === selectedSchoolId ? "Selected" : "View Programmes"}</button>
+            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Institution site &rarr;</a>
           </div>
-        </div>
-      `).join("") : `<div class="card meta">No schools found for this type.</div>`;
-
-      const activeSchool = schools.find(s => s.id === selectedSchoolId);
-      const courses = byType.filter(p => p.university_id === selectedSchoolId);
-      document.getElementById("courses-heading").textContent = activeSchool
-        ? `Step 3: English Courses at ${activeSchool.name}`
-        : "Step 3: English Courses";
-
-      document.getElementById("courses-grid").innerHTML = courses.length ? courses.map(c => {
-        const saved = shortlistIds.has(c.id);
+        </div>`;
+      }).join("") : `<div class="card meta course-empty">No institutions found for this type.</div>`;
+      renderCourseResults();
+    }
+    function renderCourseResults() {
+      document.getElementById("shortlist-count").textContent = `Shortlisted: ${shortlistIds.size} / 6 Studyinfo picks`;
+      const activeSchool = allUniversities.find(s => s.id === selectedSchoolId);
+      const heading = document.getElementById("courses-heading");
+      const toolbar = document.getElementById("courses-toolbar");
+      const grid = document.getElementById("courses-grid");
+      toolbar.hidden = !activeSchool || coursesLoading || Boolean(coursesError);
+      if (!activeSchool) {
+        heading.textContent = "Step 3: English-Taught Programmes";
+        grid.innerHTML = `<div class="card meta course-empty">Choose an institution in Step 2 to see its English-taught programmes.</div>`;
+        return;
+      }
+      if (coursesLoading) {
+        heading.textContent = `Step 3: Loading programmes at ${activeSchool.short_name}...`;
+        grid.innerHTML = `<div class="card meta course-empty">Loading English-taught programmes at ${esc(activeSchool.name)}...</div>`;
+        return;
+      }
+      if (coursesError) {
+        heading.textContent = `Step 3: ${activeSchool.short_name} - English-taught programmes`;
+        grid.innerHTML = `<div class="card meta course-empty"><div>${esc(coursesError)}</div><button class="btn-sm primary" type="button" onclick="loadCoursesForSchool(${activeSchool.id})">Try again</button></div>`;
+        return;
+      }
+      const q = courseQuery.trim().toLowerCase();
+      const courses = allProgrammes.filter(c => {
+        const levelOk = courseLevelFilter === "all" || c.degree_level === courseLevelFilter;
+        const queryOk = !q || `${c.title} ${c.description}`.toLowerCase().includes(q);
+        return levelOk && queryOk;
+      });
+      const countText = courses.length === allProgrammes.length
+        ? `${courses.length}`
+        : `${courses.length} of ${allProgrammes.length}`;
+      heading.textContent = `Step 3: ${activeSchool.short_name} - English-taught programmes (${countText})`;
+      if (!allProgrammes.length) {
+        grid.innerHTML = `<div class="card meta course-empty">No English-taught programmes are currently listed for this institution.</div>`;
+        return;
+      }
+      grid.innerHTML = courses.length ? courses.map(c => {
+        const saved = shortlistIds.has(c.oid);
+        const levelLabel = DEGREE_LABELS[c.degree_level] || c.degree_level;
         return `
-          <a class="card course-card" href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:inherit;">
+          <article class="card course-card">
             <div>
-              <span class="cat-badge">${esc(c.language)} &middot; ${esc(c.degree_level)}</span>
-              <div style="font-weight:700;font-size:1rem;">${esc(c.title)}</div>
-              <div class="meta">${esc(c.field)} &middot; ${esc(c.application_route)}</div>
+              <div class="course-badges">
+                <span class="cat-badge">${esc(levelLabel)}</span>
+                ${c.credits != null ? `<span class="cat-badge alt">${esc(c.credits)} ECTS</span>` : ""}
+              </div>
+              <h3 class="course-title">${esc(c.title)}</h3>
+              <p class="course-desc">${esc(c.description)}</p>
             </div>
             <div class="actions">
-              <span class="btn-sm primary">Open Course Page &rarr;</span>
-              <button class="btn-sm ${saved ? "saved" : ""}" type="button" onclick="toggleShortlist(event, ${c.id})">${saved ? "&#10003; Shortlisted" : "+ Shortlist"}</button>
+              <a class="btn-sm primary" href="${esc(c.source_url)}" target="_blank" rel="noopener">View official page &rarr;</a>
+              <button class="btn-sm ${saved ? "saved" : ""}" type="button" onclick="toggleShortlist(event, '${esc(c.oid)}')">${saved ? "&#10003; Shortlisted" : "+ Shortlist"}</button>
             </div>
-          </a>
-        `;
-      }).join("") : `<div class="card meta">Select a school above to view its English courses.</div>`;
+          </article>`;
+      }).join("") : `<div class="card meta course-empty">No programmes match your search or level filter. Try clearing the search or choosing "All levels".</div>`;
     }
     function renderServices() {
       const q = (document.getElementById("dir-search").value || "").trim().toLowerCase();
@@ -553,15 +664,15 @@
       }
     }
     async function loadData() {
-      const [jRes, dRes, sRes, pRes] = await Promise.all([
+      const [jRes, dRes, sRes, uRes] = await Promise.all([
         fetch(`/api/journey?residency=${encodeURIComponent(residency)}&city=helsinki`).then(r => r.json()),
         fetch(`/api/deadlines?residency=${encodeURIComponent(residency)}`).then(r => r.json()),
         fetch(`/api/services?city=helsinki`).then(r => r.json()),
-        fetch(`/api/programmes`).then(r => r.json())
+        fetch(`/api/universities`).then(r => r.json())
       ]);
       allItems = jRes.items || [];
       allServices = sRes.services || [];
-      allProgrammes = pRes.programmes || [];
+      allUniversities = uRes.universities || [];
       renderDeadlines(dRes.deadlines || []);
       renderJourney();
       renderServices();

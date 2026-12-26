@@ -95,34 +95,63 @@ def get_services(
     return {"services": [dict(r) for r in rows]}
 
 
+@app.get("/api/universities")
+def get_universities(
+    institution_type: str = Query("all", pattern="^(all|university|uas)$"),
+):
+    sql = """
+        SELECT
+            u.id, u.name, u.short_name, u.institution_type, u.city,
+            u.website_url, u.last_verified, COUNT(p.id) AS programme_count
+        FROM universities u
+        LEFT JOIN programmes p ON p.university_id = u.id
+    """
+    params: list[object] = []
+    if institution_type != "all":
+        sql += " WHERE u.institution_type = ?"
+        params.append(institution_type)
+    sql += """
+        GROUP BY u.id
+        ORDER BY CASE u.institution_type WHEN 'uas' THEN 1 ELSE 2 END,
+                 u.name COLLATE NOCASE
+    """
+    with get_conn() as conn:
+        rows = conn.execute(sql, params).fetchall()
+    return {"universities": [dict(r) for r in rows]}
+
+
 @app.get("/api/programmes")
 def get_programmes(
     institution_type: str = Query("all", pattern="^(all|university|uas)$"),
-    degree_level: str = Query("all", pattern="^(all|bachelor|master)$"),
+    degree_level: str = Query("all", pattern="^(all|bachelor|master|bachelor_master)$"),
+    university_id: int | None = Query(None, ge=1),
     q: str = Query(""),
 ):
     sql = """
         SELECT
-            p.id, p.title, p.degree_level, p.language, p.field,
-            p.application_route, p.source_url, p.last_verified,
+            p.id, p.oid, p.university_id, p.title, p.degree_level, p.credits, p.duration_months,
+            p.description, p.source_url, p.last_verified,
             u.name AS university_name, u.short_name, u.institution_type,
             u.city, u.website_url
         FROM programmes p
         JOIN universities u ON u.id = p.university_id
         WHERE 1=1
     """
-    params: list[str] = []
+    params: list[object] = []
     if institution_type != "all":
         sql += " AND u.institution_type = ?"
         params.append(institution_type)
     if degree_level != "all":
         sql += " AND p.degree_level = ?"
         params.append(degree_level)
+    if university_id is not None:
+        sql += " AND p.university_id = ?"
+        params.append(university_id)
     if q.strip():
-        sql += " AND (p.title LIKE ? OR p.field LIKE ? OR u.name LIKE ? OR u.city LIKE ?)"
+        sql += " AND (p.title LIKE ? OR p.description LIKE ? OR u.name LIKE ? OR u.short_name LIKE ? OR u.city LIKE ?)"
         like = f"%{q.strip()}%"
-        params.extend([like, like, like, like])
-    sql += " ORDER BY u.city, u.name, p.title"
+        params.extend([like] * 5)
+    sql += " ORDER BY u.name COLLATE NOCASE, p.title COLLATE NOCASE, p.oid"
 
     with get_conn() as conn:
         rows = conn.execute(sql, params).fetchall()

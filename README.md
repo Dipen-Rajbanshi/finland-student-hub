@@ -15,7 +15,7 @@ project is easy to run, read and extend.
 | --- | --- |
 | **Home** | Shows checklist progress and upcoming application deadlines for 2027. |
 | **Journey** | Four-stage checklist (apply, immigration, housing, after arrival) filtered by EU/EEA or non-EU/EEA residency. Ticks are saved in the browser. |
-| **Schools** | Guided three-step explorer for universities and universities of applied sciences (UAS), with a shortlist capped at six choices. |
+| **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Each programme card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
 | **AI Chat** | Answers questions from curated knowledge-base notes. Uses a local Ollama model when available and falls back to quoting the closest notes when it is not. |
 
@@ -42,6 +42,7 @@ finland-student-hub/
 |   |-- app.db               # Generated SQLite database (not in Git)
 |   `-- seed_content.json    # Source of truth for checklist, deadlines, services, KB, schools
 |-- scripts/
+|   |-- fetch_study_catalogue.py  # Refreshes universities/programmes from the official Studyinfo API
 |   `-- seed_db.py           # Rebuilds content tables from seed_content.json
 |-- tests/                   # Automated tests (no network or real DB needed)
 |-- requirements.txt         # Runtime dependencies
@@ -100,11 +101,15 @@ answers as soon as Ollama is available.
 | `GET` | `/api/journey` | `residency=eu\|non_eu`, `city` | Checklist items for that profile |
 | `GET` | `/api/deadlines` | `residency=eu\|non_eu` | Application deadlines |
 | `GET` | `/api/services` | `city`, `category` | Directory services |
-| `GET` | `/api/programmes` | `institution_type=all\|university\|uas`, `degree_level=all\|bachelor\|master`, `q` | Programmes with their institution |
+| `GET` | `/api/universities` | `institution_type=all\|university\|uas` | Every institution with its type, city, official website and English-taught programme count |
+| `GET` | `/api/programmes` | `institution_type=all\|university\|uas`, `degree_level=all\|bachelor\|master\|bachelor_master`, `university_id`, `q` | English-taught programmes with institution, credits, duration, description and official Studyinfo URL |
 | `POST` | `/api/chat` | `{"question": "...", "residency": "non_eu"}` | Answer, citations, `cached` flag and `model` used |
 
-Question length is validated between 2 and 500 characters. Residency and
-degree filters are validated by FastAPI (invalid values return HTTP 422).
+Question length is validated between 2 and 500 characters. Residency, type,
+degree-level and institution ID filters are validated by FastAPI (invalid
+values return HTTP 422). The Schools page loads `/api/universities` once and
+then requests `/api/programmes?university_id=...` only for the selected
+institution.
 
 ## How the AI answer cache works
 
@@ -138,9 +143,49 @@ their hash no longer matches. Clear them at any time with
   authorities before relying on it. This project is not an official
   government, Kela, Migri, DVV or institution service.
 - Checklist progress and shortlist choices live only in the visitor's browser
-  `localStorage` (`fsh_residency`, `fsh_done_items`, `fsh_shortlist`).
-- The catalogue is a small curated sample, not the full national offering.
-  "All 600+ on Studyinfo" links to the official portal for the complete list.
+  `localStorage` (`fsh_residency`, `fsh_done_items`, `fsh_shortlist_oids`).
+  Shortlisted programmes are stored by their stable Studyinfo implementation
+  OID, so shortlists survive reseeding and catalogue refreshes.
+
+## English-taught programme catalogue
+
+The Schools catalogue is a snapshot of official Studyinfo/Opintopolku data
+verified on 2026-12-26:
+
+- **36 institutions:** all 23 Finnish universities of applied sciences and all
+  13 research universities.
+- **931 English-taught degree offerings:** 294 Bachelor's, 573 Master's and 64
+  combined Bachelor's + Master's implementations. UAS Master's degrees are
+  included; doctoral and continuing-education offerings are not.
+
+Each offering is an English-named implementation from the Konfo API whose
+official teaching-language metadata includes English. Titles, credits,
+durations, descriptions and Studyinfo links come from that record. Descriptions
+are the opening sentences of the official English text, trimmed to at most 280
+characters. Twelve implementations have no usable English prose of their own:
+seven use English text from their parent degree, learning outcomes or structured
+sections, and five use short curated summaries in `DESCRIPTION_OVERRIDES`. A
+factual template is kept only as a last-resort fallback for future refreshes.
+
+This is a catalogue of degree programmes, not the individual course units
+inside each degree. Some official titles include admission-round labels or
+specialisations (for example separate application, online studies or double
+degree); those are kept verbatim so students can recognise the exact Studyinfo
+offering. Always confirm current admissions, fees and requirements on the linked
+Studyinfo page. The app is independent and not an official Studyinfo service.
+
+To refresh the snapshot from the public API (network required, standard library
+only):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\fetch_study_catalogue.py
+.\.venv\Scripts\python.exe scripts\seed_db.py
+```
+
+The refresh script updates only `universities` and `programmes` in
+`data/seed_content.json`; checklist, deadlines, services and knowledge-base
+notes are preserved. Seeding an older database automatically replaces the
+original demo-only programmes table with the new schema.
 
 ## Testing
 
@@ -155,9 +200,9 @@ it needs neither a running model nor network access, and it never touches
 
 ## Possible next steps
 
-- Expand the seed data from official sources and add a periodic re-verification
-  reminder for rows whose `last_verified` date is getting old.
-- Add more cities and institution types, and pagination for the programme list.
+- Re-run the catalogue refresh periodically and add a reminder for rows whose
+  `last_verified` date is getting old.
+- Add pagination or virtual scrolling if even larger programme lists are needed.
 - Move long-term browser-only state behind accounts if multi-device sync is
   needed.
 - Add a linter/formatter (for example Ruff) and a CI workflow that runs the

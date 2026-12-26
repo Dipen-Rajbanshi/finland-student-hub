@@ -79,16 +79,48 @@ CREATE TABLE IF NOT EXISTS universities (
 
 CREATE TABLE IF NOT EXISTS programmes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    oid TEXT NOT NULL UNIQUE,
     university_id INTEGER NOT NULL REFERENCES universities(id),
     title TEXT NOT NULL,
     degree_level TEXT NOT NULL,
-    language TEXT NOT NULL DEFAULT 'English',
-    field TEXT NOT NULL,
-    application_route TEXT NOT NULL,
+    credits INTEGER,
+    duration_months INTEGER,
+    description TEXT NOT NULL,
     source_url TEXT NOT NULL,
     last_verified TEXT NOT NULL
 );
 """
+
+EXPECTED_PROGRAMME_COLUMNS = {
+    "id", "oid", "university_id", "title", "degree_level", "credits",
+    "duration_months", "description", "source_url", "last_verified",
+}
+
+
+def _migrate_programmes_table(conn: sqlite3.Connection) -> None:
+    """Replace the original demo-only programmes table with the catalogue schema."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(programmes)")}
+    if columns == EXPECTED_PROGRAMME_COLUMNS:
+        return
+    # programmes is generated content rebuilt from seed_content.json on every run.
+    conn.execute("DROP TABLE programmes")
+    conn.execute(
+        """
+        CREATE TABLE programmes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            oid TEXT NOT NULL UNIQUE,
+            university_id INTEGER NOT NULL REFERENCES universities(id),
+            title TEXT NOT NULL,
+            degree_level TEXT NOT NULL,
+            credits INTEGER,
+            duration_months INTEGER,
+            description TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            last_verified TEXT NOT NULL
+        )
+        """
+    )
+    conn.commit()
 
 
 def seed(db_path: Path = DB_PATH, seed_path: Path = SEED_PATH) -> None:
@@ -107,6 +139,7 @@ def seed(db_path: Path = DB_PATH, seed_path: Path = SEED_PATH) -> None:
     try:
         conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(SCHEMA_SQL)
+        _migrate_programmes_table(conn)
 
         # The connection context manager commits on success and rolls back on error.
         with conn:
@@ -143,8 +176,8 @@ def seed(db_path: Path = DB_PATH, seed_path: Path = SEED_PATH) -> None:
                 )
             for p in payload.get("programmes", []):
                 conn.execute(
-                    "INSERT INTO programmes (university_id, title, degree_level, language, field, application_route, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                    (p["university_id"], p["title"], p["degree_level"], p.get("language", "English"), p["field"], p["application_route"], p["source_url"], p["last_verified"]),
+                    "INSERT INTO programmes (oid, university_id, title, degree_level, credits, duration_months, description, source_url, last_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (p["oid"], p["university_id"], p["title"], p["degree_level"], p.get("credits"), p.get("duration_months"), p["description"], p["source_url"], p["last_verified"]),
                 )
     finally:
         conn.close()

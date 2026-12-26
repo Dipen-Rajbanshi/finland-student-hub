@@ -57,10 +57,11 @@ def test_reseeding_is_idempotent_and_keeps_ids_stable(tmp_path):
     second = _snapshot(db_path)
 
     assert first == second
-    # Stable IDs matter: checklist ticks and shortlist entries are stored by ID in the browser.
+    # Stable IDs matter: checklist ticks are stored by numeric ID in the browser and
+    # programme IDs are exposed by the API. Shortlists use stable Studyinfo OIDs instead.
     assert [row[0] for row in second["checklist_items"]] == list(range(1, 13))
-    assert [row[0] for row in second["programmes"]] == list(range(1, 9))
-    assert [row[0] for row in second["universities"]] == [1, 2, 3, 4, 5, 6]
+    assert [row[0] for row in second["programmes"]] == list(range(1, 932))
+    assert [row[0] for row in second["universities"]] == list(range(1, 37))
 
 
 def test_reseeding_preserves_the_chat_cache(tmp_path):
@@ -153,5 +154,50 @@ def test_seed_reads_files_with_or_without_a_utf8_bom(tmp_path):
     conn = sqlite3.connect(db_path)
     try:
         assert conn.execute("SELECT title FROM checklist_items").fetchall() == [("Row from BOM file",)]
+    finally:
+        conn.close()
+
+
+def test_seed_migrates_the_original_demo_programmes_schema(tmp_path):
+    db_path = tmp_path / "legacy.db"
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.executescript(
+            """
+            CREATE TABLE universities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL, short_name TEXT NOT NULL, institution_type TEXT NOT NULL,
+                city TEXT NOT NULL, website_url TEXT NOT NULL, last_verified TEXT NOT NULL
+            );
+            CREATE TABLE programmes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                university_id INTEGER NOT NULL REFERENCES universities(id),
+                title TEXT NOT NULL, degree_level TEXT NOT NULL,
+                language TEXT NOT NULL DEFAULT 'English', field TEXT NOT NULL,
+                application_route TEXT NOT NULL, source_url TEXT NOT NULL, last_verified TEXT NOT NULL
+            );
+            INSERT INTO universities (id, name, short_name, institution_type, city, website_url, last_verified)
+            VALUES (1, 'Old demo school', 'OLD', 'uas', 'helsinki', 'https://example.test', '2026-12-25');
+            INSERT INTO programmes (university_id, title, degree_level, field, application_route, source_url, last_verified)
+            VALUES (1, 'Old demo programme', 'bachelor', 'Demo', 'Joint Application', 'https://example.test', '2026-12-25');
+            """
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    seed_db.seed(db_path=db_path)
+
+    conn = sqlite3.connect(db_path)
+    try:
+        columns = [row[1] for row in conn.execute("PRAGMA table_info(programmes)")]
+        assert set(columns) == seed_db.EXPECTED_PROGRAMME_COLUMNS
+        assert "field" not in columns and "application_route" not in columns
+        assert conn.execute("SELECT COUNT(*) FROM programmes").fetchone()[0] == 931
+        assert conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0] == 36
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
+        row = conn.execute("SELECT title, description, source_url FROM programmes WHERE oid = ?", ("1.2.246.562.17.00000000000000010027",)).fetchone()
+        assert row[0] == "Bachelor of Business Administration, Aviation Business"
+        assert row[1] and row[2].startswith("https://opintopolku.fi/konfo/en/toteutus/")
     finally:
         conn.close()
