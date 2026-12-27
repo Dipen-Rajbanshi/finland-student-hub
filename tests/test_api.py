@@ -35,6 +35,17 @@ def test_home_page_renders(client):
     assert "???" not in response.text
 
 
+def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
+    response = client.get("/api/meta")
+    assert response.status_code == 200
+    meta = response.json()
+    assert meta["version"] == main_module.__version__ == "0.1.0"
+    assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
+    assert meta["catalogue"]["institutions"] == 36
+    assert meta["catalogue"]["programmes"] == 931
+    assert len(meta["catalogue"]["checksum_sha256"]) == 64
+
+
 def test_journey_for_non_eu_student_is_filtered_and_in_stage_order(client):
     response = client.get("/api/journey", params={"residency": "non_eu", "city": "helsinki"})
     assert response.status_code == 200

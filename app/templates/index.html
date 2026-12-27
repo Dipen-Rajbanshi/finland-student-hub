@@ -214,6 +214,8 @@
     .modal-note { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
     .modal-loading, .modal-error { padding: 42px 12px; text-align: center; color: var(--muted); font-size: 0.94rem; }
     .modal-error .btn-sm { margin-top: 12px; }
+    .app-footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; font-size: 0.76rem; color: var(--muted); line-height: 1.7; }
+    .app-footer strong { font-weight: 600; color: #475569; }
     @media (max-width: 600px) {
       .modal-overlay { padding: 8px; }
       .modal-panel { border-radius: 16px; max-height: 95vh; }
@@ -359,6 +361,7 @@
         </form>
       </div>
     </section>
+    <footer class="app-footer" id="app-footer"></footer>
   </div>
 
   <nav class="bottom-nav" aria-label="Bottom navigation">
@@ -814,12 +817,23 @@
         box.scrollTop = box.scrollHeight;
       }
     }
+    function renderAppMeta(meta) {
+      const footer = document.getElementById("app-footer");
+      if (!meta || !meta.version) { footer.innerHTML = ""; return; }
+      const catalogue = meta.catalogue;
+      let text = `<strong>Finland Student Hub v${esc(meta.version)}</strong>`;
+      if (catalogue) {
+        text += ` &middot; Catalogue snapshot ${esc(catalogue.snapshot_date)} &middot; ${esc(catalogue.institutions)} institutions &middot; ${esc(catalogue.programmes)} English-taught programmes`;
+      }
+      footer.innerHTML = text;
+    }
     async function loadData() {
-      const [jRes, dRes, sRes, uRes] = await Promise.all([
+      const [jRes, dRes, sRes, uRes, mRes] = await Promise.all([
         fetch(`/api/journey?residency=${encodeURIComponent(residency)}&city=helsinki`).then(r => r.json()),
         fetch(`/api/deadlines?residency=${encodeURIComponent(residency)}`).then(r => r.json()),
         fetch(`/api/services?city=helsinki`).then(r => r.json()),
-        fetch(`/api/universities`).then(r => r.json())
+        fetch(`/api/universities`).then(r => r.json()),
+        fetch(`/api/meta`).then(r => r.json())
       ]);
       allItems = jRes.items || [];
       allServices = sRes.services || [];
@@ -828,6 +842,7 @@
       renderJourney();
       renderServices();
       renderSchoolsAndCourses();
+      renderAppMeta(mRes);
     }
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape" && !document.getElementById("programme-modal").hidden) closeProgramme();

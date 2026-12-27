@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -452,6 +453,41 @@ def build_catalogue(
     return institutions, programmes
 
 
+def build_catalogue_meta(
+    institutions: list[dict[str, Any]],
+    programmes: list[dict[str, Any]],
+    verified_on: str,
+) -> dict[str, Any]:
+    """Describe the exact catalogue snapshot so releases and deployments are traceable."""
+    canonical = json.dumps(
+        {"universities": institutions, "programmes": programmes},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    institution_types = Counter(item["institution_type"] for item in institutions)
+    degree_levels = Counter(item["degree_level"] for item in programmes)
+    return {
+        "schema_version": 1,
+        "snapshot_date": verified_on,
+        "source": "Studyinfo / Opintopolku (Finnish National Agency for Education)",
+        "source_url": "https://opintopolku.fi/konfo/en/",
+        "api_root": API_ROOT,
+        "institutions": len(institutions),
+        "programmes": len(programmes),
+        "by_institution_type": {
+            "uas": institution_types.get("uas", 0),
+            "university": institution_types.get("university", 0),
+        },
+        "by_degree_level": {
+            "bachelor": degree_levels.get("bachelor", 0),
+            "master": degree_levels.get("master", 0),
+            "bachelor_master": degree_levels.get("bachelor_master", 0),
+        },
+        "checksum_sha256": hashlib.sha256(canonical).hexdigest(),
+    }
+
+
 # --------------------------------------------------------------------------- #
 # Network layer
 # --------------------------------------------------------------------------- #
@@ -534,11 +570,17 @@ def main(argv: list[str] | None = None) -> int:
     temp_path = seed_path.with_suffix(seed_path.suffix + ".tmp")
     temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp_path.replace(seed_path)
+    meta = build_catalogue_meta(institutions, programmes, args.date)
+    meta_path = seed_path.with_name("catalogue_meta.json")
+    temp_meta = meta_path.with_suffix(".json.tmp")
+    temp_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp_meta.replace(meta_path)
     types = Counter(item["institution_type"] for item in institutions)
     levels = Counter(item["degree_level"] for item in programmes)
     print(f"Updated {seed_path}")
     print(f"  institutions: {len(institutions)} ({types['uas']} UAS, {types['university']} research universities)")
     print(f"  programmes:   {len(programmes)} ({levels['bachelor']} bachelor's, {levels['master']} master's, {levels['bachelor_master']} combined)")
+    print(f"  snapshot:     {args.date} sha256={meta['checksum_sha256'][:16]}...")
     print("Next: run scripts/seed_db.py to rebuild data/app.db")
     return 0
 

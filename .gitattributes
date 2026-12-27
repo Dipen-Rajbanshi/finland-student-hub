@@ -1,0 +1,15 @@
+# Normalise text files to LF in the repository regardless of the developer OS.
+* text=auto eol=lf
+
+# Binary artefacts should never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.db binary
+*.bak binary
+
+# Generated snapshot: keep it diffable as text.
+data/seed_content.json text eol=lf
+data/catalogue_meta.json text eol=lf

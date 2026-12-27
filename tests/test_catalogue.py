@@ -297,3 +297,19 @@ def test_checked_in_snapshot_is_complete_and_consistent():
     # The four curated descriptions cover records with no English prose in the API.
     for oid in catalogue.DESCRIPTION_OVERRIDES:
         assert oid in by_oid and by_oid[oid]["description"]
+
+
+def test_catalogue_metadata_manifest_matches_the_checked_in_snapshot():
+    payload = json.loads(SEED_PATH.read_text(encoding="utf-8-sig"))
+    meta_path = SEED_PATH.with_name("catalogue_meta.json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+
+    expected = catalogue.build_catalogue_meta(payload["universities"], payload["programmes"], "2026-12-26")
+    assert meta == expected
+    assert meta["schema_version"] == 1
+    assert meta["snapshot_date"] == "2026-12-26"
+    assert meta["institutions"] == 36 and meta["programmes"] == 931
+    assert meta["by_institution_type"] == {"uas": 23, "university": 13}
+    assert meta["by_degree_level"] == {"bachelor": 294, "master": 573, "bachelor_master": 64}
+    assert len(meta["checksum_sha256"]) == 64
+    assert meta["source_url"] == "https://opintopolku.fi/konfo/en/"

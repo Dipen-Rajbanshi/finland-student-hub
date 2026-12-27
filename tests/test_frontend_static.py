@@ -1,0 +1,47 @@
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = ROOT / "app" / "templates" / "index.html"
+
+
+def test_template_stays_ascii_and_contains_no_lost_glyphs():
+    text = TEMPLATE.read_bytes().decode("ascii")
+    assert "???" not in text
+    assert "Helsinki Region &middot; Free MVP" in text
+
+
+def test_schools_and_release_ui_hooks_are_present():
+    text = TEMPLATE.read_text(encoding="ascii")
+    for required in [
+        'id="type-chips"',
+        'id="schools-grid"',
+        'id="courses-grid"',
+        'id="courses-toolbar"',
+        'id="programme-modal"',
+        'id="programme-modal-body"',
+        'id="app-footer"',
+        "async function loadCoursesForSchool",
+        "function scrollToCourseSection",
+        "function openProgramme",
+        "function renderProgrammeDetail",
+        "function renderAppMeta",
+        'fetch(`/api/meta`)',
+    ]:
+        assert required in text, required
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed on this machine")
+def test_frontend_check_script_passes_with_node():
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_frontend.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "PASS frontend checks" in result.stdout

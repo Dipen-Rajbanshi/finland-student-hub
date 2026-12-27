@@ -8,10 +8,12 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
+from app import __version__
 from app.services.rag import answer_question
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "app.db"
+CATALOGUE_META_PATH = BASE_DIR / "data" / "catalogue_meta.json"
 
 app = FastAPI(title="Finland Student Hub MVP")
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
@@ -37,6 +39,16 @@ class ChatRequest(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
     return templates.TemplateResponse(request, "index.html", {"request": request})
+
+
+@app.get("/api/meta")
+def get_meta():
+    """Expose the running app version and the provenance of its catalogue snapshot."""
+    try:
+        catalogue = json.loads(CATALOGUE_META_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        catalogue = None
+    return {"version": __version__, "catalogue": catalogue}
 
 
 @app.get("/api/journey")

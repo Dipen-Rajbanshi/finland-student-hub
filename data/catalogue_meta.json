@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-26",
+  "source": "Studyinfo / Opintopolku (Finnish National Agency for Education)",
+  "source_url": "https://opintopolku.fi/konfo/en/",
+  "api_root": "https://opintopolku.fi/konfo-backend",
+  "institutions": 36,
+  "programmes": 931,
+  "by_institution_type": {
+    "uas": 23,
+    "university": 13
+  },
+  "by_degree_level": {
+    "bachelor": 294,
+    "master": 573,
+    "bachelor_master": 64
+  },
+  "checksum_sha256": "65a3d466d412828272b95a970f6458b984ed23b7095dd0f0705b5d424534ae3a"
+}
