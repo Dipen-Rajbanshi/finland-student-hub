@@ -8,7 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Retired the Journey checklist tab and replaced it with the complete **Study in Finland: the complete guide** on Home: five expandable stages with plain-language explanations, comparison tables, numbered actions, warnings, official links and review date.
+- Retired the Journey checklist and both numbered stage lists. Home is now a needs-based **"What do you need help with?"** guide with five plain-language task cards and direct links: find a degree, apply, residence permit, student housing, and separate DVV/Kela links.
+- Added a dedicated **Apply for a degree** guide with joint/separate/continuous routes, requirements, numbered actions, offer acceptance/enrolment and the moved 2027 deadline cards. Citizenship/status selection moved into AI Chat only.
 - "Nordic Aurora" visual redesign: modern typography, aurora-gradient hero, glass navigation, refined cards, pills, filters and responsive mobile styling.
 - Homepage journey overview explaining Finnish higher education, choosing degree programmes, joint vs separate application routes, admission steps and settling in Finland, with official links.
 - Schools uses the guided flow **institution type → institution dropdown → degree programmes → degree detail**.

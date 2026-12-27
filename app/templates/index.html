@@ -263,6 +263,39 @@
     .guide-callout { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid rgba(99,102,241,.14); font-size: .84rem; color: #3730a3; line-height: 1.65; }
     .guide-sources { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 16px; padding-top: 13px; border-top: 1px dashed rgba(15,23,42,.1); font-size: .76rem; color: var(--muted); }
     .guide-sources a { color: var(--accent); }
+    .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .help-card { position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: 26px; background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.98); box-shadow: 0 15px 38px rgba(30,41,59,.075); backdrop-filter: blur(14px); transition: transform .2s ease, box-shadow .2s ease; }
+    .help-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(30,41,59,.12); }
+    .help-card:nth-child(1) { --help-a: #6366f1; --help-b: #8b5cf6; }
+    .help-card:nth-child(2) { --help-a: #2563eb; --help-b: #06b6d4; }
+    .help-card:nth-child(3) { --help-a: #7c3aed; --help-b: #db2777; }
+    .help-card:nth-child(4) { --help-a: #0891b2; --help-b: #10b981; }
+    .help-card:nth-child(5) { --help-a: #d97706; --help-b: #e11d48; }
+    .help-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; font-size: 1.35rem; margin-bottom: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--help-a) 12%, white), color-mix(in srgb, var(--help-b) 12%, white)); border: 1px solid color-mix(in srgb, var(--help-a) 15%, transparent); }
+    .help-card h3 { font-family: "Sora", sans-serif; font-size: 1.04rem; line-height: 1.4; letter-spacing: -.02em; margin: 0 0 8px; }
+    .help-card p { color: #526079; font-size: .88rem; line-height: 1.7; margin: 0 0 15px; }
+    .help-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .help-links a, .help-links button { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 8px 13px; font-family: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(15,23,42,.08); background: #fff; color: #334155; transition: all .18s ease; }
+    .help-links a.primary, .help-links button.primary { border: 0; background: linear-gradient(135deg, var(--help-a), var(--help-b)); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--help-a) 24%, transparent); }
+    .help-links a:hover, .help-links button:hover { transform: translateY(-1px); text-decoration: none; filter: brightness(.98); }
+    .compare-pop { margin: 2px 0 14px; padding: 10px 12px; border-radius: 13px; background: #f8faff; border: 1px solid rgba(99,102,241,.12); font-size: .8rem; color: #475569; line-height: 1.65; }
+    .compare-pop summary { cursor: pointer; font-weight: 700; color: var(--help-a); }
+    .compare-pop p { margin: 8px 0 0; font-size: .8rem; }
+    .secondary-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 15px 18px; border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.9); font-size: .86rem; color: #526079; }
+    .secondary-strip button { border: 0; background: #fff; border-radius: 999px; padding: 8px 14px; font-family: inherit; font-weight: 700; color: var(--accent); cursor: pointer; box-shadow: 0 4px 12px rgba(30,41,59,.06); }
+    .apply-shell { background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.96); border-radius: 28px; padding: 28px; box-shadow: 0 16px 44px rgba(30,41,59,.08); backdrop-filter: blur(14px); }
+    .apply-shell h2 { font-family: "Sora", sans-serif; font-size: 1.65rem; letter-spacing: -.03em; margin: 0 0 8px; }
+    .apply-shell .lead { color: #526079; font-size: .95rem; line-height: 1.7; max-width: 760px; margin: 0 0 8px; }
+    .apply-shell h3 { font-family: "Sora", sans-serif; font-size: 1.02rem; margin: 26px 0 10px; color: #1e1b4b; }
+    .apply-shell p, .apply-shell li { color: #475569; font-size: .9rem; line-height: 1.72; }
+    .apply-shell .guide-actions li { font-size: .88rem; }
+    .apply-offer { margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, #ecfeff, #eef2ff); border: 1px solid rgba(6,182,212,.16); }
+    .apply-offer h3 { margin: 0 0 6px; }
+    .back-home { display: inline-flex; align-items: center; gap: 6px; border: 0; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 8px 14px; font-family: inherit; font-weight: 700; font-size: .8rem; cursor: pointer; margin-bottom: 18px; }
+    .chat-scope-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    .scope-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #eef2ff; border: 1px solid rgba(99,102,241,.12); }
+    .scope-toggle button { border: 0; background: transparent; padding: 5px 10px; border-radius: 999px; font-family: inherit; font-size: .72rem; font-weight: 700; color: #64748b; cursor: pointer; }
+    .scope-toggle button.active { background: #fff; color: var(--accent); box-shadow: 0 2px 8px rgba(30,41,59,.1); }
     @media (max-width: 600px) {
       .modal-overlay { padding: 8px; }
       .modal-panel { border-radius: 16px; max-height: 95vh; }
@@ -437,123 +470,106 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <div class="eyebrow">Your journey starts here</div>
-            <h2>Study in Finland, one clear step at a time.</h2>
-            <p>Understand your options, choose the right degree and navigate applications with confidence &mdash; from first exploration to settling in Finland.</p>
-          </div>
-          <div class="pill-toggle">
-            <button id="btn-non-eu" type="button" onclick="setResidency('non_eu')">Non-EU/EEA</button>
-            <button id="btn-eu" type="button" onclick="setResidency('eu')">EU/EEA</button>
+            <h2>Studying in Finland: a guide for international students.</h2>
+            <p>Practical answers about degrees, applications, permits, housing and everyday life &mdash; with official links so you can always check the details.</p>
           </div>
         </div>
       </div>
 
-      <div class="quick-grid">
-        <button class="quick-card" onclick="switchTab('schools')"><div class="q-icon">&#127891;</div><strong>Explore Degree Programmes</strong><span>Compare universities and UAS</span></button>
-        <button class="quick-card" onclick="switchTab('directory')"><div class="q-icon">&#128222;</div><strong>Student Services</strong><span>Health, housing, transit and support</span></button>
-        <button class="quick-card" onclick="switchTab('chat')"><div class="q-icon">&#10024;</div><strong>Ask the Assistant</strong><span>Answers grounded in verified notes</span></button>
+      <div class="section-title"><span>What do you need help with?</span><span class="meta">Plain answers &middot; Official sources</span></div>
+      <div class="help-grid">
+        <article class="help-card">
+          <div class="help-icon">&#127891;</div>
+          <h3>Find a degree in Finland</h3>
+          <p>Browse English-taught programmes. Not sure what UAS means? Compare it with a university here.</p>
+          <details class="compare-pop">
+            <summary>UAS or university?</summary>
+            <p><strong>Universities</strong> focus on research and scientific education. <strong>Universities of Applied Sciences (UAS)</strong> focus on practical, working-life-oriented education. Both can award Bachelor's and Master's degrees.</p>
+          </details>
+          <div class="help-links">
+            <button class="primary" type="button" onclick="switchTab('schools')">Browse degree programmes &rarr;</button>
+            <a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="help-card">
+          <div class="help-icon">&#128221;</div>
+          <h3>Apply for a degree</h3>
+          <p>Find your programme's deadline, entry requirements and where to apply. Already got an offer? See how to accept it and enrol.</p>
+          <div class="help-links">
+            <button class="primary" type="button" onclick="switchTab('apply')">Open application guide &rarr;</button>
+            <a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="help-card">
+          <div class="help-icon">&#128706;</div>
+          <h3>Check if I need a residence permit</h3>
+          <p>See whether you need a student residence permit or should register your right of residence instead.</p>
+          <div class="help-links">
+            <a class="primary" href="https://migri.fi/en/information-for-students" target="_blank" rel="noopener">Student residence permit &rarr;</a>
+            <a href="https://migri.fi/en/eu-citizen" target="_blank" rel="noopener">EU right of residence &rarr;</a>
+          </div>
+        </article>
+
+        <article class="help-card">
+          <div class="help-icon">&#127968;</div>
+          <h3>Find student housing</h3>
+          <p>Find student housing providers by city and see how to apply. For the Helsinki region, start with Hoas.</p>
+          <div class="help-links">
+            <button class="primary" type="button" onclick="showHousingDirectory()">Browse housing services &rarr;</button>
+            <a href="https://hoas.fi/en/" target="_blank" rel="noopener">Hoas &rarr;</a>
+          </div>
+        </article>
+
+        <article class="help-card">
+          <div class="help-icon">&#128203;</div>
+          <h3>Register my address or check Kela</h3>
+          <p><strong>DVV</strong> handles address and population registration. <strong>Kela</strong> handles benefits and the student healthcare fee.</p>
+          <div class="help-links">
+            <a class="primary" href="https://dvv.fi/en/foreigner-registration" target="_blank" rel="noopener">DVV registration &rarr;</a>
+            <a class="primary" href="https://www.kela.fi/students" target="_blank" rel="noopener">Kela for students &rarr;</a>
+          </div>
+        </article>
       </div>
 
-      <div class="section-title"><span>Study in Finland at a glance</span><span class="meta">5 stages &middot; Select a stage for the full guide</span></div>
-      <div class="stage-overview">
-        <article class="overview-card">
-          <div class="overview-num"><b>01</b><em>Understand</em></div>
-          <h4>How Finnish higher education works</h4>
-          <p>Finland has two main higher-education paths. Both can offer English-taught degrees.</p>
-          <ul><li><strong>Universities</strong> emphasise research and scientific education.</li><li><strong>Universities of Applied Sciences (UAS)</strong> emphasise practical, working-life skills.</li><li>Degrees include Bachelor's, Master's and combined programmes.</li></ul>
-          <a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Explore Studyinfo &rarr;</a>
-        </article>
-        <article class="overview-card">
-          <div class="overview-num"><b>02</b><em>Choose</em></div>
-          <h4>Choose degree programmes</h4>
-          <p>Students normally apply to degree programmes, not individual course units.</p>
-          <ul><li>Compare level, field, language, city and duration.</li><li>Read the curriculum and check tuition and scholarships.</li><li>Use Schools to explore institutions, degrees and majors.</li></ul>
-          <a href="#guide-stage-2" onclick="openGuideStage(2)">Read stage guide &darr;</a>
-        </article>
-        <article class="overview-card">
-          <div class="overview-num"><b>03</b><em>Apply</em></div>
-          <h4>Know your application route</h4>
-          <p>There is no single rule for every programme. Check the route before preparing documents.</p>
-          <ul><li><strong>Joint application</strong> is centralised through Studyinfo for many Bachelor's programmes; one application can include several choices.</li><li><strong>Separate application</strong> is used by many Master's and other programmes with their own periods.</li><li>Rolling or continuous admission mainly applies to specific open or continuing routes &mdash; verify each programme.</li></ul>
-          <a href="#guide-stage-3" onclick="openGuideStage(3)">Read stage guide &darr;</a>
-        </article>
-        <article class="overview-card">
-          <div class="overview-num"><b>04</b><em>Admissions</em></div>
-          <h4>Apply, get admitted, enrol</h4>
-          <p>Requirements and admission methods depend on the degree and institution.</p>
-          <ul><li>Check eligibility, language and document requirements.</li><li>Register for entrance exams or assignments where required.</li><li>Submit before the deadline, then accept your offer and enrol if admitted.</li></ul>
-          <a href="#guide-stage-4" onclick="openGuideStage(4)">Read stage guide &darr;</a>
-        </article>
-        <article class="overview-card">
-          <div class="overview-num"><b>05</b><em>Settle</em></div>
-          <h4>Prepare for life in Finland</h4>
-          <p>Once you have a study place, the next tasks depend on your residency and situation.</p>
-          <ul><li>Arrange residence permit or EU right-of-residence registration where applicable.</li><li>Plan housing, insurance and arrival.</li><li>After arrival: DVV registration, student healthcare, transit and daily life.</li></ul>
-          <a href="#guide-stage-5" onclick="openGuideStage(5)">Read stage guide &darr;</a>
-        </article>
+      <div class="secondary-strip">
+        <span>Still unsure where to start? Ask the AI assistant in plain language &mdash; it answers from the app's verified notes and cites sources.</span>
+        <button type="button" onclick="switchTab('chat')">Ask AI Chat &rarr;</button>
       </div>
+    </section>
 
-      <div class="section-title"><span>Study in Finland: the complete guide</span><span class="meta">Overview reviewed 2026-12-27 &middot; Always verify official pages</span></div>
+    <!-- APPLICATION GUIDE -->
+    <section id="tab-apply" class="view">
+      <div class="apply-shell">
+        <button class="back-home" type="button" onclick="switchTab('home')">&larr; Back to home</button>
+        <h2>Apply for a degree</h2>
+        <p class="lead">Applications are made to degree programmes. The route, deadline, requirements and place of application depend on the programme and intake &mdash; always confirm them on the official programme page.</p>
 
-      <details class="guide-stage" id="guide-stage-1" open>
-        <summary><span class="guide-badge">01</span><span class="guide-summary-text"><strong>Understand Finnish higher education</strong><span>Two higher-education paths, degree levels, language and costs.</span></span></summary>
-        <div class="guide-content">
-          <h4>What it means</h4>
-          <p>Finland has two main types of higher-education institutions. Both can offer Bachelor's and Master's degrees, and many programmes are taught entirely in English.</p>
-          <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Institution type</th><th>Focus</th><th>Typical qualifications</th></tr></thead><tbody><tr><td>University</td><td>Scientific and research-based education; academic and analytical careers.</td><td>Bachelor's, Master's and doctoral degrees.</td></tr><tr><td>University of Applied Sciences (UAS)</td><td>Practical, working-life-oriented professional education and applied projects.</td><td>UAS Bachelor's and UAS Master's degrees.</td></tr></tbody></table></div>
-          <h4>What to know before choosing</h4>
-          <ul><li><strong>Degree level:</strong> a Bachelor's is the first higher-education degree; a Master's builds on it. Some programmes combine both.</li><li><strong>Language:</strong> English-taught degrees are available, but not every programme is taught in English.</li><li><strong>Credits and duration:</strong> studies are measured in ECTS credits. Duration and credit totals differ by degree.</li><li><strong>Tuition:</strong> many non-EU/EEA students pay tuition fees for English-taught degrees, while scholarships may be available. Eligibility and fees depend on the programme and your situation.</li></ul>
-          <div class="guide-callout">Choose UAS or Research Universities in <strong>Schools</strong>, then open a degree to see its official overview, structure, career opportunities and tuition information.</div>
-          <div class="guide-sources"><span>Official sources:</span><a href="https://www.studyinfinland.fi/" target="_blank" rel="noopener">Study in Finland</a><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo</a></div>
+        <h3>How and where to apply</h3>
+        <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Route</th><th>What it generally means</th><th>Where to apply</th></tr></thead><tbody><tr><td>Joint application</td><td>Centralised application for many Bachelor's programmes. One application can include several choices, usually up to the official maximum.</td><td>Studyinfo</td></tr><tr><td>Separate application</td><td>Programme- or institution-specific admission with its own period and criteria. Common for many Master's programmes and some other offerings.</td><td>Usually Studyinfo or the institution's official instructions</td></tr><tr><td>Open / continuous / rolling routes</td><td>Individual courses, open UAS studies or continuing education with their own registration rules. Not the default route for first-time degree applicants.</td><td>The institution or its study-guide system</td></tr></tbody></table></div>
+        <div class="guide-callout"><strong>Continuous admission is route-specific.</strong> Only use a rolling or continuous route when the official programme page explicitly offers it. Do not assume it applies to regular degree admissions.</div>
+
+        <h3>What to do</h3>
+        <ol class="guide-actions">
+          <li><strong>Check entry requirements.</strong> Confirm accepted qualifications, language proficiency and any programme-specific criteria.</li>
+          <li><strong>Prepare required documents.</strong> Requirements differ by institution and route; follow the official certificate and identification instructions exactly.</li>
+          <li><strong>Register for entrance exams or assignments where required.</strong> Check whether registration is separate from submitting the application.</li>
+          <li><strong>Submit through the correct route before the deadline.</strong> Complete every required section and attachment for your target intake.</li>
+          <li><strong>Wait for the official result.</strong> Results follow the programme's published schedule and may include waiting-list or appeal information.</li>
+        </ol>
+
+        <h3>Key upcoming deadlines (2027)</h3>
+        <div class="deadlines-grid" id="deadlines-grid"></div>
+
+        <div class="apply-offer">
+          <h3>Already got an offer?</h3>
+          <p>Read your official offer carefully. Accepting a study place can be binding, so check the instructions and deadline before confirming. If you accept, enrol as attending by the deadline and follow the institution's registration instructions.</p>
         </div>
-      </details>
 
-      <details class="guide-stage" id="guide-stage-2">
-        <summary><span class="guide-badge">02</span><span class="guide-summary-text"><strong>Choose degree programmes</strong><span>Apply to programmes, not individual course units.</span></span></summary>
-        <div class="guide-content">
-          <h4>What it means</h4>
-          <p>In regular degree admissions you apply to a <strong>degree programme</strong> at an institution. Individual courses are normally studied after enrolment as part of the curriculum, or separately through open or exchange routes.</p>
-          <h4>What to do</h4>
-          <ol class="guide-actions"><li><strong>Explore the official catalogue.</strong> In this app, choose UAS or Research Universities, select an institution and open a degree. For Haaga-Helia ITBBA you can also explore its majors and mapped courses.</li><li><strong>Shortlist programmes you could genuinely study.</strong> In joint application you may be able to include several choices in one application; confirm the current limit in the official instructions.</li><li><strong>Compare the right things.</strong> Check degree level, field, institution type, teaching language, campus, duration, ECTS credits, curriculum and tuition.</li><li><strong>Check the entry requirements.</strong> Qualification, language proficiency, entrance exams and required documents vary by programme.</li><li><strong>Open the official programme page.</strong> Use the Studyinfo or institution link to confirm the details for your intended intake.</li></ol>
-          <div class="guide-callout"><strong>How to read the catalogue:</strong> these are English-taught degree offerings. Programme titles can include admission-round labels such as separate application, double degree or autumn intake. Always confirm that the offering is open to you.</div>
-          <div class="guide-sources"><span>Official source:</span><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo degree search</a><a href="javascript:void(0)" onclick="switchTab('schools')">Open Schools &rarr;</a></div>
-        </div>
-      </details>
-
-      <details class="guide-stage" id="guide-stage-3">
-        <summary><span class="guide-badge">03</span><span class="guide-summary-text"><strong>Know how and where to apply</strong><span>Joint application, separate application and continuous routes.</span></span></summary>
-        <div class="guide-content">
-          <h4>Application routes are not the same</h4>
-          <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Route</th><th>What it generally means</th><th>Where to apply</th></tr></thead><tbody><tr><td>Joint application</td><td>Centralised application for many Bachelor's programmes. One application can include several programme choices, usually up to the official maximum.</td><td>Studyinfo</td></tr><tr><td>Separate application</td><td>Programme or institution-specific admission with its own application period, criteria and instructions. Common for many Master's programmes and some other offerings.</td><td>Usually Studyinfo's separate application or the institution's official instructions</td></tr><tr><td>Open / continuous / rolling routes</td><td>Individual courses, open UAS studies or continuing education with their own registration rules. These are not the normal route for first-time degree applicants.</td><td>The institution or its study-guide system</td></tr></tbody></table></div>
-          <h4>What to do</h4>
-          <ol class="guide-actions"><li><strong>Find the route for each shortlisted programme.</strong> Do not assume every English-taught degree uses the same application.</li><li><strong>Note the application and enrolment periods.</strong> Deadlines are set per intake and route; time zone and year matter.</li><li><strong>Check where the application is submitted.</strong> Most joint applications go through Studyinfo, while separate routes may require different steps.</li><li><strong>Read the admission criteria before paying anything or preparing documents.</strong> Confirm eligibility, tuition and scholarship rules for that specific programme.</li></ol>
-          <div class="guide-callout"><strong>About "rolling admissions":</strong> continuous or rolling registration exists for certain open, continuing or institution-specific routes, but it is not the default for degree programmes. Only use it when the official programme page explicitly offers it.</div>
-          <div class="guide-sources"><span>Official sources:</span><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo</a><a href="https://www.studyinfinland.fi/" target="_blank" rel="noopener">Study in Finland</a></div>
-        </div>
-      </details>
-
-      <details class="guide-stage" id="guide-stage-4">
-        <summary><span class="guide-badge">04</span><span class="guide-summary-text"><strong>Apply, get admitted and enrol</strong><span>From requirements and entrance exams to accepting your place.</span></span></summary>
-        <div class="guide-content">
-          <h4>What usually happens</h4>
-          <ol class="guide-actions"><li><strong>Check eligibility.</strong> Confirm which previous qualifications and language proficiency the programme accepts.</li><li><strong>Prepare required documents.</strong> Requirements differ by institution and route; follow the official certificate and identification instructions exactly.</li><li><strong>Register for admission tests where required.</strong> Entrance exams, assignments or interviews may be part of selection. Check whether registration is separate from the application.</li><li><strong>Submit before the deadline.</strong> Complete all required sections, attachments and application periods. Late or incomplete applications may not be considered.</li><li><strong>Wait for the official result.</strong> Results arrive according to the programme's published schedule and may include waiting-list or appeal information.</li><li><strong>Accept the offer and enrol by the deadline.</strong> Accepting a study place can be binding, so read the official instructions before confirming. Enrol as attending if you start studies.</li></ol>
-          <div class="guide-callout"><strong>Never rely on a generic checklist for deadlines or documents.</strong> Each programme publishes its own admissions criteria. Follow its official Studyinfo page and the institution's instructions for your intake.</div>
-          <div class="guide-sources"><span>Official source:</span><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo</a></div>
-        </div>
-      </details>
-
-      <details class="guide-stage" id="guide-stage-5">
-        <summary><span class="guide-badge">05</span><span class="guide-summary-text"><strong>Prepare for Finland</strong><span>Permit or registration, housing, arrival and settling in.</span></span></summary>
-        <div class="guide-content">
-          <h4>After you have a study place</h4>
-          <ol class="guide-actions"><li><strong>Sort out your right to enter and stay.</strong> Non-EU/EEA degree students generally need a residence permit; EU/EEA citizens usually register their right of residence when staying for longer. Check Migri and your institution's instructions.</li><li><strong>Plan tuition, funding and insurance.</strong> Follow your programme's official tuition and scholarship rules, and check insurance requirements for your permit and stay.</li><li><strong>Arrange housing early.</strong> Apply as soon as your study place is confirmed. Housing is often competitive, especially near intake.</li><li><strong>Prepare for arrival.</strong> Plan travel, temporary accommodation, essential documents and what to bring.</li><li><strong>Complete local formalities.</strong> Depending on your situation: DVV population registration and personal identity code, student healthcare through Kela/YTHS/FSHS, student transport discounts and banking.</li><li><strong>Use the Directory.</strong> Official services, health contacts, housing and crisis lines are listed in the Services tab.</li></ol>
-          <div class="guide-callout">Personal circumstances matter: EU/EEA and non-EU/EEA students follow different immigration and tuition paths. Use this overview to understand the process, then confirm your own obligations with the official authority.</div>
-          <div class="guide-sources"><span>Official sources:</span><a href="https://migri.fi/en/information-for-students" target="_blank" rel="noopener">Migri</a><a href="https://dvv.fi/en/foreigner-registration" target="_blank" rel="noopener">DVV</a><a href="https://www.kela.fi/students" target="_blank" rel="noopener">Kela</a><a href="https://www.yths.fi/en/" target="_blank" rel="noopener">YTHS</a></div>
-        </div>
-      </details>
-
-      <div class="section-title"><span>Key Upcoming Deadlines (2027)</span><span class="meta">Always check the official programme page</span></div>
-      <div class="deadlines-grid" id="deadlines-grid"></div>
+        <h3>Official sources</h3>
+        <div class="guide-sources"><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a><a href="https://www.studyinfinland.fi/" target="_blank" rel="noopener">Study in Finland &rarr;</a><span>Application overview reviewed 2026-12-27. Always verify current programme instructions.</span></div>
+      </div>
     </section>
 
     <!-- SCHOOLS (Guided 3-step selector) -->
@@ -611,7 +627,14 @@
     <section id="tab-chat" class="view">
       <div class="section-title">
         <span>AI Student Assistant</span>
-        <span class="meta" id="chat-scope-label">Scope: Non-EU/EEA</span>
+        <span class="chat-scope-row">
+          <span class="meta">Only for answers that depend on it &mdash; your status:</span>
+          <span class="scope-toggle">
+            <button id="btn-non-eu" type="button" class="active" onclick="setResidency('non_eu')">Non-EU/EEA</button>
+            <button id="btn-eu" type="button" onclick="setResidency('eu')">EU/EEA</button>
+          </span>
+          <span class="meta" id="chat-scope-label">Scope: Non-EU/EEA</span>
+        </span>
       </div>
       <div class="chat-box">
         <div class="chat-messages" id="chat-messages">
@@ -707,12 +730,6 @@
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function openGuideStage(number) {
-      const stage = document.getElementById(`guide-stage-${number}`);
-      if (!stage) return;
-      stage.open = true;
-      stage.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
     function syncResidencyUI() {
       document.getElementById("btn-non-eu").classList.toggle("active", residency === "non_eu");
       document.getElementById("btn-eu").classList.toggle("active", residency === "eu");
@@ -725,6 +742,10 @@
       const keys = ["all", "admissions", "immigration", "housing", "health", "transit", "crisis"];
       document.querySelectorAll("#cat-chips .chip").forEach((c, i) => c.classList.toggle("active", keys[i] === cat));
       renderServices();
+    }
+    function showHousingDirectory() {
+      switchTab('directory');
+      setCategory('housing');
     }
     function selectType(type) {
       selectedType = type;
