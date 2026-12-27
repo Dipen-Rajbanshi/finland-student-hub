@@ -13,8 +13,7 @@ project is easy to run, read and extend.
 
 | Area | What it does |
 | --- | --- |
-| **Home** | Shows checklist progress and upcoming application deadlines for 2027. |
-| **Journey** | Four-stage checklist (apply, immigration, housing, after arrival) filtered by EU/EEA or non-EU/EEA residency. Ticks are saved in the browser. |
+| **Home** | Complete study-in-Finland guide: a five-stage overview plus expandable detailed sections covering the Finnish education system, choosing degree programmes, joint/separate/continuous application routes, admissions and enrolment, and preparing for Finland. Also shows upcoming 2027 deadlines. The old checklist Journey tab has been retired. |
 | **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Selecting an institution scrolls directly to its programme list. Each card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Clicking a card opens a detailed dialog with the full official overview, study facts, structure and specialisations, career opportunities, tuition and scholarship information where officially published. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
 | **AI Chat** | Answers questions from curated knowledge-base notes. Uses a local Ollama model when available and falls back to quoting the closest notes when it is not. |
@@ -121,7 +120,7 @@ answers as soon as Ollama is available.
 | Method | Path | Query / body | Returns |
 | --- | --- | --- | --- |
 | `GET` | `/` | – | Single-page frontend |
-| `GET` | `/api/journey` | `residency=eu\|non_eu`, `city` | Checklist items for that profile |
+| `GET` | `/api/journey` | `residency=eu\|non_eu`, `city` | Legacy checklist data retained for API compatibility; no longer shown in the UI |
 | `GET` | `/api/deadlines` | `residency=eu\|non_eu` | Application deadlines |
 | `GET` | `/api/services` | `city`, `category` | Directory services |
 | `GET` | `/api/universities` | `institution_type=all\|university\|uas` | Every institution with its type, city, official website and English-taught programme count |
@@ -167,7 +166,7 @@ their hash no longer matches. Clear them at any time with
   authorities before relying on it. This project is not an official
   government, Kela, Migri, DVV or institution service.
 - Checklist progress and shortlist choices live only in the visitor's browser
-  `localStorage` (`fsh_residency`, `fsh_done_items`, `fsh_shortlist_oids`).
+  `localStorage` (`fsh_residency`, `fsh_shortlist_oids`).
   Shortlisted programmes are stored by their stable Studyinfo implementation
   OID, so shortlists survive reseeding and catalogue refreshes.
 

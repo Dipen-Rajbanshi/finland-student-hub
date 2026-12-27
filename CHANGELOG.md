@@ -8,6 +8,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Retired the Journey checklist tab and replaced it with the complete **Study in Finland: the complete guide** on Home: five expandable stages with plain-language explanations, comparison tables, numbered actions, warnings, official links and review date.
 - "Nordic Aurora" visual redesign: modern typography, aurora-gradient hero, glass navigation, refined cards, pills, filters and responsive mobile styling.
 - Homepage journey overview explaining Finnish higher education, choosing degree programmes, joint vs separate application routes, admission steps and settling in Finland, with official links.
 - Schools uses the guided flow **institution type → institution dropdown → degree programmes → degree detail**.
