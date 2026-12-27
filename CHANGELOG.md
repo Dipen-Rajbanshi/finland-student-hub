@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to Finland Student Hub are recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Planned
+
+- Journey v2: replace the static stages with personalised next steps.
+- Connect shortlisted programmes to an Application Plan.
+- Add verified application-route and admissions-requirement guidance with official sources.
+
+## [0.1.0] - 2026-12-27
+
+First versioned release. Catalogue data snapshot: **2026-12-26**.
+
+### Added
+
+- Three-step Schools explorer: choose UAS or research universities, browse every institution of that type, then view all English-taught degree programmes for the selected institution.
+- Complete official catalogue snapshot: 36 institutions (23 UAS, 13 research universities) and 931 English-taught degree offerings (294 Bachelor's, 573 Master's, 64 combined Bachelor's + Master's).
+- Rich programme detail dialog with official overview, study facts, structure, specialisations, career opportunities, further-study information, tuition, scholarships, career titles and keywords.
+- `GET /api/programmes/{oid}` programme detail API; list responses stay lightweight.
+- Reproducible Studyinfo/Opintopolku catalogue refresh script that writes `data/catalogue_meta.json` with snapshot date, counts and SHA-256 checksum.
+- `GET /api/meta` and site footer showing the running application version and catalogue snapshot provenance.
+- Automatic scroll from a selected institution to its rendered programme list.
+- Course search and degree-level filters within an institution; shortlist persistence uses stable Studyinfo OIDs.
+- Frontend static checks, expanded automated tests, GitHub Actions CI and tag-driven release workflows.
+- Maintainer runbook and funding guide.
+
+### Changed
+
+- Replaced the original demo-only eight-programme catalogue with the full official English-taught degree catalogue.
+- Programme shortlists are stored by Studyinfo implementation OID in `fsh_shortlist_oids`.
+- README now documents setup, APIs, caching, data refresh, release process and funding options.
+
+### Fixed
+
+- Fallback AI answers are no longer cached permanently, and cached answers invalidate when the knowledge base, prompt or model changes.
+- Database connections always commit or roll back and close.
+- Seeding is deterministic, transactional and preserves stable IDs; old demo programme schemas migrate automatically.
+- Restored corrupted UI glyphs and hardened browser-storage access.
+- Clicking **View Programmes** now visibly brings the programme list into view instead of leaving it below the long institution grid.
+
+### Data
+
+- Source: Studyinfo / Opintopolku Konfo API, Finnish National Agency for Education.
+- Catalogue checksum and exact counts: see `data/catalogue_meta.json`.
+- Official programme records are the source of programme details. Finnish/Swedish-only prose is not shown in the English detail view.
+
