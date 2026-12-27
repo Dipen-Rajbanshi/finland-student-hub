@@ -14,9 +14,16 @@ def test_template_stays_ascii_and_contains_no_lost_glyphs():
     assert "???" not in text
     assert "Study in Finland &middot; Guided companion" in text
     assert "class=\"stage-overview\"" in text
-    assert "The Finnish study journey, explained" in text
+    assert "Study in Finland at a glance" in text
+    assert "Study in Finland: the complete guide" in text
+    assert '"guide-stage"' in text and 'id="guide-stage-1"' in text and 'id="guide-stage-5"' in text
+    assert "function openGuideStage" in text
     assert "Joint application" in text and "Separate application" in text
     assert "Nordic Aurora redesign" in text
+    # Journey checklist UI is retired in favour of the complete Home overview.
+    assert 'id="tab-journey"' not in text
+    assert 'data-tab="journey"' not in text
+    assert "function renderJourney()" not in text
 
 
 def test_schools_and_release_ui_hooks_are_present():
