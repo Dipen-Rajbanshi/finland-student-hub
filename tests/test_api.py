@@ -46,6 +46,18 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     assert len(meta["catalogue"]["checksum_sha256"]) == 64
 
 
+def test_haaga_pilot_endpoint_returns_individual_course_implementations(client):
+    response = client.get("/api/haaga/pilot")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["institution"] == "Haaga-Helia University of Applied Sciences"
+    assert payload["target_intake"] == "Autumn 2027"
+    assert "latest officially published" in payload["scheduling_notice"].lower()
+    assert len(payload["courses"]) == 91
+    assert sum(len(course["implementations"]) for course in payload["courses"]) == 144
+    assert all(i["language"] == "English" for course in payload["courses"] for i in course["implementations"])
+
+
 def test_journey_for_non_eu_student_is_filtered_and_in_stage_order(client):
     response = client.get("/api/journey", params={"residency": "non_eu", "city": "helsinki"})
     assert response.status_code == 200

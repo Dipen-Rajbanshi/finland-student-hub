@@ -173,6 +173,24 @@ their hash no longer matches. Clear them at any time with
 
 ## English-taught programme catalogue
 
+### Haaga-Helia ITBBA individual-course pilot
+
+The **HH Pilot** tab is the first individual-course slice. It is built from the
+official Haaga-Helia Peppi study guide for the English-taught Bachelor's Degree
+Programme in Business Information Technology (ITBBA), Pasila. Snapshot
+2026-12-27: **91 English-taught course units** and **144 current/upcoming
+implementations** with dates, enrolment status, study mode and official course
+links. These are the latest officially published implementations attached to
+the ITBBA listing; they are planning data, **not confirmed Autumn 2027
+timetables**. Course-unit narrative descriptions and verified Autumn 2027
+admission guidance are the next enrichment step.
+
+Data file: `data/haaga_itbba_pilot.json`; refresh extractor:
+`scripts/fetch_haaga_pilot.py` (respects the study guide's crawl-delay when
+fetching live); API: `GET /api/haaga/pilot`.
+
+### National degree catalogue
+
 The Schools catalogue is a snapshot of official Studyinfo/Opintopolku data
 verified on 2026-12-26:
 

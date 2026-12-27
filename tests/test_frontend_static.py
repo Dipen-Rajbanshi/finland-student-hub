@@ -25,12 +25,19 @@ def test_schools_and_release_ui_hooks_are_present():
         'id="programme-modal"',
         'id="programme-modal-body"',
         'id="app-footer"',
+        'id="tab-pilot"',
+        'id="pilot-grid"',
+        'id="pilot-search"',
+        'id="pilot-mode-chips"',
         "async function loadCoursesForSchool",
         "function scrollToCourseSection",
         "function openProgramme",
         "function renderProgrammeDetail",
         "function renderAppMeta",
+        "function renderPilot",
+        "function setPilotMode",
         'fetch(`/api/meta`)',
+        'fetch(`/api/haaga/pilot`)',
     ]:
         assert required in text, required
 

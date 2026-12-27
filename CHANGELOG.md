@@ -6,6 +6,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Haaga-Helia ITBBA individual-course pilot ("HH Pilot"): **91 English-taught course units** with **144 current or upcoming officially published implementations**, timing, enrolment status, study mode and official Peppi links. Clearly labelled as the latest published planning snapshot, not confirmed Autumn 2027 timetables.
+- `GET /api/haaga/pilot` and `scripts/fetch_haaga_pilot.py`.
+
 ### Planned
 
 - Journey v2: replace the static stages with personalised next steps.
@@ -48,4 +53,3 @@ First versioned release. Catalogue data snapshot: **2026-12-26**.
 - Source: Studyinfo / Opintopolku Konfo API, Finnish National Agency for Education.
 - Catalogue checksum and exact counts: see `data/catalogue_meta.json`.
 - Official programme records are the source of programme details. Finnish/Swedish-only prose is not shown in the English detail view.
-

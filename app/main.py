@@ -14,6 +14,7 @@ from app.services.rag import answer_question
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "app.db"
 CATALOGUE_META_PATH = BASE_DIR / "data" / "catalogue_meta.json"
+HAAGA_PILOT_PATH = BASE_DIR / "data" / "haaga_itbba_pilot.json"
 
 app = FastAPI(title="Finland Student Hub MVP")
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
@@ -49,6 +50,15 @@ def get_meta():
     except (OSError, json.JSONDecodeError):
         catalogue = None
     return {"version": __version__, "catalogue": catalogue}
+
+
+@app.get("/api/haaga/pilot")
+def get_haaga_pilot():
+    """Return the verified Haaga-Helia ITBBA individual-course planning snapshot."""
+    try:
+        return json.loads(HAAGA_PILOT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        raise HTTPException(status_code=503, detail="Haaga-Helia pilot data is not available")
 
 
 @app.get("/api/journey")

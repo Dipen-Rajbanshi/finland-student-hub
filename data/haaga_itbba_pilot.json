@@ -1,0 +1,4046 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-27",
+  "institution": "Haaga-Helia University of Applied Sciences",
+  "programme": {
+    "code": "ITBBA",
+    "title": "Bachelor of Business Administration, Business Information Technology",
+    "campus": "Pasila, Helsinki"
+  },
+  "target_intake": "Autumn 2027",
+  "scheduling_notice": "Latest officially published English-taught implementations attached to the ITBBA programme listing. These are planning data; Haaga-Helia has not yet published confirmed Autumn 2027 timetables in this snapshot.",
+  "source": {
+    "name": "Haaga-Helia Peppi Study Guide",
+    "listing_url": "https://opinto-opas.haaga-helia.fi/131320/en/13353/135400?lang=en"
+  },
+  "courses": [
+    {
+      "code": "DIG012AS3AE",
+      "title": "3D Scanning",
+      "credits": "3 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG012AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG012AS3AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "IT4PADIG1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, Digitaaliset palvelut, ryhmä 1"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITB4PADIG1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, Digitaaliset palvelut"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG012AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ANA007AS3AE",
+      "title": "Advanced Power BI with Microsoft PL-300",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ANA007AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ANA007AS3AE-3004",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-27",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA007AS3AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ANA002AS2AE",
+      "title": "Advanced Use of Excel",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ANA002AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ANA002AS2AE-3010",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IBE4PAACC",
+              "description": "INTBBA, 4. semester, Pasila, Accounting and Finance"
+            },
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "IBE4PASCM",
+              "description": "INTBBA, 4. semester, Pasila, Supply Chain Management"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "IBE4PAMAR",
+              "description": "INTBBA, 4. semester, Pasila, Marketing and Sales"
+            },
+            {
+              "badge": "IBE4PACOM",
+              "description": "INTBBA, 4. semester, Pasila, International Business Communication"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "IBE3PA1",
+              "description": "INTBBA, 3. semester, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA002AS2AE-3010?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB023AS3AE",
+      "title": "AI Augmented Business",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB023AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB023AS3AE-3002",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "IT4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, ICT ja liiketoiminta, ryhmä 1"
+            },
+            {
+              "badge": "EVENING",
+              "description": "Evening implementation"
+            },
+            {
+              "badge": "IT4PADIG1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, Digitaaliset palvelut, ryhmä 1"
+            },
+            {
+              "badge": "ITB4PADIG1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, Digitaaliset palvelut"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITB4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, ICT ja liiketoiminta"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB023AS3AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI012AS3AE",
+      "title": "Application Hacking and Vulnerabilities",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI012AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI012AS3AE-3002",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI012AS3AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB013AS3AE",
+      "title": "Applied Artificial Intelligence (AI)",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB013AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB013AS3AE-3008",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IT4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, ICT ja liiketoiminta, ryhmä 1"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITB4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, ICT ja liiketoiminta"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB013AS3AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF003AS3AE",
+      "title": "Back End Programming",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF003AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF003AS3AE-3009",
+          "start_date": "2027-01-18",
+          "end_date": "2027-04-16",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF003AS3AE-3009?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "PLA001HH1AE",
+      "title": "Basic Work Placement",
+      "credits": "0 - 15 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/PLA001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "PLA001HH1AE-3037",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3037?lang=en"
+        },
+        {
+          "id": "PLA001HH1AE-3038",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3038?lang=en"
+        },
+        {
+          "id": "PLA001HH1AE-3039",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3039?lang=en"
+        },
+        {
+          "id": "PLA001HH1AE-3040",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3040?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB011AS2AE",
+      "title": "Basics of Artificial Intelligence (AI)",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB011AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB011AS2AE-3011",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB011AS2AE-3011?lang=en"
+        },
+        {
+          "id": "ICB011AS2AE-3013",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-27",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB011AS2AE-3013?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ECO001HH1AE",
+      "title": "Basics of Financial Management",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ECO001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ECO001HH1AE-3079",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3079?lang=en"
+        },
+        {
+          "id": "ECO001HH1AE-3077",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3077?lang=en"
+        },
+        {
+          "id": "ECO001HH1AE-3084",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3084?lang=en"
+        },
+        {
+          "id": "ECO001HH1AE-3083",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-20",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3083?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ENG002HH1AE",
+      "title": "Brush up English",
+      "credits": "3 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ENG002HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ENG002HH1AE-3018",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENG002HH1AE-3018?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB015AS3AE",
+      "title": "Business Data Management and Data Analytics",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB015AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB015AS3AE-3006",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB015AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB003AS3AE",
+      "title": "Business ICT Project",
+      "credits": "10 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB003AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB003AS3AE-3003",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB003AS3AE-3003?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB005AS2AE",
+      "title": "Business Intelligence",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB005AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB005AS2AE-3007",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB005AS2AE-3007?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB012AS3AE",
+      "title": "Business Intelligence Development Project",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB012AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB012AS3AE-3009",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IT4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, ICT ja liiketoiminta, ryhmä 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITB4PAICB1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, ICT ja liiketoiminta"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB012AS3AE-3009?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB001AS2AE",
+      "title": "Business Process Management",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB001AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB001AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB014AS2AE",
+      "title": "Business Requirements Management",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB014AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB014AS2AE-3008",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB014AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI003AS3AE",
+      "title": "Cloud Service Technologies",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI003AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI003AS3AE-3010",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS3AE-3010?lang=en"
+        },
+        {
+          "id": "ICI003AS3AE-3012",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS3AE-3012?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SAL001HH1AE",
+      "title": "Customer Experience and Sales",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SAL001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SAL001HH1AE-3067",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3067?lang=en"
+        },
+        {
+          "id": "SAL001HH1AE-3063",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3063?lang=en"
+        },
+        {
+          "id": "SAL001HH1AE-3068",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            },
+            {
+              "badge": "HOSTV3ON1",
+              "description": "Strategic Hospitality Management, 3rd semester"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "IBEB2PA1",
+              "description": "INTBBA blended, 2. semester, Pasila"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3068?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "MAR001HH1AE",
+      "title": "Customer Insight and Marketing",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/MAR001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "MAR001HH1AE-3084",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3084?lang=en"
+        },
+        {
+          "id": "MAR001HH1AE-3080",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3080?lang=en"
+        },
+        {
+          "id": "MAR001HH1AE-3089",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3089?lang=en"
+        },
+        {
+          "id": "MAR001HH1AE-3088",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-20",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3088?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ANA001AS2AE",
+      "title": "Data Analytics with Python",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ANA001AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ANA001AS2AE-3005",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IBE4PAACC",
+              "description": "INTBBA, 4. semester, Pasila, Accounting and Finance"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "IBE4PASCM",
+              "description": "INTBBA, 4. semester, Pasila, Supply Chain Management"
+            },
+            {
+              "badge": "IBE4PAMAR",
+              "description": "INTBBA, 4. semester, Pasila, Marketing and Sales"
+            },
+            {
+              "badge": "IBE4PACOM",
+              "description": "INTBBA, 4. semester, Pasila, International Business Communication"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001AS2AE-3005?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF001AS2AE",
+      "title": "Data Management and Databases",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF001AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF001AS2AE-3014",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001AS2AE-3014?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "HRL014AS3AE",
+      "title": "Defence Force Leadership Training",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/HRL014AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "HRL014AS3AE-3006",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL014AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG002AS3AE",
+      "title": "Design Sprint Days",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG002AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG002AS3AE-3004",
+          "start_date": "2027-05-24",
+          "end_date": "2027-05-28",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "INTENSIVE",
+              "description": "Intensive implementation"
+            },
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS3AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SER029AS2AE",
+      "title": "Developing Professional Competencies 1",
+      "credits": "1 - 5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SER029AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SER029AS2AE-3013",
+          "start_date": "2026-08-17",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER029AS2AE-3013?lang=en"
+        },
+        {
+          "id": "SER029AS2AE-3014",
+          "start_date": "2026-08-31",
+          "end_date": "2027-02-26",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER029AS2AE-3014?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SER030AS2AE",
+      "title": "Developing Professional Competencies 2",
+      "credits": "1 - 5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SER030AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SER030AS2AE-3007",
+          "start_date": "2026-08-17",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER030AS2AE-3007?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG013AS2AE",
+      "title": "Digital Business Ecosystems",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG013AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG013AS2AE-3009",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG013AS2AE-3009?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG015AS2AE",
+      "title": "Digital Service Design",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG015AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG015AS2AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG015AS2AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG006AS2AE",
+      "title": "Digital User Experience",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG006AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG006AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG006AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU011HH1AE",
+      "title": "Employment in Finland",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU011HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU011HH1AE-3026",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IBE2PA1",
+              "description": "INTBBA, 2. semester, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "IBE1PA1",
+              "description": "INTBBA, 1. semester, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "IBE2PA3",
+              "description": "INTBBA, 2. semester, Pasila, group 3"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            },
+            {
+              "badge": "IBE3PA1",
+              "description": "INTBBA, 3. semester, Pasila, group 1"
+            },
+            {
+              "badge": "IBE2PA2",
+              "description": "INTBBA, 2. semester, Pasila, group 2"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU011HH1AE-3026?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ENT001HH1AE",
+      "title": "Entrepreneurship and Business Operations",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ENT001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ENT001HH1AE-3076",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENT001HH1AE-3076?lang=en"
+        },
+        {
+          "id": "ENT001HH1AE-3073",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENT001HH1AE-3073?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "COR004AS2AE",
+      "title": "ERP 1",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/COR004AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "COR004AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COR004AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "COR005AS2AE",
+      "title": "ERP 2",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/COR005AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "COR005AS2AE-3004",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COR005AS2AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB014AS3AE",
+      "title": "Financial Accounting, Processes and Systems",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB014AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB014AS3AE-3006",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITB5PAICB1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 5. lukukausi, Pasila, ICT ja liiketoiminta"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            },
+            {
+              "badge": "IT5PAICB1",
+              "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, ICT ja liiketoiminta, ryhmä 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB014AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "FIN001AS2AE",
+      "title": "Finnish Language and Culture 1",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/FIN001AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "FIN001AS2AE-3071",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN001AS2AE-3071?lang=en"
+        },
+        {
+          "id": "FIN001AS2AE-3084",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN001AS2AE-3084?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "FIN002AS2AE",
+      "title": "Finnish Language and Culture 2",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/FIN002AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "FIN002AS2AE-3046",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN002AS2AE-3046?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "FIN003AS2AE",
+      "title": "Finnish Language and Culture 3",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/FIN003AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "FIN003AS2AE-3034",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN003AS2AE-3034?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF004AS3AE",
+      "title": "Front End Programming",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF004AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF004AS3AE-3009",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS3AE-3009?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF013AS2AE",
+      "title": "Git Version Control",
+      "credits": "2 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF013AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF013AS2AE-3001",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF013AS2AE-3001?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG019AS2AE",
+      "title": "Global Digital Services with Indiana University (IUI)",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG019AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG019AS2AE-3003",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG019AS2AE-3003?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB001HH1AE",
+      "title": "ICT Competencies",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB001HH1AE-3086",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3086?lang=en"
+        },
+        {
+          "id": "ICB001HH1AE-3084",
+          "start_date": "2027-01-04",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3084?lang=en"
+        },
+        {
+          "id": "ICB001HH1AE-3092",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3092?lang=en"
+        },
+        {
+          "id": "ICB001HH1AE-3093",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3093?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI008AS3AE",
+      "title": "ICT Infrastructure – Project",
+      "credits": "10 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI008AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI008AS3AE-3002",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE6PAICI1",
+              "description": "Business Information Technology, 6th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI008AS3AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB008AS2AE",
+      "title": "ICT Project Management",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB008AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB008AS2AE-3010",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "DBE4PCDBI",
+              "description": "DIGIBBA, 4th semester, Porvoo, gropu 1"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB008AS2AE-3010?lang=en"
+        },
+        {
+          "id": "ICB008AS2AE-3011",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-27",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB008AS2AE-3011?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI002AS2AE",
+      "title": "Information Security",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI002AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI002AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI002AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG002AS2AE",
+      "title": "Innovation and Prototyping",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG002AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG002AS2AE-3012",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS2AE-3012?lang=en"
+        },
+        {
+          "id": "DIG002AS2AE-3017",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS2AE-3017?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG013AS3AE",
+      "title": "International IT-Seminar",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG013AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG013AS3AE-3002",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IT4PADIG1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, Digitaaliset palvelut, ryhmä 1"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "IT5PASOF1",
+              "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG013AS3AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG016AS2AE",
+      "title": "Internet of Things: a Business Perspective",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG016AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG016AS2AE-3010",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITB2PADIG1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 2. lukukausi, Pasila, Digitaaliset palvelut"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "IT2PADIG1",
+              "description": "Tradenomi tietojenkäsittely, 2. lukukausi, Pasila, Digitaaliset palvelut, ryhmä 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG016AS2AE-3010?lang=en"
+        },
+        {
+          "id": "DIG016AS2AE-3015",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG016AS2AE-3015?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB001IT1AE",
+      "title": "Introduction to Business Driven ICT",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB001IT1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB001IT1AE-3030",
+          "start_date": "2026-08-10",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3030?lang=en"
+        },
+        {
+          "id": "ICB001IT1AE-3028",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3028?lang=en"
+        },
+        {
+          "id": "ICB001IT1AE-3029",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3029?lang=en"
+        },
+        {
+          "id": "ICB001IT1AE-3032",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-30",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 18.01.2027",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3032?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ANA001TR1AE",
+      "title": "Introduction to Data Analytics for Business",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ANA001TR1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ANA001TR1AE-3044",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ABEV3ONAVI",
+              "description": "Aviation Business, 3rd semester, Online Degree"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001TR1AE-3044?lang=en"
+        },
+        {
+          "id": "ANA001TR1AE-3045",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-20",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001TR1AE-3045?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU002HH1AE",
+      "title": "Introduction to Digital Learning Environments",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU002HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU002HH1AE-3067",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU002HH1AE-3067?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG001IT1AE",
+      "title": "Introduction to Digital Services",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG001IT1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG001IT1AE-3030",
+          "start_date": "2026-08-10",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3030?lang=en"
+        },
+        {
+          "id": "DIG001IT1AE-3028",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3028?lang=en"
+        },
+        {
+          "id": "DIG001IT1AE-3029",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3029?lang=en"
+        },
+        {
+          "id": "DIG001IT1AE-3032",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-30",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 18.01.2027",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3032?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI001IT1AE",
+      "title": "Introduction to ICT Infrastructure and Cloud Services",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI001IT1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI001IT1AE-3030",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3030?lang=en"
+        },
+        {
+          "id": "ICI001IT1AE-3028",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3028?lang=en"
+        },
+        {
+          "id": "ICI001IT1AE-3029",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3029?lang=en"
+        },
+        {
+          "id": "ICI001IT1AE-3032",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-30",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 18.01.2027",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3032?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI004AS2AE",
+      "title": "Introduction to Networks",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI004AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI004AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI004AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF012AS2AE",
+      "title": "Introduction to NoSQL Databases",
+      "credits": "2 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF012AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF012AS2AE-3004",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "IT4PASOF1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            },
+            {
+              "badge": "ITB4PASOF1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, Ohjelmistokehitys"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF012AS2AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF001IT1AE",
+      "title": "Introduction to Software Development",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF001IT1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF001IT1AE-3030",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3030?lang=en"
+        },
+        {
+          "id": "SOF001IT1AE-3028",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3028?lang=en"
+        },
+        {
+          "id": "SOF001IT1AE-3029",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3029?lang=en"
+        },
+        {
+          "id": "SOF001IT1AE-3032",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-30",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 18.01.2027",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3032?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU014HH1AE",
+      "title": "Introduction to Studies",
+      "credits": "2 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU014HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU014HH1AE-3040",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA1",
+              "description": "Business Information Technology, 1st semester, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU014HH1AE-3040?lang=en"
+        },
+        {
+          "id": "STU014HH1AE-3041",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for introductions has not started yet. Registration starts 11.01.2027",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE1PA2",
+              "description": "Business Information Technology, 1st semester, Pasila, group 2"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU014HH1AE-3041?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU008HH1AE",
+      "title": "Job-Seeking Skills",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU008HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU008HH1AE-3017",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU008HH1AE-3017?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI003AS2AE",
+      "title": "Linux Servers",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI003AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI003AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB006AS2AE",
+      "title": "Managing CRM Processes",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB006AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB006AS2AE-3008",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB006AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF019AS3AE",
+      "title": "ML and AI Software Development",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF019AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF019AS3AE-3002",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "IT5PASOF2",
+              "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 2"
+            },
+            {
+              "badge": "ITB5PASOF1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 5. lukukausi, Pasila, Ohjelmistokehitys"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "IT5PASOF1",
+              "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF019AS3AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF008AS3AE",
+      "title": "Mobile Programming",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF008AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF008AS3AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF008AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU006AS2AE",
+      "title": "Organizational Activity 1",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU006AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU006AS2AE-3004",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU006AS2AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU007AS2AE",
+      "title": "Organizational Activity 2",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU007AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU007AS2AE-3004",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU007AS2AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU008AS2AE",
+      "title": "Organizational Activity 3",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU008AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU008AS2AE-3001",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU008AS2AE-3001?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "COM001HH1AE",
+      "title": "Professional Communication",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/COM001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "COM001HH1AE-3090",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3090?lang=en"
+        },
+        {
+          "id": "COM001HH1AE-3087",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3087?lang=en"
+        },
+        {
+          "id": "COM001HH1AE-3096",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3096?lang=en"
+        },
+        {
+          "id": "COM001HH1AE-3097",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-20",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3097?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "PLA001HH2AE",
+      "title": "Professional Work Placement",
+      "credits": "0 - 15 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/PLA001HH2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "PLA001HH2AE-3036",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3036?lang=en"
+        },
+        {
+          "id": "PLA001HH2AE-3037",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3037?lang=en"
+        },
+        {
+          "id": "PLA001HH2AE-3038",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3038?lang=en"
+        },
+        {
+          "id": "PLA001HH2AE-3039",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "VIRTUAL",
+              "description": "Virtual implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3039?lang=en"
+        },
+        {
+          "id": "PLA001HH2AE-3042",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3042?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF005AS2AE",
+      "title": "Programming 1",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF005AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF005AS2AE-3016",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF005AS2AE-3016?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF001AS3AE",
+      "title": "Programming 2",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF001AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF001AS3AE-3011",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001AS3AE-3011?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB012AS2AE",
+      "title": "Project Management Championship",
+      "credits": "3 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB012AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB012AS2AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB012AS2AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI015AS3AE",
+      "title": "Public Cloud AI Solutions",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI015AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI015AS3AE-3001",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "IT4PAICI1",
+              "description": "Tradenomi tietojenkäsittely, 4. lukukausi, Pasila, ICT infra ja pilvipalvelut, ryhmä 1"
+            },
+            {
+              "badge": "ITB4PAICI1",
+              "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, ICT infra ja pilvipalvelut"
+            },
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI015AS3AE-3001?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF004AS2AE",
+      "title": "Python Programming",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF004AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF004AS2AE-3012",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS2AE-3012?lang=en"
+        },
+        {
+          "id": "SOF004AS2AE-3014",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-27",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS2AE-3014?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ANA001HH1AE",
+      "title": "Research and Development Skills",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ANA001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ANA001HH1AE-3049",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3049?lang=en"
+        },
+        {
+          "id": "ANA001HH1AE-3047",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3047?lang=en"
+        },
+        {
+          "id": "ANA001HH1AE-3053",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3053?lang=en"
+        },
+        {
+          "id": "ANA001HH1AE-3059",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ONLINE",
+              "description": "Online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3059?lang=en"
+        },
+        {
+          "id": "ANA001HH1AE-3055",
+          "start_date": "2027-05-24",
+          "end_date": "2027-08-27",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "SUMMER",
+              "description": "Summer studies"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3055?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB004AS3AE",
+      "title": "Robotic Process Automation",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB004AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB004AS3AE-3009",
+          "start_date": "2027-03-22",
+          "end_date": "2027-04-02",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "INTENSIVE",
+              "description": "Intensive implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB004AS3AE-3009?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF016AS3AE",
+      "title": "Softala Software Development Project",
+      "credits": "15 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF016AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF016AS3AE-3004",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF016AS3AE-3004?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF007AS3AE",
+      "title": "Software Development Project 2",
+      "credits": "10 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF007AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF007AS3AE-3006",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF007AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "SOF009AS3AE",
+      "title": "Software Development Technologies",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/SOF009AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "SOF009AS3AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF009AS3AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU009HH1AE",
+      "title": "Speed Up Your Career with Alumni",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU009HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU009HH1AE-3014",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "OPLUK",
+              "description": "Teacher-scheduled teaching"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU009HH1AE-3014?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU013HH1AE",
+      "title": "Strength-Based Career Planning",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU013HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU013HH1AE-3006",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU013HH1AE-3006?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU003HH1AE",
+      "title": "Study Skills",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU003HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU003HH1AE-3036",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "ABEV1ONAVI",
+              "description": "Aviation Business, 1st semester, Online Degree"
+            },
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU003HH1AE-3036?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICB022AS2AE",
+      "title": "Sustainability in ICT",
+      "credits": "3 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICB022AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICB022AS2AE-3001",
+          "start_date": "2027-03-22",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE3PADIG1",
+              "description": "Business Information Technology, 3rd semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE3PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PASOF1",
+              "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE3PAICB1",
+              "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB022AS2AE-3001?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "HRL001HH1AE",
+      "title": "Teamwork and Project Management",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/HRL001HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "HRL001HH1AE-3087",
+          "start_date": "2026-08-03",
+          "end_date": "2026-12-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3087?lang=en"
+        },
+        {
+          "id": "HRL001HH1AE-3084",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-31",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "DEMO",
+              "description": "Demonstration"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3084?lang=en"
+        },
+        {
+          "id": "HRL001HH1AE-3092",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE2PAICB1",
+              "description": "Business Information Technology, 2nd semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PASOF1",
+              "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3092?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "THE001HH5AE",
+      "title": "Thesis part 1",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/THE001HH5AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "THE001HH5AE-3001",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITBBA",
+              "description": "ITBBA Thesis"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE001HH5AE-3001?lang=en"
+        },
+        {
+          "id": "THE001HH5AE-3002",
+          "start_date": "2027-03-29",
+          "end_date": "2027-09-17",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITBBA",
+              "description": "ITBBA Thesis"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE001HH5AE-3002?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "THE7HH801",
+      "title": "Thesis Phase 1",
+      "credits": "0 - 5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/THE7HH801?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "THE7HH801-3083",
+          "start_date": "2027-01-18",
+          "end_date": "2027-03-19",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE7HH801-3083?lang=en"
+        },
+        {
+          "id": "THE7HH801-3092",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "ITE5PASOF1",
+              "description": "Business Information Technology, 5th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICB1",
+              "description": "Business Information Technology, 5th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PAICI1",
+              "description": "Business Information Technology, 5th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE7HH801-3092?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU003AS2AE",
+      "title": "Tutor Activities",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU003AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU003AS2AE-3013",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU003AS2AE-3013?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU005AS2AE",
+      "title": "Tutor Activities, Exchange Student Tutor",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU005AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU005AS2AE-3003",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005AS2AE-3003?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU004AS2AE",
+      "title": "Tutor Activities, Head Tutor",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU004AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU004AS2AE-3003",
+          "start_date": "2026-08-03",
+          "end_date": "2027-07-30",
+          "enrolment_status": "Registration for the implementation has ended.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU004AS2AE-3003?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "COM002AS3AE",
+      "title": "Website Design and Development",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/COM002AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "COM002AS3AE-3012",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM002AS3AE-3012?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG021AS2AE",
+      "title": "Website Technologies",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG021AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG021AS2AE-3001",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            },
+            {
+              "badge": "ITE2PADIG1",
+              "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG021AS2AE-3001?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "STU005HH1AE",
+      "title": "Wellbeing and Self-Leadership Skills",
+      "credits": "1 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/STU005HH1AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "STU005HH1AE-3022",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Online learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "NONSTOP",
+              "description": "NONSTOP -implementation"
+            },
+            {
+              "badge": "INDEPENDENTONLINE",
+              "description": "Independent online implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005HH1AE-3022?lang=en"
+        },
+        {
+          "id": "STU005HH1AE-3024",
+          "start_date": "2027-03-22",
+          "end_date": "2027-03-25",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE4PADIG1",
+              "description": "Business Information Technology, 4th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICB1",
+              "description": "Business Information Technology, 4th semester, ICT and Business, Pasila, group 1"
+            },
+            {
+              "badge": "INTENSIVE",
+              "description": "Intensive implementation"
+            },
+            {
+              "badge": "ITE4PASOF1",
+              "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
+            },
+            {
+              "badge": "ITE4PAICI1",
+              "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005HH1AE-3024?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "ICI001AS2AE",
+      "title": "Windows Servers",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/ICI001AS2AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "ICI001AS2AE-3008",
+          "start_date": "2027-01-18",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Contact teaching",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "CONTACT",
+              "description": "Contact implementation"
+            },
+            {
+              "badge": "ITE2PAICI1",
+              "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
+            },
+            {
+              "badge": "EXCH",
+              "description": "EXCH Exchange students"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001AS2AE-3008?lang=en"
+        }
+      ]
+    },
+    {
+      "code": "DIG014AS3AE",
+      "title": "WordPress as a web service platform",
+      "credits": "5 cr",
+      "language": "English",
+      "official_url": "https://opinto-opas.haaga-helia.fi/course/DIG014AS3AE?lang=en",
+      "description": "",
+      "implementations": [
+        {
+          "id": "DIG014AS3AE-3001",
+          "start_date": "2027-03-29",
+          "end_date": "2027-05-21",
+          "enrolment_status": "Enrolment for the implementation has begun.",
+          "study_mode": "Blended learning",
+          "language": "English",
+          "groups": [
+            {
+              "badge": "ITE5PADIG1",
+              "description": "Business Information Technology, 5th semester, Digital Services, Pasila, group 1"
+            },
+            {
+              "badge": "BLENDED",
+              "description": "Blended implementation"
+            }
+          ],
+          "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG014AS3AE-3001?lang=en"
+        }
+      ]
+    }
+  ]
+}
