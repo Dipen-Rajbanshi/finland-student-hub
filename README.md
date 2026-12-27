@@ -173,17 +173,27 @@ their hash no longer matches. Clear them at any time with
 
 ## English-taught programme catalogue
 
-### Haaga-Helia ITBBA individual-course pilot
+### Schools flow and Haaga-Helia ITBBA majors
 
-The **HH Pilot** tab is the first individual-course slice. It is built from the
-official Haaga-Helia Peppi study guide for the English-taught Bachelor's Degree
-Programme in Business Information Technology (ITBBA), Pasila. Snapshot
-2026-12-27: **91 English-taught course units** and **144 current/upcoming
-implementations** with dates, enrolment status, study mode and official course
-links. These are the latest officially published implementations attached to
-the ITBBA listing; they are planning data, **not confirmed Autumn 2027
-timetables**. Course-unit narrative descriptions and verified Autumn 2027
-admission guidance are the next enrichment step.
+Schools follows **choose UAS/research → select an institution from the
+dropdown → choose an English-taught degree → explore the degree**. Programme
+details load only for the selected institution/degree.
+
+Opening Haaga-Helia's **Bachelor of Business Administration, Business
+Information Technology (ITBBA)** loads a major explorer on demand:
+
+- Software Development — Full Stack, Back End and Front End developer paths
+- ICT and Business — ICT Solution Consultant and Data Analytics Developer paths
+- Digital Services — Digital Services Developer and 3D-developer paths
+- ICT Infrastructures and Cloud Services — Cloud Services Specialist path
+
+Selecting a major populates courses mapped from the official Peppi student-group
+metadata, plus shared ITBBA courses. Snapshot 2026-12-27: **91 English-taught
+course units**, **144 current/upcoming implementations**, with dates, enrolment
+status, study mode and official course links. These are the latest published
+implementations attached to the ITBBA listing; they are planning data, **not
+confirmed Autumn 2027 timetables**. Course-unit narrative details and verified
+Autumn 2027 admission guidance remain future enrichment.
 
 Data file: `data/haaga_itbba_pilot.json`; refresh extractor:
 `scripts/fetch_haaga_pilot.py` (respects the study guide's crawl-delay when

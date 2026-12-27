@@ -181,7 +181,7 @@
     .chat-form button { background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font-weight: 700; cursor: pointer; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px 10px; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px 10px; z-index: 40;
     }
     .bottom-nav button {
       border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -223,6 +223,19 @@
     .pilot-status { display: block; margin-top: 3px; color: #475569; }
     .pilot-code { font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; color: var(--muted); margin: 2px 0 6px; }
     .pilot-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; color: var(--muted); margin-top: 10px; }
+    .school-picker { padding: 16px; }
+    .school-picker label { display: block; font-weight: 700; margin-bottom: 8px; }
+    .school-picker select { margin-bottom: 0; cursor: pointer; }
+    .major-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .major-card { text-align: left; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; cursor: pointer; font: inherit; color: inherit; transition: border-color .15s ease, background .15s ease; }
+    .major-card:hover, .major-card.active { border-color: var(--accent); background: var(--accent-light); }
+    .major-card strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
+    .major-card span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .major-course { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-top: 8px; }
+    .major-course summary { cursor: pointer; font-weight: 650; font-size: 0.9rem; }
+    .major-course .meta { margin-bottom: 5px; }
+    .major-offer { font-size: 0.82rem; padding: 6px 0; border-top: 1px dashed var(--border); line-height: 1.5; }
+    .major-group-title { margin: 18px 0 4px; font-size: 0.95rem; color: var(--accent); }
     @media (max-width: 600px) {
       .modal-overlay { padding: 8px; }
       .modal-panel { border-radius: 16px; max-height: 95vh; }
@@ -244,7 +257,6 @@
       <nav class="desktop-nav" aria-label="Main navigation">
         <button data-tab="home" class="active" onclick="switchTab('home')">Home</button>
         <button data-tab="journey" onclick="switchTab('journey')">Journey</button>
-        <button data-tab="pilot" onclick="switchTab('pilot')">HH Pilot</button>
         <button data-tab="schools" onclick="switchTab('schools')">Schools</button>
         <button data-tab="directory" onclick="switchTab('directory')">Directory</button>
         <button data-tab="chat" onclick="switchTab('chat')">AI Chat</button>
@@ -312,7 +324,11 @@
       </div>
 
       <div class="section-title"><span>Step 2: Select an Institution</span><span class="meta" id="schools-count"></span></div>
-      <div class="school-grid" id="schools-grid"></div>
+      <div class="card school-picker">
+        <label for="school-select">Select an institution</label>
+        <select id="school-select" class="search-box" onchange="onSchoolSelect(this.value)"></select>
+        <div class="meta" id="school-info"></div>
+      </div>
 
       <div class="section-title" style="margin-top:22px;">
         <span id="courses-heading">Step 3: English-Taught Programmes</span>
@@ -329,23 +345,6 @@
         <div class="meta course-hint">Select any programme card to read its full overview, structure, career opportunities and tuition information.</div>
       </div>
       <div class="course-grid" id="courses-grid"></div>
-    </section>
-
-    <!-- HAAGA-HELIA PILOT: official individual-course implementations -->
-    <section id="tab-pilot" class="view">
-      <div class="section-title">
-        <span>Haaga-Helia Pilot: Business Information Technology</span>
-        <span class="meta" id="pilot-count"></span>
-      </div>
-      <div class="pilot-notice" id="pilot-notice"></div>
-      <input id="pilot-search" class="search-box" type="search" placeholder="Search ITBBA courses by title or code..." oninput="renderPilot()" />
-      <div class="stage-tabs" id="pilot-mode-chips">
-        <button class="chip active" type="button" data-mode="all" onclick="setPilotMode('all')">All study modes</button>
-        <button class="chip" type="button" data-mode="Contact teaching" onclick="setPilotMode('Contact teaching')">Contact teaching</button>
-        <button class="chip" type="button" data-mode="Online learning" onclick="setPilotMode('Online learning')">Online learning</button>
-        <button class="chip" type="button" data-mode="Blended learning" onclick="setPilotMode('Blended learning')">Blended learning</button>
-      </div>
-      <div class="course-grid" id="pilot-grid"></div>
     </section>
 
     <!-- DIRECTORY -->
@@ -392,7 +391,6 @@
   <nav class="bottom-nav" aria-label="Bottom navigation">
     <button data-tab="home" class="active" onclick="switchTab('home')"><span class="ico">&#127968;</span><span>Home</span></button>
     <button data-tab="journey" onclick="switchTab('journey')"><span class="ico">&#129517;</span><span>Journey</span></button>
-    <button data-tab="pilot" onclick="switchTab('pilot')"><span class="ico">&#128218;</span><span>HH Pilot</span></button>
     <button data-tab="schools" onclick="switchTab('schools')"><span class="ico">&#127891;</span><span>Schools</span></button>
     <button data-tab="directory" onclick="switchTab('directory')"><span class="ico">&#128222;</span><span>Directory</span></button>
     <button data-tab="chat" onclick="switchTab('chat')"><span class="ico">&#128172;</span><span>AI Chat</span></button>
@@ -452,12 +450,13 @@
     const programmeDetailCache = new Map();
     let programmeDetailSeq = 0;
     let lastFocusedBeforeModal = null;
+    let haagaPilotCache = null;
+    let activeMajorId = null;
+    let currentProgrammeDetail = null;
     let allItems = [];
     let allServices = [];
     let allUniversities = [];
     let allProgrammes = [];
-    let pilotData = null;
-    let pilotMode = "all";
 
     function esc(s) {
       return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -499,6 +498,18 @@
       allProgrammes = [];
       document.querySelectorAll("#type-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.type === type));
       renderSchoolsAndCourses();
+    }
+    function onSchoolSelect(value) {
+      if (!value) {
+        selectedSchoolId = null;
+        courseRequestSeq++;
+        coursesLoading = false;
+        coursesError = "";
+        allProgrammes = [];
+        renderSchoolsAndCourses();
+        return;
+      }
+      selectSchool(Number(value));
     }
     function selectSchool(schoolId) {
       if (!allUniversities.some(u => u.id === schoolId && u.institution_type === selectedType)) return;
@@ -616,25 +627,15 @@
       document.getElementById("type-count-uas").textContent = `(${uas.length})`;
       document.getElementById("type-count-university").textContent = `(${research.length})`;
       const schools = selectedType === "uas" ? uas : research;
-      const typeBadge = selectedType === "uas" ? "UAS" : "Research university";
       document.getElementById("schools-count").textContent = schools.length
         ? `${schools.length} ${selectedType === "uas" ? "universities of applied sciences" : "research universities"}`
         : "";
-      document.getElementById("schools-grid").innerHTML = schools.length ? schools.map(s => {
-        const count = Number(s.programme_count) || 0;
-        return `
-        <div class="card school-card ${s.id === selectedSchoolId ? "selected" : ""}" role="button" tabindex="0" aria-pressed="${s.id === selectedSchoolId}" onclick="selectSchool(${s.id})" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); selectSchool(${s.id}); }">
-          <div>
-            <span class="cat-badge">${typeBadge} &middot; <span class="city">${esc(s.city)}</span></span>
-            <div style="font-weight:700;font-size:1rem;">${esc(s.name)}</div>
-            <div class="meta">${count} English-taught programme${count === 1 ? "" : "s"}</div>
-          </div>
-          <div class="actions">
-            <button class="btn-sm primary" type="button" onclick="event.stopPropagation(); selectSchool(${s.id})">${s.id === selectedSchoolId ? "Selected" : "View Programmes"}</button>
-            <a class="btn-sm" href="${esc(s.website_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Institution site &rarr;</a>
-          </div>
-        </div>`;
-      }).join("") : `<div class="card meta course-empty">No institutions found for this type.</div>`;
+      const select = document.getElementById("school-select");
+      select.innerHTML = `<option value="">-- Choose an institution --</option>` + schools.map(s => `<option value="${s.id}" ${s.id === selectedSchoolId ? "selected" : ""}>${esc(s.short_name)} - ${esc(s.name)} (${Number(s.programme_count) || 0} programmes)</option>`).join("");
+      const active = schools.find(s => s.id === selectedSchoolId);
+      document.getElementById("school-info").innerHTML = active
+        ? `<a href="${esc(active.website_url)}" target="_blank" rel="noopener">${esc(active.name)}</a> &middot; <span class="city">${esc(active.city)}</span> &middot; ${active.institution_type === "uas" ? "University of Applied Sciences" : "Research university"}`
+        : "Choose an institution to load its English-taught degree programmes.";
       renderCourseResults();
     }
     function renderCourseResults() {
@@ -710,6 +711,34 @@
       document.body.style.overflow = "";
       if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) lastFocusedBeforeModal.focus();
     }
+    function selectMajor(id) {
+      activeMajorId = id;
+      renderMajorExplorer();
+    }
+    function renderMajorCourse(course) {
+      return `<details class="major-course"><summary>${esc(course.title)} &middot; ${esc(course.credits)}</summary><div class="meta">${esc(course.code)}</div><a href="${esc(course.official_url)}" target="_blank" rel="noopener">Open official course page &rarr;</a>${course.implementations.map(i => `<div class="major-offer"><strong>${esc(i.start_date)} &ndash; ${esc(i.end_date)}</strong> &middot; ${esc(i.study_mode)}<br>${esc(i.enrolment_status)}</div>`).join("")}</details>`;
+    }
+    function renderMajorExplorer() {
+      const p = currentProgrammeDetail, data = haagaPilotCache;
+      const body = document.getElementById("programme-modal-body");
+      const majors = data.majors, allIds = new Set(majors.map(m => m.id));
+      const shared = data.courses.filter(c => c.majors.length === 0 || c.majors.length === allIds.size);
+      const active = majors.find(m => m.id === activeMajorId);
+      const majorCourses = active ? data.courses.filter(c => c.majors.includes(active.id) && c.majors.length < allIds.size) : [];
+      const courseDetails = active ? majorCourses.map(c => renderMajorCourse({...c, implementations: c.implementations.filter(i => i.majors.includes(active.id) || i.majors.length === 0 || i.majors.length === allIds.size)})).join("") : "";
+      body.innerHTML = `
+        <div class="modal-kicker"><span class="cat-badge">Bachelor's degree</span><span class="cat-badge alt">210 ECTS</span><span class="cat-badge alt">3.5 years</span><span class="cat-badge alt">English</span></div>
+        <h2 class="modal-title" id="programme-modal-title">${esc(p.title)}</h2>
+        <p class="modal-institution"><a href="${esc(p.website_url)}" target="_blank" rel="noopener">${esc(p.university_name)}</a> &middot; Pasila, Helsinki &middot; Day-time studies</p>
+        <div class="modal-actions"><a class="btn-sm primary" href="${esc(p.source_url)}" target="_blank" rel="noopener">Official degree page &rarr;</a><a class="btn-sm" href="${esc(data.source.listing_url)}" target="_blank" rel="noopener">Official Peppi listing &rarr;</a></div>
+        <div class="pilot-notice"><strong>Major implementations &middot; planning snapshot verified ${esc(data.snapshot_date)}</strong>${esc(data.scheduling_notice)}</div>
+        <div class="modal-section"><h3>Choose a major (specialisation)</h3><div class="meta">Select one major to see its courses and latest published English-taught implementations.</div>
+          <div class="major-grid">${majors.map(m => `<button type="button" class="major-card ${m.id === activeMajorId ? "active" : ""}" onclick="selectMajor('${m.id}')"><strong>${esc(m.name)}</strong><span>Learning paths: ${esc(m.learning_paths.join(", "))}</span></button>`).join("")}</div>
+        </div>
+        <div id="major-courses">${active ? `<h3 class="major-group-title">${esc(active.name)} courses</h3><div class="meta">Courses with a published implementation assigned to this major. Dates shown are the latest officially published implementations, not confirmed Autumn 2027 schedules.</div>${courseDetails}<h3 class="major-group-title">Shared ITBBA courses</h3><div class="meta">Common or elective courses listed for ITBBA and shared across majors.</div>${shared.map(renderMajorCourse).join("")}` : `<div class="meta" style="margin-top:18px;">Select a major above to populate its courses.</div>`}</div>
+        <p class="modal-note">Mapped from official Haaga-Helia Peppi student-group names. Course-unit narrative details and confirmed Autumn 2027 timetables are not yet published in this snapshot; open an official course page for full objectives, contents and prerequisites.</p>`;
+      body.scrollTop = 0;
+    }
     async function openProgramme(oid, event) {
       if (event && event.target && event.target.closest && event.target.closest("a, button")) return;
       const modal = document.getElementById("programme-modal");
@@ -732,6 +761,19 @@
           programmeDetailCache.set(oid, programme);
         }
         if (seq !== programmeDetailSeq) return;
+        if (programme.university_id === 1 && programme.title.includes("Business Information Technology")) {
+          if (!haagaPilotCache) {
+            body.innerHTML = `<div class="modal-loading">Loading ITBBA majors and published courses...</div>`;
+            const pilotRes = await fetch(`/api/haaga/pilot`);
+            if (!pilotRes.ok) throw new Error(`HTTP ${pilotRes.status}`);
+            haagaPilotCache = await pilotRes.json();
+          }
+          if (seq !== programmeDetailSeq) return;
+          currentProgrammeDetail = programme;
+          activeMajorId = null;
+          renderMajorExplorer();
+          return;
+        }
         renderProgrammeDetail(programme);
       } catch {
         if (seq !== programmeDetailSeq) return;
@@ -806,45 +848,6 @@
         </div>
       `).join("") : `<div class="card meta">No services match your search.</div>`;
     }
-    function setPilotMode(mode) {
-      pilotMode = mode;
-      document.querySelectorAll("#pilot-mode-chips .chip").forEach(c => c.classList.toggle("active", c.dataset.mode === mode));
-      renderPilot();
-    }
-    function renderPilot() {
-      const grid = document.getElementById("pilot-grid");
-      const notice = document.getElementById("pilot-notice");
-      const countEl = document.getElementById("pilot-count");
-      if (!pilotData) { grid.innerHTML = `<div class="card meta course-empty">Loading Haaga-Helia pilot data...</div>`; return; }
-      notice.innerHTML = `<strong>Planning snapshot &middot; verified ${esc(pilotData.snapshot_date)}</strong>${esc(pilotData.scheduling_notice)}`;
-      const q = (document.getElementById("pilot-search").value || "").trim().toLowerCase();
-      const shown = [];
-      for (const course of pilotData.courses) {
-        const impls = course.implementations.filter(i => pilotMode === "all" || i.study_mode === pilotMode);
-        if (!impls.length) continue;
-        if (q && !`${course.title} ${course.code}`.toLowerCase().includes(q)) continue;
-        shown.push({ course, impls });
-      }
-      const implementationCount = shown.reduce((n, row) => n + row.impls.length, 0);
-      countEl.textContent = `${shown.length} courses \u00b7 ${implementationCount} implementations`;
-      grid.innerHTML = shown.length ? shown.map(({ course, impls }) => `
-        <article class="card course-card">
-          <div>
-            <div class="course-badges">
-              <span class="cat-badge">${esc(course.credits || "Credits vary")}</span>
-              <span class="cat-badge alt">English</span>
-              <span class="cat-badge alt">${impls.length} implementation${impls.length === 1 ? "" : "s"}</span>
-            </div>
-            <h3 class="course-title">${esc(course.title)}</h3>
-            <div class="pilot-code">${esc(course.code)}</div>
-            <div class="pilot-label">Latest published timing</div>
-            ${impls.map(i => `<div class="pilot-offer"><strong>${esc(i.start_date)} &ndash; ${esc(i.end_date)}</strong><div class="meta">${esc(i.study_mode)}</div><span class="pilot-status">${esc(i.enrolment_status)}</span></div>`).join("")}
-          </div>
-          <div class="actions">
-            <a class="btn-sm primary" href="${esc(course.official_url)}" target="_blank" rel="noopener">Official course page &rarr;</a>
-          </div>
-        </article>`).join("") : `<div class="card meta course-empty">No courses match your search or study-mode filter.</div>`;
-    }
     function askPreset(text) {
       document.getElementById("chat-input").value = text;
       sendChat(new Event("submit"));
@@ -895,13 +898,12 @@
       footer.innerHTML = text;
     }
     async function loadData() {
-      const [jRes, dRes, sRes, uRes, mRes, pilotRes] = await Promise.all([
+      const [jRes, dRes, sRes, uRes, mRes] = await Promise.all([
         fetch(`/api/journey?residency=${encodeURIComponent(residency)}&city=helsinki`).then(r => r.json()),
         fetch(`/api/deadlines?residency=${encodeURIComponent(residency)}`).then(r => r.json()),
         fetch(`/api/services?city=helsinki`).then(r => r.json()),
         fetch(`/api/universities`).then(r => r.json()),
-        fetch(`/api/meta`).then(r => r.json()),
-        fetch(`/api/haaga/pilot`).then(r => r.json())
+        fetch(`/api/meta`).then(r => r.json())
       ]);
       allItems = jRes.items || [];
       allServices = sRes.services || [];
@@ -911,8 +913,6 @@
       renderServices();
       renderSchoolsAndCourses();
       renderAppMeta(mRes);
-      pilotData = pilotRes;
-      renderPilot();
     }
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape" && !document.getElementById("programme-modal").hidden) closeProgramme();

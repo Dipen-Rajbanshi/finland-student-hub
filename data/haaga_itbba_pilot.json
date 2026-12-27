@@ -13,6 +13,40 @@
     "name": "Haaga-Helia Peppi Study Guide",
     "listing_url": "https://opinto-opas.haaga-helia.fi/131320/en/13353/135400?lang=en"
   },
+  "majors": [
+    {
+      "id": "software-development",
+      "name": "Software Development",
+      "learning_paths": [
+        "Full Stack developer",
+        "Back End developer",
+        "Front End developer"
+      ]
+    },
+    {
+      "id": "ict-business",
+      "name": "ICT and Business",
+      "learning_paths": [
+        "ICT Solution Consultant",
+        "Data Analytics Developer"
+      ]
+    },
+    {
+      "id": "digital-services",
+      "name": "Digital Services",
+      "learning_paths": [
+        "Digital Services Developer",
+        "3D-developer"
+      ]
+    },
+    {
+      "id": "cloud-services",
+      "name": "ICT Infrastructures and Cloud Services",
+      "learning_paths": [
+        "Cloud Services Specialist"
+      ]
+    }
+  ],
   "courses": [
     {
       "code": "DIG012AS3AE",
@@ -51,8 +85,14 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG012AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -80,9 +120,11 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA007AS3AE-3004?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ANA002AS2AE",
@@ -133,8 +175,14 @@
               "description": "INTBBA, 3. semester, Pasila, group 1"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA002AS2AE-3010?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -186,8 +234,16 @@
               "description": "Tradenomi tietojenkäsittely, monimuoto, 4. lukukausi, Pasila, ICT ja liiketoiminta"
             }
           ],
+          "majors": [
+            "digital-services",
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB023AS3AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "ict-business"
       ]
     },
     {
@@ -219,8 +275,16 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI012AS3AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "software-development"
       ]
     },
     {
@@ -260,8 +324,16 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "digital-services",
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB013AS3AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "ict-business"
       ]
     },
     {
@@ -289,8 +361,14 @@
               "description": "Business Information Technology, 3rd semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF003AS3AE-3009?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -314,6 +392,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3037?lang=en"
         },
         {
@@ -329,6 +408,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3038?lang=en"
         },
         {
@@ -344,6 +424,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3039?lang=en"
         },
         {
@@ -359,9 +440,11 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH1AE-3040?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICB011AS2AE",
@@ -396,6 +479,10 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "digital-services",
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB011AS2AE-3011?lang=en"
         },
         {
@@ -415,8 +502,13 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB011AS2AE-3013?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "ict-business"
       ]
     },
     {
@@ -440,6 +532,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3079?lang=en"
         },
         {
@@ -455,6 +548,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3077?lang=en"
         },
         {
@@ -486,6 +580,12 @@
               "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3084?lang=en"
         },
         {
@@ -505,8 +605,15 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ECO001HH1AE-3083?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -538,9 +645,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENG002HH1AE-3018?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICB015AS3AE",
@@ -571,8 +680,14 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB015AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -604,8 +719,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB003AS3AE-3003?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -637,8 +758,14 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB005AS2AE-3007?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -674,8 +801,14 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB012AS3AE-3009?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -707,8 +840,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -744,8 +883,16 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "digital-services",
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB014AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "ict-business"
       ]
     },
     {
@@ -777,6 +924,9 @@
               "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS3AE-3010?lang=en"
         },
         {
@@ -796,8 +946,14 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS3AE-3012?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -821,6 +977,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3067?lang=en"
         },
         {
@@ -836,6 +993,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3063?lang=en"
         },
         {
@@ -907,8 +1065,20 @@
               "description": "INTBBA blended, 2. semester, Pasila"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SAL001HH1AE-3068?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -932,6 +1102,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3084?lang=en"
         },
         {
@@ -947,6 +1118,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3080?lang=en"
         },
         {
@@ -978,6 +1150,12 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3089?lang=en"
         },
         {
@@ -997,8 +1175,15 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/MAR001HH1AE-3088?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -1046,8 +1231,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001AS2AE-3005?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -1079,8 +1270,16 @@
               "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001AS2AE-3014?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -1104,9 +1303,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL014AS3AE-3006?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "DIG002AS3AE",
@@ -1137,9 +1338,11 @@
               "description": "Summer studies"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS3AE-3004?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "SER029AS2AE",
@@ -1162,6 +1365,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER029AS2AE-3013?lang=en"
         },
         {
@@ -1181,9 +1385,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER029AS2AE-3014?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "SER030AS2AE",
@@ -1206,9 +1412,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SER030AS2AE-3007?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "DIG013AS2AE",
@@ -1231,9 +1439,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG013AS2AE-3009?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "DIG015AS2AE",
@@ -1264,8 +1474,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG015AS2AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -1297,8 +1513,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG006AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -1358,8 +1580,20 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU011HH1AE-3026?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -1383,6 +1617,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENT001HH1AE-3076?lang=en"
         },
         {
@@ -1398,9 +1633,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ENT001HH1AE-3073?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "COR004AS2AE",
@@ -1431,8 +1668,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COR004AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -1468,8 +1711,14 @@
               "description": "Online implementation"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COR005AS2AE-3004?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -1509,8 +1758,14 @@
               "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, ICT ja liiketoiminta, ryhmä 1"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB014AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -1542,6 +1797,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN001AS2AE-3071?lang=en"
         },
         {
@@ -1557,9 +1813,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN001AS2AE-3084?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "FIN002AS2AE",
@@ -1598,8 +1856,20 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN002AS2AE-3046?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -1639,8 +1909,20 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/FIN003AS2AE-3034?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -1672,8 +1954,14 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS3AE-3009?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -1709,8 +1997,14 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF013AS2AE-3001?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -1734,9 +2028,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG019AS2AE-3003?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICB001HH1AE",
@@ -1759,6 +2055,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3086?lang=en"
         },
         {
@@ -1774,6 +2071,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3084?lang=en"
         },
         {
@@ -1793,6 +2091,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3092?lang=en"
         },
         {
@@ -1812,9 +2111,11 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001HH1AE-3093?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICI008AS3AE",
@@ -1845,8 +2146,14 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI008AS3AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -1886,6 +2193,10 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "digital-services",
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB008AS2AE-3010?lang=en"
         },
         {
@@ -1905,8 +2216,13 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB008AS2AE-3011?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "ict-business"
       ]
     },
     {
@@ -1938,8 +2254,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI002AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -1971,6 +2293,9 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS2AE-3012?lang=en"
         },
         {
@@ -1986,8 +2311,12 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG002AS2AE-3017?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -2023,8 +2352,16 @@
               "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 1"
             }
           ],
+          "majors": [
+            "digital-services",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG013AS3AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services",
+        "software-development"
       ]
     },
     {
@@ -2060,6 +2397,9 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG016AS2AE-3010?lang=en"
         },
         {
@@ -2075,8 +2415,12 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG016AS2AE-3015?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -2100,6 +2444,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3030?lang=en"
         },
         {
@@ -2119,6 +2464,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3028?lang=en"
         },
         {
@@ -2138,6 +2484,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3029?lang=en"
         },
         {
@@ -2153,9 +2500,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB001IT1AE-3032?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ANA001TR1AE",
@@ -2186,6 +2535,9 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001TR1AE-3044?lang=en"
         },
         {
@@ -2205,8 +2557,12 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001TR1AE-3045?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -2238,9 +2594,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU002HH1AE-3067?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "DIG001IT1AE",
@@ -2263,6 +2621,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3030?lang=en"
         },
         {
@@ -2282,6 +2641,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3028?lang=en"
         },
         {
@@ -2301,6 +2661,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3029?lang=en"
         },
         {
@@ -2316,9 +2677,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG001IT1AE-3032?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICI001IT1AE",
@@ -2341,6 +2704,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3030?lang=en"
         },
         {
@@ -2360,6 +2724,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3028?lang=en"
         },
         {
@@ -2379,6 +2744,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3029?lang=en"
         },
         {
@@ -2394,9 +2760,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001IT1AE-3032?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICI004AS2AE",
@@ -2423,8 +2791,14 @@
               "description": "Business Information Technology, 2nd semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI004AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -2460,8 +2834,14 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF012AS2AE-3004?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -2485,6 +2865,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3030?lang=en"
         },
         {
@@ -2504,6 +2885,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3028?lang=en"
         },
         {
@@ -2523,6 +2905,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3029?lang=en"
         },
         {
@@ -2538,9 +2921,11 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001IT1AE-3032?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU014HH1AE",
@@ -2567,6 +2952,7 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU014HH1AE-3040?lang=en"
         },
         {
@@ -2586,9 +2972,11 @@
               "description": "Contact implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU014HH1AE-3041?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU008HH1AE",
@@ -2615,9 +3003,11 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU008HH1AE-3017?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICI003AS2AE",
@@ -2648,8 +3038,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI003AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -2681,8 +3077,14 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB006AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -2722,8 +3124,14 @@
               "description": "Tradenomi tietojenkäsittely, 5. lukukausi, Pasila, Ohjelmistokehitys, ryhmä 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF019AS3AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -2755,8 +3163,14 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF008AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -2775,9 +3189,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU006AS2AE-3004?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU007AS2AE",
@@ -2795,9 +3211,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU007AS2AE-3004?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU008AS2AE",
@@ -2815,9 +3233,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU008AS2AE-3001?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "COM001HH1AE",
@@ -2840,6 +3260,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3090?lang=en"
         },
         {
@@ -2855,6 +3276,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3087?lang=en"
         },
         {
@@ -2886,6 +3308,12 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3096?lang=en"
         },
         {
@@ -2905,8 +3333,15 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM001HH1AE-3097?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -2930,6 +3365,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3036?lang=en"
         },
         {
@@ -2945,6 +3381,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3037?lang=en"
         },
         {
@@ -2960,6 +3397,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3038?lang=en"
         },
         {
@@ -2975,6 +3413,7 @@
               "description": "Virtual implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3039?lang=en"
         },
         {
@@ -2990,9 +3429,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/PLA001HH2AE-3042?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "SOF005AS2AE",
@@ -3019,8 +3460,14 @@
               "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF005AS2AE-3016?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -3048,8 +3495,14 @@
               "description": "Business Information Technology, 2nd semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF001AS3AE-3011?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -3073,9 +3526,11 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB012AS2AE-3006?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "ICI015AS3AE",
@@ -3110,8 +3565,14 @@
               "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI015AS3AE-3001?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -3143,6 +3604,10 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS2AE-3012?lang=en"
         },
         {
@@ -3162,8 +3627,13 @@
               "description": "Summer studies"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF004AS2AE-3014?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "software-development"
       ]
     },
     {
@@ -3187,6 +3657,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3049?lang=en"
         },
         {
@@ -3202,6 +3673,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3047?lang=en"
         },
         {
@@ -3232,6 +3704,12 @@
               "badge": "ONLINE",
               "description": "Online implementation"
             }
+          ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
           ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3053?lang=en"
         },
@@ -3264,6 +3742,12 @@
               "description": "Online implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3059?lang=en"
         },
         {
@@ -3283,8 +3767,15 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ANA001HH1AE-3055?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3316,8 +3807,14 @@
               "description": "Intensive implementation"
             }
           ],
+          "majors": [
+            "ict-business"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB004AS3AE-3009?lang=en"
         }
+      ],
+      "majors": [
+        "ict-business"
       ]
     },
     {
@@ -3345,8 +3842,14 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF016AS3AE-3004?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -3378,8 +3881,14 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF007AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -3411,8 +3920,14 @@
               "description": "Business Information Technology, 4th semester, Software Development, Pasila, group 1"
             }
           ],
+          "majors": [
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/SOF009AS3AE-3006?lang=en"
         }
+      ],
+      "majors": [
+        "software-development"
       ]
     },
     {
@@ -3440,9 +3955,11 @@
               "description": "Teacher-scheduled teaching"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU009HH1AE-3014?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU013HH1AE",
@@ -3469,9 +3986,11 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU013HH1AE-3006?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU003HH1AE",
@@ -3518,8 +4037,20 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU003HH1AE-3036?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3559,8 +4090,20 @@
               "description": "Business Information Technology, 3rd semester, ICT and Business, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICB022AS2AE-3001?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3584,6 +4127,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3087?lang=en"
         },
         {
@@ -3599,6 +4143,7 @@
               "description": "Demonstration"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3084?lang=en"
         },
         {
@@ -3630,8 +4175,20 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/HRL001HH1AE-3092?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3675,6 +4232,12 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE001HH5AE-3001?lang=en"
         },
         {
@@ -3710,8 +4273,20 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE001HH5AE-3002?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3755,6 +4330,12 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE7HH801-3083?lang=en"
         },
         {
@@ -3790,8 +4371,20 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/THE7HH801-3092?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -3810,9 +4403,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU003AS2AE-3013?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU005AS2AE",
@@ -3830,9 +4425,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005AS2AE-3003?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "STU004AS2AE",
@@ -3850,9 +4447,11 @@
           "study_mode": "Contact teaching",
           "language": "English",
           "groups": [],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU004AS2AE-3003?lang=en"
         }
-      ]
+      ],
+      "majors": []
     },
     {
       "code": "COM002AS3AE",
@@ -3883,8 +4482,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/COM002AS3AE-3012?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -3912,8 +4517,14 @@
               "description": "Business Information Technology, 2nd semester, Digital Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG021AS2AE-3001?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     },
     {
@@ -3941,6 +4552,7 @@
               "description": "Independent online implementation"
             }
           ],
+          "majors": [],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005HH1AE-3022?lang=en"
         },
         {
@@ -3976,8 +4588,20 @@
               "description": "Business Information Technology, 4th semester, ICT Infrastructure and Cloud Services, Pasila, group 1"
             }
           ],
+          "majors": [
+            "cloud-services",
+            "digital-services",
+            "ict-business",
+            "software-development"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/STU005HH1AE-3024?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services",
+        "digital-services",
+        "ict-business",
+        "software-development"
       ]
     },
     {
@@ -4009,8 +4633,14 @@
               "description": "EXCH Exchange students"
             }
           ],
+          "majors": [
+            "cloud-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/ICI001AS2AE-3008?lang=en"
         }
+      ],
+      "majors": [
+        "cloud-services"
       ]
     },
     {
@@ -4038,8 +4668,14 @@
               "description": "Blended implementation"
             }
           ],
+          "majors": [
+            "digital-services"
+          ],
           "official_url": "https://opinto-opas.haaga-helia.fi/realization/DIG014AS3AE-3001?lang=en"
         }
+      ],
+      "majors": [
+        "digital-services"
       ]
     }
   ]

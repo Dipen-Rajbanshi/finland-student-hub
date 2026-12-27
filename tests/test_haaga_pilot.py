@@ -43,3 +43,28 @@ def test_known_english_itbba_course_examples_are_present():
     assert len(software["implementations"]) >= 2
     assert "ICI001IT1AE" in by_code  # Introduction to ICT Infrastructure and Cloud Services
     assert "DIG001IT1AE" in by_code  # Introduction to Digital Services
+
+
+def test_itbba_majors_and_course_mapping_follow_official_group_names():
+    payload = json.loads(PILOT_PATH.read_text(encoding="utf-8"))
+    majors = {m["id"]: m for m in payload["majors"]}
+    assert [m["name"] for m in payload["majors"]] == [
+        "Software Development",
+        "ICT and Business",
+        "Digital Services",
+        "ICT Infrastructures and Cloud Services",
+    ]
+    assert majors["software-development"]["learning_paths"] == ["Full Stack developer", "Back End developer", "Front End developer"]
+    assert majors["ict-business"]["learning_paths"] == ["ICT Solution Consultant", "Data Analytics Developer"]
+    assert majors["digital-services"]["learning_paths"] == ["Digital Services Developer", "3D-developer"]
+    assert majors["cloud-services"]["learning_paths"] == ["Cloud Services Specialist"]
+    by_code = {c["code"]: c for c in payload["courses"]}
+    # Examples taken directly from official implementation student-group metadata.
+    assert "software-development" in by_code["SOF001AS3AE"]["majors"]  # Back End Programming
+    assert "ict-business" in by_code["COR005AS2AE"]["majors"]  # ERP 2
+    assert "digital-services" in by_code["DIG015AS2AE"]["majors"]  # Digital Service Design
+    assert "cloud-services" in by_code["ICI003AS3AE"]["majors"]  # Cloud Service Technologies
+    assert by_code["SOF001IT1AE"]["majors"] == []  # first-year common course has no major specialisation tag
+    for major in majors:
+        specific = [c for c in payload["courses"] if major in c["majors"] and len(c["majors"]) < len(majors)]
+        assert len(specific) >= 5

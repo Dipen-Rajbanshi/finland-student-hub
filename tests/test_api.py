@@ -55,6 +55,8 @@ def test_haaga_pilot_endpoint_returns_individual_course_implementations(client):
     assert "latest officially published" in payload["scheduling_notice"].lower()
     assert len(payload["courses"]) == 91
     assert sum(len(course["implementations"]) for course in payload["courses"]) == 144
+    assert len(payload["majors"]) == 4
+    assert {major["name"] for major in payload["majors"]} == {"Software Development", "ICT and Business", "Digital Services", "ICT Infrastructures and Cloud Services"}
     assert all(i["language"] == "English" for course in payload["courses"] for i in course["implementations"])
 
 
