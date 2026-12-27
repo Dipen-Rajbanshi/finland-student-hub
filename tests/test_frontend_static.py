@@ -12,7 +12,11 @@ TEMPLATE = ROOT / "app" / "templates" / "index.html"
 def test_template_stays_ascii_and_contains_no_lost_glyphs():
     text = TEMPLATE.read_bytes().decode("ascii")
     assert "???" not in text
-    assert "Helsinki Region &middot; Free MVP" in text
+    assert "Study in Finland &middot; Guided companion" in text
+    assert "class=\"stage-overview\"" in text
+    assert "The Finnish study journey, explained" in text
+    assert "Joint application" in text and "Separate application" in text
+    assert "Nordic Aurora redesign" in text
 
 
 def test_schools_and_release_ui_hooks_are_present():

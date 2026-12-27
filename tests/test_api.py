@@ -30,7 +30,7 @@ def test_home_page_renders(client):
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
     assert "Finland Student Hub" in response.text
-    assert "Helsinki Region &middot; Free MVP" in response.text
+    assert "Study in Finland &middot; Guided companion" in response.text
     # Regression guard: lost encoding used to leave literal "?" icons in the UI.
     assert "???" not in response.text
 

@@ -8,6 +8,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- "Nordic Aurora" visual redesign: modern typography, aurora-gradient hero, glass navigation, refined cards, pills, filters and responsive mobile styling.
+- Homepage journey overview explaining Finnish higher education, choosing degree programmes, joint vs separate application routes, admission steps and settling in Finland, with official links.
 - Schools uses the guided flow **institution type → institution dropdown → degree programmes → degree detail**.
 - Haaga-Helia ITBBA degree detail integrates its four official majors, learning paths, mapped major courses and shared ITBBA courses, loaded only when the degree is opened. Includes **91 English-taught course units**, **144 current/upcoming published implementations**, timing, enrolment status, study mode and official Peppi links, clearly labelled as latest published planning data rather than confirmed Autumn 2027 timetables.
 - `GET /api/haaga/pilot` and `scripts/fetch_haaga_pilot.py` for the ITBBA major/course mapping.
