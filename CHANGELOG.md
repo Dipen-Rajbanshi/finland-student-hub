@@ -11,6 +11,19 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.4.0] - 2026-12-28
+
+### Changed
+
+- Switched the hosted default from the paid-credit-eligible `openai/gpt-5-nano` to the zero-priced `nvidia/nemotron-3.5-lightning-free` Gateway model. The model remains configurable through `AI_GATEWAY_MODEL`.
+- Added a visible reminder under AI-generated answers: **AI can make mistakes. Verify against the cited official source.**
+- Added a chat privacy warning not to enter passport numbers, identity codes, health or financial details, and a corresponding system-prompt rule. The free model provider may retain prompts/responses for model improvement, so the service is not suitable for sensitive personal data.
+- Bumped the cache/prompt namespace so answers produced under the previous prompt cannot be reused.
+
+### Deployment note
+
+- The zero price removes Gateway token charges, but the Vercel team verification/payment-method requirement still applies before Gateway generation can be used.
+
 ## [0.3.3] - 2026-12-28
 
 ### Added

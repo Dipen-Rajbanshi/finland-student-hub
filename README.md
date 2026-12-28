@@ -25,7 +25,7 @@ project is easy to run, read and extend.
 - **Server:** Uvicorn
 - **Storage:** SQLite (`data/app.db`), seeded from `data/seed_content.json`
 - **Frontend:** one HTML template with inline CSS and JavaScript
-- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `openai/gpt-5-nano`
+- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `nvidia/nemotron-3.5-lightning-free` (zero-priced on Gateway)
 - **Local AI (optional):** [Ollama](https://ollama.com/) running locally, default `llama3.2:3b`
 - **Tests:** pytest with FastAPI's `TestClient`
 
@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.3.3** (catalogue snapshot 2026-12-26). The
+Current release: **v0.4.0** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -111,7 +111,7 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_URL` | `http://127.0.0.1:11434/api/chat` | Local Ollama chat endpoint |
 | `OLLAMA_MODEL` | `llama3.2:3b` | Model tag sent to Ollama |
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
-| `AI_GATEWAY_MODEL` | `openai/gpt-5-nano` | Hosted model ID routed through Vercel AI Gateway |
+| `AI_GATEWAY_MODEL` | `nvidia/nemotron-3.5-lightning-free` | Zero-priced hosted model on Vercel AI Gateway; override with another eligible model ID if needed |
 | `AI_GATEWAY_URL` | `https://ai-gateway.vercel.sh/v1` | OpenAI-compatible Gateway base URL |
 | `AI_GATEWAY_TIMEOUT` | `25` | Gateway request timeout in seconds |
 | `AI_GATEWAY_MAX_TOKENS` | `800` | Maximum generated answer tokens |
@@ -135,6 +135,13 @@ token. The Vercel team must have OIDC enabled, AI Gateway access, and a valid
 payment method for the included monthly credit; Vercel otherwise returns HTTP
 403 `customer_verification_required`. An explicit `AI_GATEWAY_API_KEY` can be
 used outside Vercel or as an alternative credential.
+
+The default Nemotron free route has no Gateway token charge, but its provider
+terms say prompts and responses may be retained for model improvement. It is
+not marked for zero data retention or no-training. Do not submit passports,
+identity codes, health details, bank account data or other sensitive records.
+The chat UI warns users not to enter these and reminds them that generated
+answers can be wrong and should be checked against the cited official source.
 
 If the configured model is unreachable, `/api/chat` still responds with the
 closest verified notes and a `fallback-kb` label; the interface says **Verified

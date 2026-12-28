@@ -758,7 +758,7 @@
       </div>
       <div class="chat-box">
         <div class="chat-messages" id="chat-messages">
-          <div class="msg">Hi! Ask me about Migri residence permit funds, DVV registration, YTHS/FSHS healthcare fees, Hoas housing, or HSL student discounts.</div>
+          <div class="msg">Hi! Ask me about Migri residence permit funds, DVV registration, YTHS/FSHS healthcare fees, Hoas housing, or HSL student discounts.<div class="meta" style="margin-top:8px;">AI answers can be wrong &mdash; check the cited official source. Please don't enter passport numbers, identity codes, health or financial details.</div></div>
         </div>
         <div class="quick-prompts">
           <button class="chip" type="button" onclick="askPreset('How much money do I need for a Migri student permit?')">Migri funds</button>
@@ -1226,9 +1226,11 @@
         ).join("");
         const answerLabel = isFallback ? "Verified notes" : (data.cached ? "Cached AI answer" : "AI generated");
         const modelLabel = isFallback ? "Model temporarily unavailable" : (data.model || "n/a");
+        const verifyNote = isFallback ? "" : `<div class="meta" style="margin-top:6px;">AI can make mistakes. Verify against the cited official source.</div>`;
         box.innerHTML += `
           <div class="msg">
             <div>${esc(data.answer || data.detail || "Error")}</div>
+            ${verifyNote}
             <div class="meta" style="margin-top:8px;"><span class="badge">${answerLabel}</span><span>${esc(modelLabel)}</span></div>
             ${cites ? `<div class="meta"><ul style="margin:6px 0 0;padding-left:18px;">${cites}</ul></div>` : ""}
           </div>

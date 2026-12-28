@@ -13,7 +13,7 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "45"))
 AI_GATEWAY_URL = os.getenv("AI_GATEWAY_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
-AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "openai/gpt-5-nano")
+AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "nvidia/nemotron-3.5-lightning-free")
 AI_GATEWAY_TIMEOUT = float(os.getenv("AI_GATEWAY_TIMEOUT", "25"))
 AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "800"))
 
@@ -27,6 +27,7 @@ Rules:
 1. If the context does not contain the answer, say you cannot confirm it and point to the official source URLs in context.
 2. Include exact source URLs and note the 'last_verified' date for any figures or deadlines.
 3. Keep answers concise, practical, and easy for students to scan.
+4. Never ask for or repeat passport numbers, personal identity codes, bank details or other sensitive identifiers.
 """
 
 
@@ -141,7 +142,7 @@ def _call_ai_gateway(
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "FinlandStudentHub/0.3",
+            "User-Agent": "FinlandStudentHub/0.4",
         },
         method="POST",
     )

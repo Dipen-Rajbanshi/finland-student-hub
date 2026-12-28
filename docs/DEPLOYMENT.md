@@ -10,7 +10,7 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 - Vercel's deployed bundle is read-only. On first database request an instance seeds a unique temp SQLite file, validates it, then atomically renames it to `/tmp/finland-student-hub/app.db`. Concurrent cold starts therefore cannot expose a partially seeded DB.
 - Small browser state such as shortlisted programmes stays in the visitor's `localStorage`.
 - `chat_cache` is ephemeral on Vercel. Cold starts or different instances do not share it.
-- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local-only Ollama call. On Vercel it uses the per-request OIDC header to generate grounded answers through AI Gateway (`openai/gpt-5-nano` by default). If the provider fails, it labels and returns verified notes instead; those fallback replies are never cached.
+- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local-only Ollama call. On Vercel it uses the per-request OIDC header to generate grounded answers through AI Gateway (`nvidia/nemotron-3.5-lightning-free` by default, zero token price). If the provider fails, it labels and returns verified notes instead; those fallback replies are never cached. The free model provider may retain prompts/responses for model improvement: the UI warns students not to enter sensitive identifiers, health or financial details.
 
 ## Deploy via Vercel dashboard
 
@@ -20,7 +20,7 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 4. Add environment variables:
    - `FSH_DISABLE_OLLAMA` = `1` — skip the local-only model on Vercel.
    - Do not set `OLLAMA_URL` on Vercel unless you later host a reachable model service.
-   - Optional: `AI_GATEWAY_MODEL` to choose a different Gateway model; `FSH_CHAT_RATE_LIMIT` / `FSH_CHAT_WINDOW_SECONDS` to tune per-instance throttling.
+   - Optional: `AI_GATEWAY_MODEL` to choose another Gateway model (default is zero-priced `nvidia/nemotron-3.5-lightning-free`); `FSH_CHAT_RATE_LIMIT` / `FSH_CHAT_WINDOW_SECONDS` to tune per-instance throttling.
    - `FSH_DATA_DIR` is optional. Without it, Vercel's `VERCEL` environment variable selects `/tmp/finland-student-hub`.
 5. Click **Deploy** and wait for the production URL, normally `https://<project>.vercel.app`.
 
@@ -32,8 +32,8 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.3.3`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
-| `/api/meta` | version `0.3.3`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.4.0`, 36 universities, 931 programmes, `gateway:nvidia/nemotron-3.5-lightning-free` AI mode |
+| `/api/meta` | version `0.4.0`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
@@ -43,10 +43,10 @@ Open these URLs after deployment:
 
 AI Gateway authentication is automatic on Vercel through OIDC, but Vercel requires team verification before the included monthly credit can be used.
 
-1. Open **Vercel Dashboard → your team → AI Gateway → Add credit card** (or follow the link in the `customer_verification_required` error).
+1. Open **Vercel Dashboard → your team → AI Gateway → Add credit card** (or follow the link in the `customer_verification_required` error). This verification is still required even though the default model itself has zero usage charge.
 2. Keep a sensible Gateway budget/spend limit so the pilot cannot exceed the included credit unexpectedly.
 3. No source-code secret is required. Redeploy is not needed after adding the card; simply retry the chat.
-4. Confirm a fresh question returns `model: "openai/gpt-5-nano"`, `cached: false`, and a generated answer. A second identical request may return `cached: true`.
+4. Confirm a fresh question returns `model: "nvidia/nemotron-3.5-lightning-free"`, `cached: false`, and a generated answer. A second identical request may return `cached: true`.
 5. If the response says **Verified notes / Model temporarily unavailable**, inspect **Logs → Runtime Logs** for a sanitized line such as `AI Gateway returned HTTP 403 type=customer_verification_required ...`. HTTP 403 can also mean the selected model is not free-tier eligible; choose a free-tier model or add credits. HTTP 402 means credits/budget are exhausted; HTTP 429 is an upstream rate limit.
 
 The public chat route is best-effort limited to 12 requests per client IP per 60-second window per function instance by default. For a larger launch, add a durable limiter or Vercel Firewall rule and monitor Gateway spend.
@@ -58,7 +58,7 @@ Then test by hand:
 3. **Schools:** choose UAS → select Haaga-Helia from the dropdown → Business Information Technology appears → open it → choose a major such as Software Development → courses populate; official links open.
 4. **Other institution:** choose a research university such as Aalto → open a degree → generic official programme details dialog works.
 5. **Directory:** search and category chips work; Housing card opens the housing category.
-6. **AI Chat:** ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `openai/gpt-5-nano`; an identical repeated question may show **Cached AI answer**. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
+6. **AI Chat:** ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `nvidia/nemotron-3.5-lightning-free`; an identical repeated question may show **Cached AI answer**. The answer includes an AI-can-make-mistakes verification reminder. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
 7. **Mobile:** open the deployed URL on a phone-width viewport; bottom navigation, cards, modal and tables remain usable.
 
 CLI smoke checks:

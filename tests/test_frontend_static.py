@@ -69,6 +69,8 @@ def test_schools_and_release_ui_hooks_are_present():
         "AI generated",
         "Model temporarily unavailable",
         "Verified notes",
+        "AI can make mistakes. Verify against the cited official source.",
+        "Please don't enter passport numbers, identity codes, health or financial details.",
         "function onSchoolSelect",
         "function renderMajorExplorer",
         "function renderMajorCourse",
