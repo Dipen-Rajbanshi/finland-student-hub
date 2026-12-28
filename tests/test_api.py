@@ -41,7 +41,7 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     response = client.get("/api/meta")
     assert response.status_code == 200
     meta = response.json()
-    assert meta["version"] == main_module.__version__ == "0.3.0"
+    assert meta["version"] == main_module.__version__ == "0.3.1"
     assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
     assert meta["catalogue"]["institutions"] == 36
     assert meta["catalogue"]["programmes"] == 931
@@ -53,7 +53,7 @@ def test_health_endpoint_reports_database_and_catalogue_readiness(client):
     assert response.status_code == 200
     health = response.json()
     assert health["status"] == "ok"
-    assert health["version"] == "0.3.0"
+    assert health["version"] == "0.3.1"
     assert health["database"] == "ok"
     assert health["universities"] == 36
     assert health["programmes"] == 931
@@ -82,6 +82,28 @@ def test_serverless_style_database_is_created_on_demand(tmp_path, monkeypatch):
         assert conn.execute("SELECT COUNT(*) FROM programmes").fetchone()[0] == 931
         assert conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0] == 36
     assert runtime_db.exists()
+
+
+def test_partial_runtime_database_is_rebuilt_atomically(tmp_path, monkeypatch):
+    runtime_db = tmp_path / "shared" / "app.db"
+    runtime_db.parent.mkdir(parents=True)
+    # Simulate a damaged database left by an older, non-atomic cold-start seed.
+    broken = sqlite3.connect(runtime_db)
+    try:
+        broken.execute("CREATE TABLE universities (id INTEGER PRIMARY KEY, name TEXT)")
+        broken.commit()
+    finally:
+        broken.close()
+    monkeypatch.setattr(main_module, "DB_PATH", runtime_db)
+    assert not main_module._database_is_ready(runtime_db)
+
+    with main_module.get_conn() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0] == 36
+        assert conn.execute("SELECT COUNT(*) FROM programmes").fetchone()[0] == 931
+        assert conn.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+
+    assert main_module._database_is_ready(runtime_db)
+    assert list(runtime_db.parent.glob("*.tmp")) == []
 
 
 def test_haaga_pilot_endpoint_returns_individual_course_implementations(client):

@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import threading
+import uuid
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse
@@ -29,6 +30,7 @@ else:
 CATALOGUE_META_PATH = BASE_DIR / "data" / "catalogue_meta.json"
 HAAGA_PILOT_PATH = BASE_DIR / "data" / "haaga_itbba_pilot.json"
 _db_init_lock = threading.Lock()
+_ready_db_paths: set[str] = set()
 chat_limiter = SlidingWindowLimiter(
     limit=int(os.getenv("FSH_CHAT_RATE_LIMIT", "12")),
     window_seconds=int(os.getenv("FSH_CHAT_WINDOW_SECONDS", "60")),
@@ -39,13 +41,51 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
 app.add_middleware(GZipMiddleware, minimum_size=800)
 
 
+def _database_is_ready(path: Path) -> bool:
+    """Check for a complete seed, not merely a file that another process just opened."""
+    if not path.exists():
+        return False
+    try:
+        conn = sqlite3.connect(path)
+        try:
+            rows = conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+            names = {row[0] for row in rows}
+            if not {"universities", "programmes", "deadlines", "services", "kb_chunks", "chat_cache"} <= names:
+                return False
+            return conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0] > 0
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return False
+
+
 def ensure_database() -> None:
-    """Create the generated SQLite database on demand (needed on serverless /tmp)."""
-    if DB_PATH.exists():
+    """Create or repair the generated SQLite database on serverless writable storage.
+
+    Several function instances may start together and share /tmp. Each seeds a
+    unique temporary file, then atomically renames the finished database into
+    place so no request can observe a partially populated file.
+    """
+    path_key = str(DB_PATH)
+    if path_key in _ready_db_paths:
         return
     with _db_init_lock:
-        if not DB_PATH.exists():
-            seed_database(db_path=DB_PATH)
+        if path_key in _ready_db_paths:
+            return
+        if not _database_is_ready(DB_PATH):
+            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+            temp_path = DB_PATH.with_name(
+                f".{DB_PATH.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
+            )
+            try:
+                seed_database(db_path=temp_path)
+                if not _database_is_ready(temp_path):
+                    raise RuntimeError("Seeded runtime database failed validation")
+                os.replace(temp_path, DB_PATH)
+            finally:
+                if temp_path.exists():
+                    temp_path.unlink(missing_ok=True)
+        _ready_db_paths.add(path_key)
 
 
 @app.middleware("http")

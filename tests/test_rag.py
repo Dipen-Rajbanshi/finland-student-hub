@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import urllib.error
 
@@ -422,6 +423,20 @@ def test_ai_gateway_errors_return_none_without_exposing_credentials(monkeypatch,
     assert result is None
     assert "super-secret-token" not in caplog.text
     assert "HTTP 401" in caplog.text
+
+
+def test_ai_gateway_logs_sanitized_provider_error_type_and_message(monkeypatch, caplog):
+    body = json.dumps({"error": {"type": "customer_verification_required", "message": "Add a payment method to continue."}}).encode()
+
+    def forbidden(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(body))
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", forbidden)
+    assert rag._call_ai_gateway("Question?", "non_eu", [], "secret-token") is None
+    assert "HTTP 403" in caplog.text
+    assert "customer_verification_required" in caplog.text
+    assert "Add a payment method to continue." in caplog.text
+    assert "secret-token" not in caplog.text
 
 
 def test_gateway_answer_is_generated_cached_and_not_sent_to_local_ollama(kb_conn, monkeypatch):

@@ -161,7 +161,16 @@ def _call_ai_gateway(
             )
         return content.strip() if isinstance(content, str) and content.strip() else None
     except urllib.error.HTTPError as exc:
-        logger.warning("AI Gateway returned HTTP %s", exc.code)
+        detail = ""
+        try:
+            raw = exc.read(2048).decode("utf-8", "replace")
+            parsed = json.loads(raw)
+            error = parsed.get("error", parsed) if isinstance(parsed, dict) else {}
+            if isinstance(error, dict):
+                detail = f" type={str(error.get('type', ''))[:80]} message={str(error.get('message', ''))[:240]}"
+        except Exception:
+            pass
+        logger.warning("AI Gateway returned HTTP %s%s", exc.code, detail)
         return None
     except (OSError, TimeoutError, ValueError, http.client.HTTPException) as exc:
         logger.warning("AI Gateway request failed: %s", type(exc).__name__)
