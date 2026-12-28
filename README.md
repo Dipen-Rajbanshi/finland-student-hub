@@ -32,8 +32,6 @@ project is easy to run, read and extend.
 
 ```text
 finland-student-hub/
-|-- api/
-|   `-- index.py             # Vercel serverless ASGI entrypoint
 |-- app/
 |   |-- __init__.py          # Application version (__version__)
 |   |-- main.py              # FastAPI routes and database access
@@ -50,7 +48,7 @@ finland-student-hub/
 |   |-- DEPLOYMENT.md        # Vercel production deployment, verification and rollback
 |   |-- FEEDBACK.md          # Pilot user tasks and interview questions
 |   `-- FUNDING.md           # Indicative costs and ways to keep the service free
-|-- vercel.json              # Vercel function bundling and rewrite configuration
+|-- vercel.json              # Vercel FastAPI entrypoint data bundling
 |-- .github/workflows/       # Automated CI checks and tag-driven GitHub Release workflow
 |-- scripts/
 |   |-- fetch_study_catalogue.py  # Refreshes universities/programmes from the official Studyinfo API
@@ -99,8 +97,9 @@ running version and catalogue provenance are visible in the site footer and at
 Every push to `main` or pull request runs the CI workflow (frontend checks plus
 the full pytest suite). Pushing an annotated `v*` tag runs the Release workflow,
 which verifies the tag again and creates a GitHub Release. Vercel deployment is
-prepared through `vercel.json`, `api/index.py` and `.python-version`; connect the
-repository in Vercel to enable automatic deployments.
+prepared through Vercel's auto-detected FastAPI entrypoint `app/main.py`,
+`vercel.json` and `.python-version`. The GitHub repository is connected, so
+pushes to `main` automatically create production deployments.
 
 ## Configuration
 

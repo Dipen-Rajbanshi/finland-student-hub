@@ -4,8 +4,8 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 
 ## How the deployment works
 
-- `api/index.py` exposes the existing FastAPI `app` as the Vercel function entrypoint.
-- `vercel.json` rewrites every route to that function and explicitly includes `data/*.json` in the function bundle.
+- Vercel's **FastAPI** framework preset auto-detects the `FastAPI` instance named `app` in `app/main.py` and runs it as the single function handling all routes.
+- `vercel.json` configures that entrypoint (`app/main.py`) to include `data/*.json` in the function bundle. Do **not** add a catch-all rewrite or another framework entrypoint: the fastapi preset takes precedence over files under `api/` and a rewrite to a different path changes the request path FastAPI sees.
 - `.python-version` selects Python 3.12 for the Vercel runtime; local development uses 3.13.
 - Vercel's deployed bundle is read-only. On first database request in an instance, `ensure_database()` seeds SQLite into the writable `/tmp/finland-student-hub/app.db`.
 - Small browser state such as shortlisted programmes stays in the visitor's `localStorage`.
@@ -16,7 +16,7 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 
 1. Sign in to Vercel with the GitHub account that owns `Dipen-Rajbanshi/finland-student-hub`.
 2. Choose **Add New → Project** and import the GitHub repository.
-3. Framework preset: **Other**. Root directory: `./`. Leave build/output settings at their defaults; Vercel detects `api/index.py` and installs `requirements.txt`.
+3. Framework preset: **FastAPI** (auto-detected). Root directory: `./`. Leave build/output settings at their defaults; Vercel detects `app/main.py` and installs `requirements.txt`.
 4. Add environment variables:
    - `FSH_DISABLE_OLLAMA` = `1` — recommended for the free pilot; uses grounded fallback.
    - Do not set `OLLAMA_URL` on Vercel unless you later host a reachable model service.
@@ -83,7 +83,7 @@ Push to `main` triggers GitHub CI and, when connected, a new Vercel production d
 
 | Symptom | What to check |
 | --- | --- |
-| Function crashes at import | Vercel build/runtime logs; confirm `requirements.txt` installed and `api/index.py` exists |
+| Function crashes at import | Vercel build/runtime logs; confirm `requirements.txt` installed and `app/main.py` is the detected FastAPI entrypoint |
 | `/api/health` 503 | SQLite seed failure; confirm `data/*.json` are included in bundle, `/tmp` writable, then redeploy |
 | Old page still appears | hard refresh; confirm Vercel promoted latest production deployment |
 | AI slow or unavailable | set `FSH_DISABLE_OLLAMA=1`; grounded fallback should respond immediately |
@@ -96,4 +96,3 @@ Push to `main` triggers GitHub CI and, when connected, a new Vercel production d
 - The free Vercel plan has platform usage limits and cold starts. Fine for an early pilot, not a guarantee of high-volume service.
 - Check current Vercel pricing, function limits and Python runtime support in the dashboard; plans change.
 - Never put secrets in Git. Use Vercel Project Settings → Environment Variables.
-

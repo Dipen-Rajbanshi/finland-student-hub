@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Vercel routing now follows the FastAPI framework preset contract: `app/main.py` is the auto-detected ASGI entrypoint and no custom rewrite overrides the public request path. Runtime JSON files are bundled for that entrypoint.
+
 ### Planned
 
 - Collect pilot feedback after Vercel deployment.
@@ -20,7 +24,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Schools uses the guided flow **institution type → institution dropdown → degree programmes → degree detail**.
 - Haaga-Helia ITBBA degree detail integrates its four official majors, learning paths, mapped major courses and shared ITBBA courses, loaded only when the degree is opened. Includes **91 English-taught course units**, **144 current/upcoming published implementations**, timing, enrolment status, study mode and official Peppi links, clearly labelled as latest published planning data rather than confirmed Autumn 2027 timetables.
 - `GET /api/haaga/pilot` and `scripts/fetch_haaga_pilot.py` for the ITBBA major/course mapping.
-- Vercel serverless support: `api/index.py` ASGI entrypoint, `vercel.json` bundling/rewrites, Python 3.12 marker, `.vercelignore`, and demand-created SQLite in `/tmp` on cold starts.
+- Vercel serverless support: FastAPI preset entrypoint, `vercel.json` data bundling, Python 3.12 marker, `.vercelignore`, and demand-created SQLite in `/tmp` on cold starts.
 - Production health/readiness endpoint `GET /api/health`, GZip compression, security headers/CSP, no-store API responses and explicit grounded-fallback mode via `FSH_DISABLE_OLLAMA=1`.
 - Footer feedback link and deployment/feedback runbooks.
 
