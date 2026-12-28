@@ -41,7 +41,7 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     response = client.get("/api/meta")
     assert response.status_code == 200
     meta = response.json()
-    assert meta["version"] == main_module.__version__ == "0.3.1"
+    assert meta["version"] == main_module.__version__ == "0.3.2"
     assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
     assert meta["catalogue"]["institutions"] == 36
     assert meta["catalogue"]["programmes"] == 931
@@ -53,7 +53,7 @@ def test_health_endpoint_reports_database_and_catalogue_readiness(client):
     assert response.status_code == 200
     health = response.json()
     assert health["status"] == "ok"
-    assert health["version"] == "0.3.1"
+    assert health["version"] == "0.3.2"
     assert health["database"] == "ok"
     assert health["universities"] == 36
     assert health["programmes"] == 931
