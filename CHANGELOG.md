@@ -11,6 +11,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.6.1] - 2026-12-28
+
+### Changed
+
+- Lowered the default per-client chat limit from 12 to 5 requests per 60-second window. Live verification showed five rapid generated answers succeeded and Vercel's free-tier per-model throttle rejected the sixth until the window reset. The app now returns its own clear retry message before reaching that upstream limit.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added

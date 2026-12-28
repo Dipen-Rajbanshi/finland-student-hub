@@ -32,8 +32,8 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.6.0`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
-| `/api/meta` | version `0.6.0`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.6.1`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
+| `/api/meta` | version `0.6.1`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
@@ -49,7 +49,7 @@ AI Gateway authentication is automatic on Vercel through OIDC, but Vercel requir
 4. Confirm a fresh question returns `model: "openai/gpt-5-nano"`, `cached: false`, and a generated answer. A second identical request may return `cached: true`.
 5. If the response says **Verified notes / Model temporarily unavailable**, inspect **Logs → Runtime Logs** for a sanitized line such as `AI Gateway returned HTTP 403 type=customer_verification_required ...`. HTTP 403 can also mean the selected model is not free-tier eligible; choose a free-tier model or add credits. HTTP 402 means credits/budget are exhausted; HTTP 429 is an upstream rate limit.
 
-The public chat route is best-effort limited to 12 requests per client IP per 60-second window per function instance by default. For a larger launch, add a durable limiter or Vercel Firewall rule and monitor Gateway spend.
+The public chat route is best-effort limited to 5 requests per client IP per 60-second window per function instance by default. This matches the observed free-tier per-model pace: during verification the first five generated answers succeeded rapidly, the sixth was throttled upstream, and generation recovered after the window reset. When the app limiter fires it returns a clear HTTP 429 with `Retry-After`; when the upstream limiter fires first the response is a transparently labelled verified-notes fallback. For a larger launch, add a durable limiter or Vercel Firewall rule and monitor Gateway spend.
 
 The default GPT-5 nano is covered by the $5 included monthly Gateway credit at this pilot's volume. The zero-priced `nvidia/nemotron-3.5-lightning-free` alternative returned a sound cited answer in about 25 seconds, but later exceeded a 90-second timeout with a stricter prompt. It is not the production default. If you opt into it, raise `AI_GATEWAY_MAX_TOKENS` from 1500 to about 3000: the reasoning model spent an 800-token budget entirely on hidden reasoning and returned empty content. `vercel.json` sets `maxDuration: 120` and the Gateway client waits up to 90 seconds. Its provider may retain prompts for model improvement. Repeated identical questions are cached and returned much faster.
 

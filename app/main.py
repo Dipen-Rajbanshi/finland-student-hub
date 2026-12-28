@@ -32,7 +32,7 @@ HAAGA_PILOT_PATH = BASE_DIR / "data" / "haaga_itbba_pilot.json"
 _db_init_lock = threading.Lock()
 _ready_db_paths: set[str] = set()
 chat_limiter = SlidingWindowLimiter(
-    limit=int(os.getenv("FSH_CHAT_RATE_LIMIT", "12")),
+    limit=int(os.getenv("FSH_CHAT_RATE_LIMIT", "5")),
     window_seconds=int(os.getenv("FSH_CHAT_WINDOW_SECONDS", "60")),
 )
 

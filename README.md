@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.6.0** (catalogue snapshot 2026-12-26). The
+Current release: **v0.6.1** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -119,7 +119,7 @@ The AI assistant is optional. Everything else works without it.
 | `AI_GATEWAY_API_KEY` | unset | Optional Gateway API key outside Vercel; on Vercel the per-request OIDC header is preferred |
 | `FSH_DISABLE_REMOTE_AI` | unset | Set to `1` to force local Ollama / grounded-notes mode during an incident |
 | `FSH_DISABLE_OLLAMA` | `1` on Vercel | Skips the local-only Ollama call on serverless deployments |
-| `FSH_CHAT_RATE_LIMIT` | `12` | Max uncached/generated chat requests per client IP, per function instance, per window |
+| `FSH_CHAT_RATE_LIMIT` | `5` | Max chat requests per client IP, per function instance, per window; matches the observed free-tier per-model pace for the default model |
 | `FSH_CHAT_WINDOW_SECONDS` | `60` | Rate-limit window length |
 | `FSH_DATA_DIR` | unset | Optional writable directory for the generated runtime SQLite DB. On Vercel it defaults to `/tmp/finland-student-hub` |
 
