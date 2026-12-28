@@ -14,7 +14,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from app import __version__
-from app.services.rag import answer_question, configured_ai_mode, last_gateway_diagnostic
+from app.services.rag import answer_question, configured_ai_mode
 from app.services.rate_limit import SlidingWindowLimiter
 from scripts.seed_db import seed as seed_database
 
@@ -314,10 +314,7 @@ def chat(payload: ChatRequest, request: Request):
     # request rather than caching it at module startup.
     oidc_token = request.headers.get("x-vercel-oidc-token")
     with get_conn() as conn:
-        result = answer_question(conn, payload.question, payload.residency, gateway_token=oidc_token)
-    if request.headers.get("x-fsh-debug") == "1":
-        result["gateway_diagnostic"] = last_gateway_diagnostic()
-    return result
+        return answer_question(conn, payload.question, payload.residency, gateway_token=oidc_token)
 
 
 @app.get("/api/programmes/{oid}")

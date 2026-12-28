@@ -11,7 +11,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
-## [0.4.0] - 2026-12-28
+## [0.4.1] - 2026-12-28
 
 ### Changed
 
@@ -22,7 +22,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Deployment note
 
-- The zero price removes Gateway token charges, but the Vercel team verification/payment-method requirement still applies before Gateway generation can be used.
+- The zero price removes Gateway token charges, but the Vercel team verification/payment-method requirement still applies before Gateway generation can be used. This was confirmed against the live deployment: Nemotron also returns HTTP 403 `customer_verification_required` until the team adds a payment method.
 
 ## [0.3.3] - 2026-12-28
 

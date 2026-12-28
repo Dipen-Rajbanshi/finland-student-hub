@@ -32,8 +32,8 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.4.0`, 36 universities, 931 programmes, `gateway:nvidia/nemotron-3.5-lightning-free` AI mode |
-| `/api/meta` | version `0.4.0`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.4.1`, 36 universities, 931 programmes, `gateway:nvidia/nemotron-3.5-lightning-free` AI mode |
+| `/api/meta` | version `0.4.1`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
