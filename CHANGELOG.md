@@ -6,14 +6,17 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-
-- Vercel routing now follows the FastAPI framework preset contract: `app/main.py` is the auto-detected ASGI entrypoint and no custom rewrite overrides the public request path. Runtime JSON files are bundled for that entrypoint.
-
 ### Planned
 
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
+
+## [0.2.1] - 2026-12-28
+
+### Fixed
+
+- Vercel routing now follows the FastAPI framework preset contract: `app/main.py` is the auto-detected ASGI entrypoint and no custom rewrite overrides the public request path. Runtime JSON files are bundled for that entrypoint.
+- Removed the unused custom `api/index.py` adapter and temporary diagnostics. Added a regression test for the Vercel configuration.
 
 ## [0.2.0] - 2026-12-28
 
