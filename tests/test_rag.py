@@ -1,5 +1,6 @@
 import hashlib
 import json
+import urllib.error
 
 import pytest
 
@@ -52,7 +53,7 @@ def test_fallback_answer_is_returned_but_never_cached(kb_conn, monkeypatch):
     assert second["cached"] is False
     assert len(calls) == 2, "fallback must be recomputed so a recovering model is picked up"
     assert _cache_rows(kb_conn) == []
-    assert "Local Ollama wasn't reachable" in first["answer"]
+    assert "couldn't reach the AI model just now" in first["answer"]
     assert MIGRI_URL in first["answer"]
     assert first["citations"][0]["topic"] == "migri_funds"
     assert first["citations"][0]["source_url"] == MIGRI_URL
@@ -352,3 +353,148 @@ def test_hosted_mode_can_disable_ollama_and_uses_grounded_fallback(kb_conn, monk
     assert result["cached"] is False
     assert "EUR 9,600" in result["answer"]
     assert _cache_rows(kb_conn) == []
+
+
+def test_ai_gateway_request_is_openai_compatible_and_uses_bearer_credential(monkeypatch):
+    captured = {}
+
+    def fake_urlopen(req, timeout):
+        captured["url"] = req.full_url
+        captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+        captured["payload"] = json.loads(req.data.decode("utf-8"))
+        captured["timeout"] = timeout
+        return _FakeResponse(
+            json.dumps({"choices": [{"message": {"content": "  Grounded answer [1]  "}}]}).encode()
+        )
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", fake_urlopen)
+    chunks = [
+        {
+            "topic": "migri_funds",
+            "content": "Non-EU/EEA students need EUR 9,600 for a residence permit.",
+            "source_url": MIGRI_URL,
+            "last_verified": "2026-12-25",
+        }
+    ]
+
+    answer = rag._call_ai_gateway(FUNDS_QUESTION, "non_eu", chunks, "oidc-token-123")
+
+    assert answer == "Grounded answer [1]"
+    assert captured["url"] == rag.AI_GATEWAY_URL + "/chat/completions"
+    assert captured["headers"]["authorization"] == "Bearer oidc-token-123"
+    assert captured["headers"]["content-type"] == "application/json"
+    assert captured["timeout"] == rag.AI_GATEWAY_TIMEOUT
+    payload = captured["payload"]
+    assert payload["model"] == rag.AI_GATEWAY_MODEL
+    assert payload["stream"] is False
+    assert payload["max_completion_tokens"] == rag.AI_GATEWAY_MAX_TOKENS
+    assert payload["messages"][0]["role"] == "system"
+    assert "Answer ONLY using the provided CONTEXT chunks." in payload["messages"][0]["content"]
+    prompt = payload["messages"][1]["content"]
+    assert FUNDS_QUESTION in prompt
+    assert "EUR 9,600" in prompt
+    assert MIGRI_URL in prompt
+    assert "verified" in prompt.lower()
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        (json.dumps({"choices": [{"message": {"content": [{"type": "text", "text": "Hello student"}]}}]}).encode(), "Hello student"),
+        (json.dumps({"choices": []}).encode(), None),
+        (json.dumps({"choices": [{}]}).encode(), None),
+        (json.dumps({"choices": [{"message": {"content": "   "}}]}).encode(), None),
+        (json.dumps({"choices": [{"message": {"content": None}}]}).encode(), None),
+        (b"not json", None),
+    ],
+)
+def test_ai_gateway_handles_valid_and_malformed_responses(monkeypatch, body, expected):
+    monkeypatch.setattr(rag.urllib.request, "urlopen", lambda req, timeout: _FakeResponse(body))
+    assert rag._call_ai_gateway("Question?", "eu", [], "credential") == expected
+
+
+def test_ai_gateway_errors_return_none_without_exposing_credentials(monkeypatch, caplog):
+    def unauthorized(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 401, "Unauthorized", {}, None)
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", unauthorized)
+    result = rag._call_ai_gateway("Question?", "non_eu", [], "super-secret-token")
+    assert result is None
+    assert "super-secret-token" not in caplog.text
+    assert "HTTP 401" in caplog.text
+
+
+def test_gateway_answer_is_generated_cached_and_not_sent_to_local_ollama(kb_conn, monkeypatch):
+    gateway_calls = []
+
+    def fake_gateway(question, residency, chunks, credential):
+        gateway_calls.append((question, residency, credential, [c["topic"] for c in chunks]))
+        return "Generated with the hosted model [1]."
+
+    def local_must_not_run(*args):
+        raise AssertionError("Local Ollama must not run when a gateway credential is present")
+
+    monkeypatch.setattr(rag, "_call_ai_gateway", fake_gateway)
+    monkeypatch.setattr(rag, "_call_ollama", local_must_not_run)
+
+    first = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="per-request-oidc")
+    assert first["model"] == rag.AI_GATEWAY_MODEL
+    assert first["cached"] is False
+    assert first["answer"] == "Generated with the hosted model [1]."
+    assert first["citations"][0]["topic"] == "migri_funds"
+    assert len(gateway_calls) == 1
+    called_question, called_residency, called_credential, called_topics = gateway_calls[0]
+    assert (called_question, called_residency, called_credential) == (FUNDS_QUESTION, "non_eu", "per-request-oidc")
+    assert called_topics[0] == "migri_funds" and len(called_topics) == 3
+
+    cached = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="rotated-oidc-token")
+    assert cached["model"] == rag.AI_GATEWAY_MODEL
+    assert cached["cached"] is True
+    assert cached["answer"] == first["answer"]
+    assert len(gateway_calls) == 1
+    assert len(_cache_rows(kb_conn)) == 1
+
+
+def test_gateway_failure_falls_back_honestly_and_is_not_cached(kb_conn, monkeypatch):
+    monkeypatch.setattr(rag, "_call_ai_gateway", lambda *args: None)
+    monkeypatch.setattr(rag, "_call_ollama", lambda *args: (_ for _ in ()).throw(AssertionError("local model disabled")))
+
+    first = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="per-request-oidc")
+    second = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="per-request-oidc")
+
+    assert first["model"] == second["model"] == "fallback-kb"
+    assert first["cached"] is second["cached"] is False
+    assert "couldn't reach the AI model just now" in first["answer"]
+    assert "EUR 9,600" in first["answer"]
+    assert _cache_rows(kb_conn) == []
+
+
+def test_cache_does_not_mix_local_and_hosted_model_answers(kb_conn, monkeypatch):
+    monkeypatch.setattr(rag, "_call_ollama", lambda q, r, c: "Local answer")
+    monkeypatch.setattr(rag, "_call_ai_gateway", lambda q, r, c, credential: "Hosted generated answer")
+
+    local = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")
+    hosted = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc")
+
+    assert local["model"] == rag.OLLAMA_MODEL and local["cached"] is False
+    assert hosted["model"] == rag.AI_GATEWAY_MODEL and hosted["cached"] is False
+    assert hosted["answer"] == "Hosted generated answer"
+    assert len(_cache_rows(kb_conn)) == 2
+    assert rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")["answer"] == "Local answer"
+    assert rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc")["answer"] == "Hosted generated answer"
+
+
+def test_gateway_credential_prefers_request_header_then_env(monkeypatch):
+    monkeypatch.delenv("AI_GATEWAY_API_KEY", raising=False)
+    monkeypatch.delenv("VERCEL_OIDC_TOKEN", raising=False)
+    assert rag._gateway_credential() == ""
+    assert rag.configured_ai_mode() == "ollama-if-available"
+
+    monkeypatch.setenv("AI_GATEWAY_API_KEY", "api-key-env")
+    assert rag._gateway_credential() == "api-key-env"
+    assert rag._gateway_credential("request-oidc") == "request-oidc"
+    assert rag.configured_ai_mode("request-oidc") == f"gateway:{rag.AI_GATEWAY_MODEL}"
+
+    monkeypatch.setenv("FSH_DISABLE_REMOTE_AI", "1")
+    assert rag.configured_ai_mode("request-oidc") == "ollama-if-available"
+    assert rag._remote_ai_enabled("request-oidc") is False

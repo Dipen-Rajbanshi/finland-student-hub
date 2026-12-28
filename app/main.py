@@ -13,7 +13,8 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from app import __version__
-from app.services.rag import answer_question
+from app.services.rag import answer_question, configured_ai_mode
+from app.services.rate_limit import SlidingWindowLimiter
 from scripts.seed_db import seed as seed_database
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,6 +29,10 @@ else:
 CATALOGUE_META_PATH = BASE_DIR / "data" / "catalogue_meta.json"
 HAAGA_PILOT_PATH = BASE_DIR / "data" / "haaga_itbba_pilot.json"
 _db_init_lock = threading.Lock()
+chat_limiter = SlidingWindowLimiter(
+    limit=int(os.getenv("FSH_CHAT_RATE_LIMIT", "12")),
+    window_seconds=int(os.getenv("FSH_CHAT_WINDOW_SECONDS", "60")),
+)
 
 app = FastAPI(title="Finland Student Hub", version=__version__)
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
@@ -95,7 +100,7 @@ def get_meta():
 
 
 @app.get("/api/health")
-def health():
+def health(request: Request):
     """Lightweight readiness probe for uptime monitors and deployments."""
     try:
         with get_conn() as conn:
@@ -110,7 +115,7 @@ def health():
         snapshot = json.loads(CATALOGUE_META_PATH.read_text(encoding="utf-8")).get("snapshot_date")
     except (OSError, json.JSONDecodeError):
         snapshot = None
-    disabled = os.getenv("FSH_DISABLE_OLLAMA", "").lower() in {"1", "true", "yes"}
+    oidc_token = request.headers.get("x-vercel-oidc-token")
     return {
         "status": "ok",
         "version": __version__,
@@ -118,7 +123,7 @@ def health():
         "universities": universities,
         "programmes": programmes,
         "catalogue_snapshot": snapshot,
-        "ai_mode": "grounded-fallback" if disabled else "ollama-if-available",
+        "ai_mode": configured_ai_mode(oidc_token),
     }
 
 
@@ -252,9 +257,24 @@ def get_programmes(
 
 
 @app.post("/api/chat")
-def chat(payload: ChatRequest):
+def chat(payload: ChatRequest, request: Request):
+    client_ip = (
+        request.headers.get("x-real-ip")
+        or request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        or (request.client.host if request.client else "unknown")
+    )
+    retry_after = chat_limiter.retry_after(client_ip)
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many questions just now. Please wait a moment and try again.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    # Vercel supplies a short-lived OIDC token on each invocation. Read it per
+    # request rather than caching it at module startup.
+    oidc_token = request.headers.get("x-vercel-oidc-token")
     with get_conn() as conn:
-        return answer_question(conn, payload.question, payload.residency)
+        return answer_question(conn, payload.question, payload.residency, gateway_token=oidc_token)
 
 
 @app.get("/api/programmes/{oid}")

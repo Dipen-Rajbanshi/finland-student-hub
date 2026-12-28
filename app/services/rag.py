@@ -1,18 +1,25 @@
 import hashlib
 import http.client
 import json
+import logging
 import os
 import re
 import sqlite3
+import urllib.error
 import urllib.request
 from typing import Any
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "45"))
+AI_GATEWAY_URL = os.getenv("AI_GATEWAY_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
+AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "openai/gpt-5-nano")
+AI_GATEWAY_TIMEOUT = float(os.getenv("AI_GATEWAY_TIMEOUT", "25"))
+AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "800"))
 
 # Bump this whenever the cache-key format changes so older rows stop matching.
-CACHE_SCHEMA_VERSION = "v2"
+CACHE_SCHEMA_VERSION = "v3"
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """You are the Finland Student Hub assistant.
 Answer ONLY using the provided CONTEXT chunks.
@@ -23,13 +30,14 @@ Rules:
 """
 
 
-def _normalize_question(question: str, residency: str, namespace: str) -> str:
+def _normalize_question(question: str, residency: str, namespace: str, model: str | None = None) -> str:
     cleaned = re.sub(r"\s+", " ", question.strip().lower())
-    return f"{CACHE_SCHEMA_VERSION}|{residency}|{OLLAMA_MODEL}|{namespace}|{cleaned}"
+    selected_model = model or OLLAMA_MODEL
+    return f"{CACHE_SCHEMA_VERSION}|{residency}|{selected_model}|{namespace}|{cleaned}"
 
 
-def _question_hash(question: str, residency: str, namespace: str) -> str:
-    key = _normalize_question(question, residency, namespace).encode("utf-8")
+def _question_hash(question: str, residency: str, namespace: str, model: str | None = None) -> str:
+    key = _normalize_question(question, residency, namespace, model).encode("utf-8")
     return hashlib.sha256(key).hexdigest()
 
 
@@ -78,15 +86,93 @@ def retrieve_chunks(conn: sqlite3.Connection, question: str, limit: int = 4) -> 
     return matched if matched else [row for _, row in scored[: min(2, len(scored))]]
 
 
+def _context_text(chunks: list[dict[str, Any]]) -> str:
+    return "\n\n".join(
+        f"[{i+1}] Topic: {c['topic']} | Verified: {c['last_verified']} | Source: {c['source_url']}\n{c['content']}"
+        for i, c in enumerate(chunks)
+    )
+
+
+def _user_prompt(question: str, residency: str, chunks: list[dict[str, Any]]) -> str:
+    return f"Student residency filter: {residency}\nQuestion: {question}\n\nCONTEXT:\n{_context_text(chunks)}"
+
+
+def _gateway_credential(explicit_token: str | None = None) -> str:
+    return (explicit_token or os.getenv("AI_GATEWAY_API_KEY") or os.getenv("VERCEL_OIDC_TOKEN") or "").strip()
+
+
+def _remote_ai_enabled(token: str | None = None) -> bool:
+    disabled = os.getenv("FSH_DISABLE_REMOTE_AI", "").strip().lower() in {"1", "true", "yes"}
+    return bool(_gateway_credential(token)) and not disabled
+
+
+def configured_ai_mode(oidc_token: str | None = None) -> str:
+    """Describe which answer engine the current deployment/request is configured to use."""
+    if _remote_ai_enabled(oidc_token):
+        return f"gateway:{AI_GATEWAY_MODEL}"
+    if os.getenv("FSH_DISABLE_OLLAMA", "").strip().lower() in {"1", "true", "yes"}:
+        return "grounded-fallback"
+    return "ollama-if-available"
+
+
+def _call_ai_gateway(
+    question: str,
+    residency: str,
+    chunks: list[dict[str, Any]],
+    credential: str,
+) -> str | None:
+    """Generate a grounded answer through Vercel AI Gateway's OpenAI-compatible API."""
+    token = credential.strip()
+    if not token or not AI_GATEWAY_URL.strip():
+        return None
+    payload = {
+        "model": AI_GATEWAY_MODEL,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": _user_prompt(question, residency, chunks)},
+        ],
+        "max_completion_tokens": AI_GATEWAY_MAX_TOKENS,
+        "stream": False,
+    }
+    req = urllib.request.Request(
+        f"{AI_GATEWAY_URL}/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "FinlandStudentHub/0.3",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=AI_GATEWAY_TIMEOUT) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        choices = data.get("choices") if isinstance(data, dict) else None
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            return None
+        message = choices[0].get("message")
+        if not isinstance(message, dict):
+            return None
+        content = message.get("content")
+        if isinstance(content, list):
+            content = "".join(
+                part.get("text", "") for part in content if isinstance(part, dict) and isinstance(part.get("text"), str)
+            )
+        return content.strip() if isinstance(content, str) and content.strip() else None
+    except urllib.error.HTTPError as exc:
+        logger.warning("AI Gateway returned HTTP %s", exc.code)
+        return None
+    except (OSError, TimeoutError, ValueError, http.client.HTTPException) as exc:
+        logger.warning("AI Gateway request failed: %s", type(exc).__name__)
+        return None
+
+
 def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) -> str | None:
     if os.getenv("FSH_DISABLE_OLLAMA", "").strip().lower() in {"1", "true", "yes"}:
         return None
     if not OLLAMA_URL.strip():
         return None
-    context_text = "\n\n".join(
-        f"[{i+1}] Topic: {c['topic']} | Verified: {c['last_verified']} | Source: {c['source_url']}\n{c['content']}"
-        for i, c in enumerate(chunks)
-    )
     payload = {
         "model": OLLAMA_MODEL,
         "stream": False,
@@ -95,7 +181,7 @@ def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) ->
             {"role": "system", "content": SYSTEM_PROMPT},
             {
                 "role": "user",
-                "content": f"Student residency filter: {residency}\nQuestion: {question}\n\nCONTEXT:\n{context_text}",
+                "content": _user_prompt(question, residency, chunks),
             },
         ],
     }
@@ -118,9 +204,17 @@ def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) ->
         return None
 
 
-def answer_question(conn: sqlite3.Connection, question: str, residency: str = "non_eu") -> dict[str, Any]:
+def answer_question(
+    conn: sqlite3.Connection,
+    question: str,
+    residency: str = "non_eu",
+    gateway_token: str | None = None,
+) -> dict[str, Any]:
     namespace = _cache_namespace(conn)
-    q_hash = _question_hash(question, residency, namespace)
+    credential = _gateway_credential(gateway_token)
+    use_gateway = _remote_ai_enabled(gateway_token)
+    active_model = AI_GATEWAY_MODEL if use_gateway else OLLAMA_MODEL
+    q_hash = _question_hash(question, residency, namespace, active_model)
 
     cached = conn.execute(
         "SELECT question, answer, citations_json, created_at FROM chat_cache WHERE question_hash = ?",
@@ -132,7 +226,7 @@ def answer_question(conn: sqlite3.Connection, question: str, residency: str = "n
             "answer": cached["answer"],
             "citations": json.loads(cached["citations_json"]),
             "cached": True,
-            "model": OLLAMA_MODEL,
+            "model": active_model,
         }
 
     chunks = retrieve_chunks(conn, question)
@@ -145,10 +239,14 @@ def answer_question(conn: sqlite3.Connection, question: str, residency: str = "n
         for c in chunks
     ]
 
-    llm_answer = _call_ollama(question, residency, chunks)
+    if use_gateway:
+        llm_answer = _call_ai_gateway(question, residency, chunks, credential)
+        engine = AI_GATEWAY_MODEL
+    else:
+        llm_answer = _call_ollama(question, residency, chunks)
+        engine = OLLAMA_MODEL
     if llm_answer:
         answer = llm_answer
-        engine = OLLAMA_MODEL
         # Only genuine model answers are cached. Fallback output is cheap to
         # rebuild and would otherwise pin the assistant to degraded replies.
         conn.execute(
@@ -160,14 +258,20 @@ def answer_question(conn: sqlite3.Connection, question: str, residency: str = "n
         )
         conn.commit()
     else:
-        bullets = "\n".join(
-            f"- {c['content']} (Source: {c['source_url']}, verified {c['last_verified']})"
-            for c in chunks
-        )
-        answer = (
-            "Local Ollama wasn't reachable, so here are the closest verified notes from your knowledge base:\n"
-            + bullets
-        )
+        if chunks:
+            bullets = "\n".join(
+                f"- {c['content']} (Source: {c['source_url']}, verified {c['last_verified']})"
+                for c in chunks
+            )
+            answer = (
+                "I couldn't reach the AI model just now, so here are the closest verified notes from the knowledge base:\n"
+                + bullets
+            )
+        else:
+            answer = (
+                "I couldn't reach the AI model just now, and there is no matching verified note in the knowledge base. "
+                "Please check Studyinfo or the relevant official authority website."
+            )
         engine = "fallback-kb"
 
     return {

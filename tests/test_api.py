@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app import main as main_module
 from app.services import rag
+from app.services.rate_limit import SlidingWindowLimiter
 from scripts.seed_db import seed
 
 FUNDS_QUESTION = "How much money do I need for a Migri student permit?"
@@ -21,6 +22,7 @@ def db_path(tmp_path):
 def client(db_path, monkeypatch):
     # Never touch the real data/app.db while testing.
     monkeypatch.setattr(main_module, "DB_PATH", db_path)
+    monkeypatch.setattr(main_module, "chat_limiter", SlidingWindowLimiter(limit=12, window_seconds=60))
     with TestClient(main_module.app) as test_client:
         yield test_client
 
@@ -39,7 +41,7 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     response = client.get("/api/meta")
     assert response.status_code == 200
     meta = response.json()
-    assert meta["version"] == main_module.__version__ == "0.2.1"
+    assert meta["version"] == main_module.__version__ == "0.3.0"
     assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
     assert meta["catalogue"]["institutions"] == 36
     assert meta["catalogue"]["programmes"] == 931
@@ -51,7 +53,7 @@ def test_health_endpoint_reports_database_and_catalogue_readiness(client):
     assert response.status_code == 200
     health = response.json()
     assert health["status"] == "ok"
-    assert health["version"] == "0.2.1"
+    assert health["version"] == "0.3.0"
     assert health["database"] == "ok"
     assert health["universities"] == 36
     assert health["programmes"] == 931
@@ -453,3 +455,59 @@ def test_chat_response_marks_recovers_after_ollama_comes_back(client, monkeypatc
 )
 def test_chat_validates_request_payload(client, payload):
     assert client.post("/api/chat", json=payload).status_code == 422
+
+
+def test_chat_uses_per_request_vercel_oidc_token_for_hosted_generation(client, monkeypatch):
+    seen_credentials = []
+
+    def fake_gateway(question, residency, chunks, credential):
+        seen_credentials.append(credential)
+        return "This is a newly generated, grounded answer [1]."
+
+    def local_must_not_run(*args):
+        raise AssertionError("Production should use the hosted gateway when OIDC is present")
+
+    monkeypatch.setattr(rag, "_call_ai_gateway", fake_gateway)
+    monkeypatch.setattr(rag, "_call_ollama", local_must_not_run)
+    headers = {"x-vercel-oidc-token": "ephemeral-request-token"}
+    payload = {"question": FUNDS_QUESTION, "residency": "non_eu"}
+
+    health = client.get("/api/health", headers=headers).json()
+    assert health["ai_mode"] == f"gateway:{rag.AI_GATEWAY_MODEL}"
+
+    response = client.post("/api/chat", json=payload, headers=headers)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["model"] == rag.AI_GATEWAY_MODEL
+    assert data["model"] != "fallback-kb"
+    assert data["cached"] is False
+    assert data["answer"] == "This is a newly generated, grounded answer [1]."
+    assert seen_credentials == ["ephemeral-request-token"]
+    assert "ephemeral-request-token" not in response.text
+    assert "ephemeral-request-token" not in str(health)
+
+    again = client.post("/api/chat", json=payload, headers={"x-vercel-oidc-token": "rotated-token"}).json()
+    assert again["cached"] is True
+    assert again["model"] == rag.AI_GATEWAY_MODEL
+    assert again["answer"] == data["answer"]
+    assert len(seen_credentials) == 1
+
+
+def test_chat_rate_limit_returns_429_with_retry_after(client, monkeypatch):
+    monkeypatch.setattr(main_module, "chat_limiter", SlidingWindowLimiter(limit=2, window_seconds=60))
+    monkeypatch.setattr(rag, "_call_ollama", lambda q, r, c: "Model says hello [1].")
+    payload = {"question": FUNDS_QUESTION, "residency": "non_eu"}
+
+    assert client.post("/api/chat", json=payload).status_code == 200
+    assert client.post("/api/chat", json=payload).status_code == 200
+    blocked = client.post("/api/chat", json=payload)
+    assert blocked.status_code == 429
+    assert "Too many questions just now" in blocked.json()["detail"]
+    assert 1 <= int(blocked.headers["Retry-After"]) <= 60
+
+
+def test_health_reports_gateway_mode_only_when_authenticated_request_can_use_it(client):
+    local = client.get("/api/health").json()
+    remote = client.get("/api/health", headers={"x-vercel-oidc-token": "test-oidc"}).json()
+    assert local["ai_mode"] != f"gateway:{rag.AI_GATEWAY_MODEL}"
+    assert remote["ai_mode"] == f"gateway:{rag.AI_GATEWAY_MODEL}"

@@ -1216,13 +1216,20 @@
           body: JSON.stringify({ question: q, residency })
         });
         const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML += `<div class="msg">${esc(data.detail || "The assistant is unavailable right now. Please try again shortly.")}</div>`;
+          return;
+        }
+        const isFallback = data.model === "fallback-kb";
         const cites = (data.citations || []).map(c =>
           `<li><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.topic || c.source_url)}</a> (${esc(c.last_verified || "")})</li>`
         ).join("");
+        const answerLabel = isFallback ? "Verified notes" : (data.cached ? "Cached AI answer" : "AI generated");
+        const modelLabel = isFallback ? "Model temporarily unavailable" : (data.model || "n/a");
         box.innerHTML += `
           <div class="msg">
             <div>${esc(data.answer || data.detail || "Error")}</div>
-            <div class="meta" style="margin-top:8px;"><span class="badge">${data.cached ? "Cached" : "Live"}</span><span>${esc(data.model || "n/a")}</span></div>
+            <div class="meta" style="margin-top:8px;"><span class="badge">${answerLabel}</span><span>${esc(modelLabel)}</span></div>
             ${cites ? `<div class="meta"><ul style="margin:6px 0 0;padding-left:18px;">${cites}</ul></div>` : ""}
           </div>
         `;
