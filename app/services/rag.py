@@ -15,8 +15,8 @@ OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "45"))
 AI_GATEWAY_URL = os.getenv("AI_GATEWAY_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
 AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "nvidia/nemotron-3.5-lightning-free")
 AI_GATEWAY_TIMEOUT = float(os.getenv("AI_GATEWAY_TIMEOUT", "90"))
-AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "800"))
-AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "none").strip().lower()
+AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "3000"))
+AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "minimal").strip().lower()
 
 # Bump this whenever the cache-key format changes so older rows stop matching.
 CACHE_SCHEMA_VERSION = "v3"
