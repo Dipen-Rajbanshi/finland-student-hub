@@ -32,8 +32,8 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.4.1`, 36 universities, 931 programmes, `gateway:nvidia/nemotron-3.5-lightning-free` AI mode |
-| `/api/meta` | version `0.4.1`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.4.6`, 36 universities, 931 programmes, `gateway:nvidia/nemotron-3.5-lightning-free` AI mode |
+| `/api/meta` | version `0.4.6`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
@@ -50,6 +50,8 @@ AI Gateway authentication is automatic on Vercel through OIDC, but Vercel requir
 5. If the response says **Verified notes / Model temporarily unavailable**, inspect **Logs → Runtime Logs** for a sanitized line such as `AI Gateway returned HTTP 403 type=customer_verification_required ...`. HTTP 403 can also mean the selected model is not free-tier eligible; choose a free-tier model or add credits. HTTP 402 means credits/budget are exhausted; HTTP 429 is an upstream rate limit.
 
 The public chat route is best-effort limited to 12 requests per client IP per 60-second window per function instance by default. For a larger launch, add a durable limiter or Vercel Firewall rule and monitor Gateway spend.
+
+The default zero-priced Nemotron model is a reasoning model. The first answer typically takes about 20–30 seconds while it thinks; `reasoning.effort: minimal` and a 3,000-token completion budget are used. `vercel.json` sets `maxDuration: 120` and the Gateway client waits up to 90 seconds. An 800-token budget was too small: it was consumed entirely by hidden reasoning and returned empty content. Do not lower the completion budget without testing a real generation. Repeated identical questions are cached and returned much faster.
 
 Then test by hand:
 

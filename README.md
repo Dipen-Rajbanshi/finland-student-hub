@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.4.1** (catalogue snapshot 2026-12-26). The
+Current release: **v0.4.6** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -113,8 +113,9 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
 | `AI_GATEWAY_MODEL` | `nvidia/nemotron-3.5-lightning-free` | Zero-priced hosted model on Vercel AI Gateway; override with another eligible model ID if needed |
 | `AI_GATEWAY_URL` | `https://ai-gateway.vercel.sh/v1` | OpenAI-compatible Gateway base URL |
-| `AI_GATEWAY_TIMEOUT` | `25` | Gateway request timeout in seconds |
-| `AI_GATEWAY_MAX_TOKENS` | `800` | Maximum generated answer tokens |
+| `AI_GATEWAY_TIMEOUT` | `90` | Gateway request timeout in seconds; the free reasoning model can take 20–30 seconds |
+| `AI_GATEWAY_MAX_TOKENS` | `3000` | Completion budget including hidden reasoning tokens; too small a budget returns empty content |
+| `AI_GATEWAY_REASONING_EFFORT` | `minimal` | Provider-agnostic reasoning effort sent to Gateway |
 | `AI_GATEWAY_API_KEY` | unset | Optional Gateway API key outside Vercel; on Vercel the per-request OIDC header is preferred |
 | `FSH_DISABLE_REMOTE_AI` | unset | Set to `1` to force local Ollama / grounded-notes mode during an incident |
 | `FSH_DISABLE_OLLAMA` | `1` on Vercel | Skips the local-only Ollama call on serverless deployments |
@@ -142,6 +143,9 @@ not marked for zero data retention or no-training. Do not submit passports,
 identity codes, health details, bank account data or other sensitive records.
 The chat UI warns users not to enter these and reminds them that generated
 answers can be wrong and should be checked against the cited official source.
+The first generated answer usually takes about 20–30 seconds because the free
+model still performs hidden reasoning; a repeated cached question returns much
+faster. Vercel gives the function a 120-second maximum duration.
 
 If the configured model is unreachable, `/api/chat` still responds with the
 closest verified notes and a `fallback-kb` label; the interface says **Verified

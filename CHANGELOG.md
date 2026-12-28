@@ -11,6 +11,19 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.4.6] - 2026-12-28
+
+### Fixed
+
+- First real free-model generation verified in production after Vercel billing verification: `nvidia/nemotron-3.5-lightning-free` returned a grounded, cited answer and a repeated identical question was served from cache.
+- Tuned Nemotron for grounded answers: 90-second Gateway timeout, 120-second Vercel function duration, `reasoning.effort: minimal`, and a 3,000-token completion budget. The model spent the former 800-token budget entirely on hidden reasoning and returned empty content.
+- Strengthened the system prompt so the model must not add facts, office names, steps, recommendations or websites unsupported by the retrieved verified notes.
+- Removed all temporary diagnostic response fields. Only sanitized provider errors remain in server logs.
+
+### Notes
+
+- First generation takes roughly 20–30 seconds with the zero-priced reasoning model; repeated cached questions returned in about half a second in the verification run. The UI should communicate that the first answer can take a little time.
+
 ## [0.4.1] - 2026-12-28
 
 ### Changed
