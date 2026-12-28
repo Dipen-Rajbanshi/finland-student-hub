@@ -79,6 +79,10 @@ def retrieve_chunks(conn: sqlite3.Connection, question: str, limit: int = 4) -> 
 
 
 def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) -> str | None:
+    if os.getenv("FSH_DISABLE_OLLAMA", "").strip().lower() in {"1", "true", "yes"}:
+        return None
+    if not OLLAMA_URL.strip():
+        return None
     context_text = "\n\n".join(
         f"[{i+1}] Topic: {c['topic']} | Verified: {c['last_verified']} | Source: {c['source_url']}\n{c['content']}"
         for i, c in enumerate(chunks)

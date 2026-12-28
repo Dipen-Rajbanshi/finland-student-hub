@@ -39,11 +39,47 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     response = client.get("/api/meta")
     assert response.status_code == 200
     meta = response.json()
-    assert meta["version"] == main_module.__version__ == "0.1.0"
+    assert meta["version"] == main_module.__version__ == "0.2.0"
     assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
     assert meta["catalogue"]["institutions"] == 36
     assert meta["catalogue"]["programmes"] == 931
     assert len(meta["catalogue"]["checksum_sha256"]) == 64
+
+
+def test_health_endpoint_reports_database_and_catalogue_readiness(client):
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    health = response.json()
+    assert health["status"] == "ok"
+    assert health["version"] == "0.2.0"
+    assert health["database"] == "ok"
+    assert health["universities"] == 36
+    assert health["programmes"] == 931
+    assert health["catalogue_snapshot"] == "2026-12-26"
+    assert health["ai_mode"] in {"grounded-fallback", "ollama-if-available"}
+    assert response.headers["Cache-Control"] == "no-store"
+
+
+def test_production_security_headers_are_applied(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert "camera=()" in response.headers["Permissions-Policy"]
+    csp = response.headers["Content-Security-Policy"]
+    assert "default-src 'self'" in csp and "frame-ancestors 'none'" in csp
+    assert "fonts.googleapis.com" in csp and "fonts.gstatic.com" in csp
+
+
+def test_serverless_style_database_is_created_on_demand(tmp_path, monkeypatch):
+    runtime_db = tmp_path / "ephemeral" / "app.db"
+    monkeypatch.setattr(main_module, "DB_PATH", runtime_db)
+    assert not runtime_db.exists()
+    with main_module.get_conn() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM programmes").fetchone()[0] == 931
+        assert conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0] == 36
+    assert runtime_db.exists()
 
 
 def test_haaga_pilot_endpoint_returns_individual_course_implementations(client):

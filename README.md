@@ -32,6 +32,8 @@ project is easy to run, read and extend.
 
 ```text
 finland-student-hub/
+|-- api/
+|   `-- index.py             # Vercel serverless ASGI entrypoint
 |-- app/
 |   |-- __init__.py          # Application version (__version__)
 |   |-- main.py              # FastAPI routes and database access
@@ -45,7 +47,10 @@ finland-student-hub/
 |   `-- seed_content.json    # Source of truth for checklist, deadlines, services, KB, schools
 |-- docs/
 |   |-- MAINTAINING.md       # Tutor-style Git, release, data-refresh and rollback runbook
+|   |-- DEPLOYMENT.md        # Vercel production deployment, verification and rollback
+|   |-- FEEDBACK.md          # Pilot user tasks and interview questions
 |   `-- FUNDING.md           # Indicative costs and ways to keep the service free
+|-- vercel.json              # Vercel function bundling and rewrite configuration
 |-- .github/workflows/       # Automated CI checks and tag-driven GitHub Release workflow
 |-- scripts/
 |   |-- fetch_study_catalogue.py  # Refreshes universities/programmes from the official Studyinfo API
@@ -81,18 +86,21 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.1.0** (tagged locally; catalogue snapshot 2026-12-26). The
+Current release: **v0.2.0** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
 - Read [CHANGELOG.md](CHANGELOG.md) for what is included in each release.
 - Follow [docs/MAINTAINING.md](docs/MAINTAINING.md) for the complete tutor-style workflow: feature branches, commit style, semantic versions, annotated tags, private remote setup, CI/release workflows, official data refreshes, hotfixes and rollbacks.
+- Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Vercel production deployment, environment variables, smoke checks, logs and rollback.
+- Use [docs/FEEDBACK.md](docs/FEEDBACK.md) for the post-launch pilot test tasks and questions. The footer also links to GitHub issues for feedback.
 - Read [docs/FUNDING.md](docs/FUNDING.md) for indicative hosting costs and ethical ways to fund a free service.
 
 Every push to `main` or pull request runs the CI workflow (frontend checks plus
 the full pytest suite). Pushing an annotated `v*` tag runs the Release workflow,
-which verifies the tag again and creates a GitHub Release. Deployment is not
-automatic yet because no hosting provider or remote is configured.
+which verifies the tag again and creates a GitHub Release. Vercel deployment is
+prepared through `vercel.json`, `api/index.py` and `.python-version`; connect the
+repository in Vercel to enable automatic deployments.
 
 ## Configuration
 
@@ -103,6 +111,8 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_URL` | `http://127.0.0.1:11434/api/chat` | Local Ollama chat endpoint |
 | `OLLAMA_MODEL` | `llama3.2:3b` | Model tag sent to Ollama |
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
+| `FSH_DISABLE_OLLAMA` | unset | Set to `1` on Vercel to skip local Ollama and use grounded fallback immediately |
+| `FSH_DATA_DIR` | unset | Optional writable directory for the generated runtime SQLite DB. On Vercel it defaults to `/tmp/finland-student-hub` |
 
 To enable generated answers:
 
@@ -121,6 +131,9 @@ answers as soon as Ollama is available.
 | Method | Path | Query / body | Returns |
 | --- | --- | --- | --- |
 | `GET` | `/` | – | Single-page frontend |
+| `GET` | `/api/health` | – | Readiness: version, DB check, counts, snapshot date and AI mode |
+| `GET` | `/api/meta` | – | Application version and catalogue snapshot manifest |
+| `GET` | `/api/haaga/pilot` | – | Haaga-Helia ITBBA majors, courses and published implementations |
 | `GET` | `/api/journey` | `residency=eu\|non_eu`, `city` | Legacy checklist data retained for API compatibility; no longer shown in the UI |
 | `GET` | `/api/deadlines` | `residency=eu\|non_eu` | Application deadlines |
 | `GET` | `/api/services` | `city`, `category` | Directory services |

@@ -6,21 +6,29 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Planned
+
+- Collect pilot feedback after Vercel deployment.
+- Consider an optional donation/supporter feature without paywalling core guidance.
+
+## [0.2.0] - 2026-12-28
+
 ### Added
 
-- Retired the Journey checklist and both numbered stage lists. Home is now a needs-based **"What do you need help with?"** guide with five plain-language task cards and direct links: find a degree, apply, residence permit, student housing, and separate DVV/Kela links.
 - Added detailed **Application guidelines** researched from official Studyinfo/Opintopolku and Study in Finland sources: joint application limit of six study options and Spring 2027 dates, separate application, rolling/continuous admission, eligibility/documents, 100 EUR non-EU/EEA application fee, entrance exams, result types, binding one-study-place-per-term rule, enrolment and post-acceptance steps, with official application links and 2027 deadline cards. Citizenship/status selection moved into AI Chat only.
 - "Nordic Aurora" visual redesign: modern typography, aurora-gradient hero, glass navigation, refined cards, pills, filters and responsive mobile styling.
-- Homepage journey overview explaining Finnish higher education, choosing degree programmes, joint vs separate application routes, admission steps and settling in Finland, with official links.
 - Schools uses the guided flow **institution type → institution dropdown → degree programmes → degree detail**.
 - Haaga-Helia ITBBA degree detail integrates its four official majors, learning paths, mapped major courses and shared ITBBA courses, loaded only when the degree is opened. Includes **91 English-taught course units**, **144 current/upcoming published implementations**, timing, enrolment status, study mode and official Peppi links, clearly labelled as latest published planning data rather than confirmed Autumn 2027 timetables.
 - `GET /api/haaga/pilot` and `scripts/fetch_haaga_pilot.py` for the ITBBA major/course mapping.
+- Vercel serverless support: `api/index.py` ASGI entrypoint, `vercel.json` bundling/rewrites, Python 3.12 marker, `.vercelignore`, and demand-created SQLite in `/tmp` on cold starts.
+- Production health/readiness endpoint `GET /api/health`, GZip compression, security headers/CSP, no-store API responses and explicit grounded-fallback mode via `FSH_DISABLE_OLLAMA=1`.
+- Footer feedback link and deployment/feedback runbooks.
 
-### Planned
+### Changed
 
-- Journey v2: replace the static stages with personalised next steps.
-- Connect shortlisted programmes to an Application Plan.
-- Add verified application-route and admissions-requirement guidance with official sources.
+- Home is now a needs-based **"What do you need help with?"** guide with five plain-language cards and direct links: find a degree, application guidelines, residence permit, student housing, and separate DVV/Kela links.
+- Retired the Journey checklist, progress bar, numbered stage lists and upfront EU/EEA selection. Home guidance is read-only and needs no user state.
+- AI Chat remains a secondary option and retains the optional local Ollama mode in local development.
 
 ## [0.1.0] - 2026-12-27
 

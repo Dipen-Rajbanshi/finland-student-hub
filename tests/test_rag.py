@@ -338,3 +338,17 @@ def test_call_ollama_returns_none_on_transport_errors(monkeypatch, error):
 
     monkeypatch.setattr(rag.urllib.request, "urlopen", failing_urlopen)
     assert rag._call_ollama("Question?", "non_eu", []) is None
+
+
+def test_hosted_mode_can_disable_ollama_and_uses_grounded_fallback(kb_conn, monkeypatch):
+    monkeypatch.setenv("FSH_DISABLE_OLLAMA", "1")
+
+    def should_not_be_called(*args, **kwargs):
+        raise AssertionError("Ollama must not be contacted when disabled")
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", should_not_be_called)
+    result = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")
+    assert result["model"] == "fallback-kb"
+    assert result["cached"] is False
+    assert "EUR 9,600" in result["answer"]
+    assert _cache_rows(kb_conn) == []

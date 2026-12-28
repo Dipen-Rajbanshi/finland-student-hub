@@ -1,28 +1,70 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
 import json
+import os
 from pathlib import Path
 import sqlite3
+import tempfile
+import threading
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from app import __version__
 from app.services.rag import answer_question
+from scripts.seed_db import seed as seed_database
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "data" / "app.db"
+_runtime_data_dir = os.getenv("FSH_DATA_DIR", "").strip()
+if _runtime_data_dir:
+    DB_PATH = Path(_runtime_data_dir) / "app.db"
+elif os.getenv("VERCEL"):
+    # Vercel functions have a read-only bundle; /tmp is writable per instance.
+    DB_PATH = Path(tempfile.gettempdir()) / "finland-student-hub" / "app.db"
+else:
+    DB_PATH = BASE_DIR / "data" / "app.db"
 CATALOGUE_META_PATH = BASE_DIR / "data" / "catalogue_meta.json"
 HAAGA_PILOT_PATH = BASE_DIR / "data" / "haaga_itbba_pilot.json"
+_db_init_lock = threading.Lock()
 
-app = FastAPI(title="Finland Student Hub MVP")
+app = FastAPI(title="Finland Student Hub", version=__version__)
 templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
+app.add_middleware(GZipMiddleware, minimum_size=800)
+
+
+def ensure_database() -> None:
+    """Create the generated SQLite database on demand (needed on serverless /tmp)."""
+    if DB_PATH.exists():
+        return
+    with _db_init_lock:
+        if not DB_PATH.exists():
+            seed_database(db_path=DB_PATH)
+
+
+@app.middleware("http")
+async def production_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; "
+        "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    )
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @contextmanager
 def get_conn() -> Iterator[sqlite3.Connection]:
     """Yield a connection that commits on success, rolls back on error and always closes."""
+    ensure_database()
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     try:
@@ -50,6 +92,34 @@ def get_meta():
     except (OSError, json.JSONDecodeError):
         catalogue = None
     return {"version": __version__, "catalogue": catalogue}
+
+
+@app.get("/api/health")
+def health():
+    """Lightweight readiness probe for uptime monitors and deployments."""
+    try:
+        with get_conn() as conn:
+            quick_check = conn.execute("PRAGMA quick_check").fetchone()[0]
+            programmes = conn.execute("SELECT COUNT(*) FROM programmes").fetchone()[0]
+            universities = conn.execute("SELECT COUNT(*) FROM universities").fetchone()[0]
+    except Exception:
+        raise HTTPException(status_code=503, detail="Service unavailable")
+    if quick_check != "ok":
+        raise HTTPException(status_code=503, detail="Service unavailable")
+    try:
+        snapshot = json.loads(CATALOGUE_META_PATH.read_text(encoding="utf-8")).get("snapshot_date")
+    except (OSError, json.JSONDecodeError):
+        snapshot = None
+    disabled = os.getenv("FSH_DISABLE_OLLAMA", "").lower() in {"1", "true", "yes"}
+    return {
+        "status": "ok",
+        "version": __version__,
+        "database": "ok",
+        "universities": universities,
+        "programmes": programmes,
+        "catalogue_snapshot": snapshot,
+        "ai_mode": "grounded-fallback" if disabled else "ollama-if-available",
+    }
 
 
 @app.get("/api/haaga/pilot")

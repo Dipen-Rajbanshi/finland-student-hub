@@ -64,6 +64,8 @@ def test_schools_and_release_ui_hooks_are_present():
         "function openProgramme",
         "function renderProgrammeDetail",
         "function renderAppMeta",
+        "Share feedback",
+        "issues/new",
         "function onSchoolSelect",
         "function renderMajorExplorer",
         "function renderMajorCourse",

@@ -1241,6 +1241,7 @@
       if (catalogue) {
         text += ` &middot; Catalogue snapshot ${esc(catalogue.snapshot_date)} &middot; ${esc(catalogue.institutions)} institutions &middot; ${esc(catalogue.programmes)} English-taught programmes`;
       }
+      text += ` &middot; <a href="https://github.com/Dipen-Rajbanshi/finland-student-hub/issues/new" target="_blank" rel="noopener">Share feedback &rarr;</a>`;
       footer.innerHTML = text;
     }
     async function loadData() {

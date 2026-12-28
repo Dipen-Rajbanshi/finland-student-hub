@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+tests
+docs
+CHANGELOG.md
+data/app.db
+data/backups
+data/*.bak
+*.bak
