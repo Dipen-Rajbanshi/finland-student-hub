@@ -16,7 +16,7 @@ def test_template_stays_ascii_and_contains_no_lost_glyphs():
     assert "Studying in Finland: a guide for international students." in text
     assert "What do you need help with?" in text
     assert text.count('class="help-card"') == 5
-    for title in ["Find a degree in Finland", "Apply for a degree", "Check if I need a residence permit", "Find student housing", "Register my address or check Kela"]:
+    for title in ["Find a degree in Finland", "Application guidelines", "Check if I need a residence permit", "Find student housing", "Register my address or check Kela"]:
         assert title in text
     assert 'id="tab-apply"' in text and 'id="deadlines-grid"' in text
     assert "https://dvv.fi/en/foreigner-registration" in text
@@ -24,6 +24,18 @@ def test_template_stays_ascii_and_contains_no_lost_glyphs():
     assert "https://migri.fi/en/information-for-students" in text
     assert "function showHousingDirectory" in text
     assert "Joint application" in text and "Separate application" in text
+    # Detailed application guidelines cover routes, exams, results, acceptance and enrolment.
+    for required_guidance in [
+        'id="guidelines-joint"', 'id="guidelines-separate"', 'id="guidelines-rolling"',
+        'id="guidelines-prepare"', 'id="guidelines-exams"', 'id="guidelines-results"',
+        'id="guidelines-accept"', 'id="guidelines-enrol"',
+        "up to <strong>six study options</strong>", "100 EUR application fee",
+        "You can accept only one offer of admission per academic term.",
+        "register as a student", "International UAS Exam", "On a waiting list",
+        "https://www.uasinfo.fi/international-uas-exam/",
+        "https://opintopolku.fi/konfo/en/sivu/how-to-accept-an-offer-of-admission-in-joint-application-to-higher-education",
+    ]:
+        assert required_guidance in text, required_guidance
     assert "Nordic Aurora redesign" in text
     # Journey checklist UI is retired in favour of the complete Home overview.
     assert 'id="tab-journey"' not in text

@@ -296,6 +296,29 @@
     .scope-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #eef2ff; border: 1px solid rgba(99,102,241,.12); }
     .scope-toggle button { border: 0; background: transparent; padding: 5px 10px; border-radius: 999px; font-family: inherit; font-size: .72rem; font-weight: 700; color: #64748b; cursor: pointer; }
     .scope-toggle button.active { background: #fff; color: var(--accent); box-shadow: 0 2px 8px rgba(30,41,59,.1); }
+    .apply-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .apply-toc a { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; background: #eef2ff; border: 1px solid rgba(99,102,241,.12); color: #4338ca; font-size: .76rem; font-weight: 700; transition: all .18s ease; }
+    .apply-toc a:hover { background: #e0e7ff; text-decoration: none; transform: translateY(-1px); }
+    .apply-block { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(15,23,42,.07); scroll-margin-top: 96px; }
+    .apply-block h3 { font-family: "Sora", sans-serif; font-size: 1.12rem; letter-spacing: -.015em; margin: 0 0 10px; color: #1e1b4b; }
+    .apply-block h4 { font-family: "Sora", sans-serif; font-size: .88rem; margin: 16px 0 6px; color: #334155; }
+    .apply-block p { margin: 0 0 10px; }
+    .apply-list { margin: 8px 0 10px; padding-left: 20px; }
+    .apply-list li { margin-bottom: 6px; }
+    .route-pill { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: .67rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; margin-bottom: 8px; }
+    .route-joint { background: #e0e7ff; color: #3730a3; }
+    .route-separate { background: #cffafe; color: #0e7490; }
+    .route-rolling { background: #fef3c7; color: #92400e; }
+    .apply-alert { margin: 12px 0 4px; padding: 13px 15px; border-radius: 15px; background: linear-gradient(135deg, #fff7ed, #fffbeb); border: 1px solid #fde68a; color: #78350f; font-size: .86rem; line-height: 1.68; }
+    .apply-alert.blue { background: linear-gradient(135deg, #eff6ff, #ecfeff); border-color: #bae6fd; color: #0c4a6e; }
+    .apply-alert.rose { background: linear-gradient(135deg, #fff1f2, #fdf2f8); border-color: #fecdd3; color: #881337; }
+    .apply-cta { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 4px; }
+    .apply-cta a { display: inline-flex; align-items: center; border-radius: 999px; padding: 9px 15px; font-size: .8rem; font-weight: 700; }
+    .apply-cta a.primary { background: var(--grad); color: #fff; box-shadow: 0 6px 16px rgba(79,70,229,.24); }
+    .apply-cta a.secondary { background: #fff; border: 1px solid rgba(15,23,42,.09); color: #334155; }
+    .apply-cta a:hover { text-decoration: none; transform: translateY(-1px); }
+    .deadline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .deadline-grid .card { margin: 0; }
     @media (max-width: 600px) {
       .modal-overlay { padding: 8px; }
       .modal-panel { border-radius: 16px; max-height: 95vh; }
@@ -494,10 +517,10 @@
 
         <article class="help-card">
           <div class="help-icon">&#128221;</div>
-          <h3>Apply for a degree</h3>
-          <p>Find your programme's deadline, entry requirements and where to apply. Already got an offer? See how to accept it and enrol.</p>
+          <h3>Application guidelines</h3>
+          <p>Understand joint, separate and rolling applications, entrance exams, results, accepting your study place and enrolling.</p>
           <div class="help-links">
-            <button class="primary" type="button" onclick="switchTab('apply')">Open application guide &rarr;</button>
+            <button class="primary" type="button" onclick="switchTab('apply')">Read application guidelines &rarr;</button>
             <a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a>
           </div>
         </article>
@@ -539,36 +562,133 @@
       </div>
     </section>
 
-    <!-- APPLICATION GUIDE -->
+    <!-- APPLICATION GUIDELINES -->
     <section id="tab-apply" class="view">
       <div class="apply-shell">
         <button class="back-home" type="button" onclick="switchTab('home')">&larr; Back to home</button>
-        <h2>Apply for a degree</h2>
-        <p class="lead">Applications are made to degree programmes. The route, deadline, requirements and place of application depend on the programme and intake &mdash; always confirm them on the official programme page.</p>
-
-        <h3>How and where to apply</h3>
-        <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Route</th><th>What it generally means</th><th>Where to apply</th></tr></thead><tbody><tr><td>Joint application</td><td>Centralised application for many Bachelor's programmes. One application can include several choices, usually up to the official maximum.</td><td>Studyinfo</td></tr><tr><td>Separate application</td><td>Programme- or institution-specific admission with its own period and criteria. Common for many Master's programmes and some other offerings.</td><td>Usually Studyinfo or the institution's official instructions</td></tr><tr><td>Open / continuous / rolling routes</td><td>Individual courses, open UAS studies or continuing education with their own registration rules. Not the default route for first-time degree applicants.</td><td>The institution or its study-guide system</td></tr></tbody></table></div>
-        <div class="guide-callout"><strong>Continuous admission is route-specific.</strong> Only use a rolling or continuous route when the official programme page explicitly offers it. Do not assume it applies to regular degree admissions.</div>
-
-        <h3>What to do</h3>
-        <ol class="guide-actions">
-          <li><strong>Check entry requirements.</strong> Confirm accepted qualifications, language proficiency and any programme-specific criteria.</li>
-          <li><strong>Prepare required documents.</strong> Requirements differ by institution and route; follow the official certificate and identification instructions exactly.</li>
-          <li><strong>Register for entrance exams or assignments where required.</strong> Check whether registration is separate from submitting the application.</li>
-          <li><strong>Submit through the correct route before the deadline.</strong> Complete every required section and attachment for your target intake.</li>
-          <li><strong>Wait for the official result.</strong> Results follow the programme's published schedule and may include waiting-list or appeal information.</li>
-        </ol>
-
-        <h3>Key upcoming deadlines (2027)</h3>
-        <div class="deadlines-grid" id="deadlines-grid"></div>
-
-        <div class="apply-offer">
-          <h3>Already got an offer?</h3>
-          <p>Read your official offer carefully. Accepting a study place can be binding, so check the instructions and deadline before confirming. If you accept, enrol as attending by the deadline and follow the institution's registration instructions.</p>
+        <h2>Application guidelines</h2>
+        <p class="lead">Everything you need to understand how degree applications work in Finland: choose the right route, prepare your application, sit entrance exams where required, receive your result, accept your study place and enrol. Rules differ by programme and intake &mdash; always confirm the official programme page before acting.</p>
+        <div class="apply-toc">
+          <a href="#guidelines-routes">Joint, separate &amp; rolling</a>
+          <a href="#guidelines-joint">Joint application</a>
+          <a href="#guidelines-separate">Separate application</a>
+          <a href="#guidelines-rolling">Rolling admission</a>
+          <a href="#guidelines-prepare">Before you apply</a>
+          <a href="#guidelines-exams">Entrance exams</a>
+          <a href="#guidelines-results">Results</a>
+          <a href="#guidelines-accept">Accepting a place</a>
+          <a href="#guidelines-enrol">Enrolment &amp; next steps</a>
+          <a href="#guidelines-deadlines">Key dates</a>
         </div>
 
-        <h3>Official sources</h3>
-        <div class="guide-sources"><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a><a href="https://www.studyinfinland.fi/" target="_blank" rel="noopener">Study in Finland &rarr;</a><span>Application overview reviewed 2026-12-27. Always verify current programme instructions.</span></div>
+        <div class="apply-block" id="guidelines-routes">
+          <h3>Three routes you will meet</h3>
+          <p>Most degree applications follow one of these routes. Some programmes also use transfer or supplementary application; always read the programme's own admission criteria.</p>
+          <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Route</th><th>Who sets the rules?</th><th>How many programmes?</th><th>Where?</th></tr></thead><tbody><tr><td>Joint application</td><td>National application rounds administered by Studyinfo, with programme-specific criteria</td><td>Usually up to <strong>six study options</strong> in the same application period</td><td>Studyinfo</td></tr><tr><td>Separate application</td><td>The higher-education institution or programme</td><td><strong>Varies.</strong> One separate application may allow one or several programmes &mdash; check its instructions</td><td>Studyinfo separate application or the institution's own form</td></tr><tr><td>Rolling / continuous admission</td><td>The institution and programme</td><td><strong>Varies.</strong> Only programmes explicitly offering rolling admission</td><td>Usually Studyinfo or the institution's stated application form</td></tr></tbody></table></div>
+          <div class="apply-alert blue"><strong>The six-choice rule belongs to joint application.</strong> Do not assume it applies to separate or rolling applications. Each application period publishes its own maximum number of allowed choices.</div>
+        </div>
+
+        <div class="apply-block" id="guidelines-joint">
+          <span class="route-pill route-joint">Centralised route</span>
+          <h3>Joint application: how it works</h3>
+          <p>Joint application is the national route for many Bachelor's programmes. You complete <strong>one electronic application</strong> and may include several programme choices in it. Your application is then considered by each programme you selected.</p>
+          <h4>How many study options can I choose?</h4>
+          <p>For the joint application, you may usually choose <strong>up to six study options</strong> from different higher-education institutions and fields. The official Spring 2027 announcement for English-taught programmes confirms six study options for studies beginning in autumn 2027. The exact rule is always stated in that round's official instructions.</p>
+          <h4>When does it happen?</h4>
+          <ul class="apply-list"><li><strong>Main intake for autumn studies:</strong> many English-taught Bachelor's and Master's programmes are included in the January joint application for studies starting the following autumn.</li><li><strong>Other rounds:</strong> official Studyinfo guidance describes two higher-education joint applications in spring and one in autumn. A limited number of English-taught programmes may be included in the autumn round for studies starting in January.</li><li><strong>Spring 2027 first joint application:</strong> the official English announcement gives <strong>7 January 2027 at 08:00 (UTC+2) to 21 January 2027 at 15:00 (UTC+2)</strong> for studies starting in autumn 2027. Confirm your programme is included in that round.</li></ul>
+          <h4>How do I apply?</h4>
+          <ol class="guide-actions"><li>Find your programmes in the Studyinfo search and check their admission criteria and the round they belong to.</li><li>Create or sign in to your Studyinfo application account when the application period is open.</li><li>Complete the online application and add the programmes you want in that round. Check whether any special arrangement is required.</li><li>Attach or submit certificates and other documents exactly as instructed. Some documents may need to arrive separately by a deadline.</li><li>Submit the application electronically before the closing time. Do not wait until the last minute; incomplete or late applications may be rejected.</li><li>Follow instructions if the programme requires an entrance exam, interview, assignment or separate registration.</li></ol>
+          <div class="apply-cta"><a class="primary" href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Go to Studyinfo &rarr;</a><a class="secondary" href="https://opintopolku.fi/konfo/en/sivu/spring-2027-joint-application-programmes-published" target="_blank" rel="noopener">Official Spring 2027 announcement &rarr;</a></div>
+          <div class="guide-sources"><span>Official sources:</span><a href="https://opintopolku.fi/konfo/en/sivu/spring-2027-joint-application-programmes-published" target="_blank" rel="noopener">Studyinfo: Spring 2027 joint application</a><a href="https://www.studyinfinland.fi/admissions" target="_blank" rel="noopener">Study in Finland: Admissions</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-separate">
+          <span class="route-pill route-separate">Institution-specific route</span>
+          <h3>Separate application: how it works</h3>
+          <p>In separate application, a higher-education institution or programme arranges its own admission. It is common for many Master's programmes and is also used by some Bachelor's programmes and special routes. The programme decides its application period, form, criteria and how many programmes one application may include.</p>
+          <h4>What is different from joint application?</h4>
+          <ul class="apply-list"><li><strong>No universal January round:</strong> periods vary considerably and may fall at other times of year.</li><li><strong>No universal six choices:</strong> the application may allow only one programme or a specific number stated in its instructions.</li><li><strong>Multiple applications may be needed:</strong> if the programmes you want belong to different separate applications, you may need to apply to each one separately.</li><li><strong>Where you apply varies:</strong> often the application form is in Studyinfo, but some institutions use their own portal or instructions.</li><li><strong>Criteria and documents are programme-specific:</strong> read the exact admission criteria instead of copying another programme's process.</li></ul>
+          <h4>How do I apply separately?</h4>
+          <ol class="guide-actions"><li>Open the programme's Studyinfo page and find its <strong>application period, application procedure and admission criteria</strong>.</li><li>Note whether the form is a Studyinfo separate application or an institution portal, and how many programmes that form allows.</li><li>Prepare the documents and tests that this programme requires; deadlines for attachments may differ from the application deadline.</li><li>Submit before the stated closing time and follow any exam, interview or assignment invitation.</li></ol>
+          <div class="apply-cta"><a class="primary" href="https://opintopolku.fi/konfo/en/sivu/how-to-apply-for-bachelors-and-masters" target="_blank" rel="noopener">Studyinfo: How to apply &rarr;</a><a class="secondary" href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland: admissions guide &rarr;</a></div>
+          <div class="guide-sources"><span>Official sources:</span><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland: Bachelor's and Master's admissions</a><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-rolling">
+          <span class="route-pill route-rolling">Continuous route &mdash; only where offered</span>
+          <h3>Rolling or continuous admission: how it works</h3>
+          <p>Rolling admission, also called continuous or flexible admission, means the institution can assess applications and make admission decisions as they arrive instead of waiting for one national results day. It is <strong>not the default route for degree programmes</strong>: some institutions offer it for specific degree programmes, while many other rolling routes are for open studies, continuing education or particular pathways.</p>
+          <h4>Key features</h4>
+          <ul class="apply-list"><li><strong>Programme-specific availability:</strong> use Studyinfo's application-procedure filter or the programme page to confirm that rolling admission is actually offered.</li><li><strong>Applications may be assessed continuously:</strong> eligibility and selection criteria are applied as applications arrive.</li><li><strong>Limited places may close early:</strong> the application period can end once places are filled, even if an earlier advertised closing date exists.</li><li><strong>Different limits and steps:</strong> one rolling application may allow only one specified programme or a small set; exams or interviews may still be required.</li><li><strong>Not necessarily open to everyone:</strong> some routes require prior open-UAS studies, a suitable degree, work experience or other conditions.</li></ul>
+          <div class="apply-alert"><strong>Do not wait for January if your programme is rolling.</strong> Apply through the route and form named on its official page. A rolling route can close when full, and studying through open or continuous routes does not automatically guarantee admission to a degree programme.</div>
+          <h4>How do I apply?</h4>
+          <ol class="guide-actions"><li>Confirm the programme and application period on Studyinfo and the institution's own admissions page.</li><li>Check eligibility, attachments, possible entrance exam and whether the route can lead to a degree place or only to individual studies.</li><li>Submit through the official rolling application while it is open; do not send documents to an unofficial address.</li><li>Monitor the application continuously and respond quickly to any invitation or conditional requirement.</li></ol>
+          <div class="apply-cta"><a class="primary" href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Find programmes in Studyinfo &rarr;</a><a class="secondary" href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Official admissions overview &rarr;</a></div>
+          <div class="guide-sources"><span>Official examples and sources:</span><a href="https://opintopolku.fi/konfo/en/sivu/tips-for-using-the-studyinfo-search-feature" target="_blank" rel="noopener">Studyinfo search: application procedure filter</a><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-prepare">
+          <h3>Before you apply: eligibility, documents and fees</h3>
+          <h4>Check eligibility</h4>
+          <p>For Bachelor's programmes, you generally need a qualification that gives you higher-education eligibility. For Master's programmes, you normally need a suitable Bachelor's degree. <strong>UAS Master's programmes also require relevant work experience</strong>; the official Study in Finland admissions guide currently states two years. Individual programmes may set stricter or field-specific requirements.</p>
+          <h4>Check programme-specific requirements</h4>
+          <p>Admission may be based on certificates/grades, an entrance examination, an interview, a portfolio or assignment, or a combination. Some programmes require SAT, GMAT or other tests; others assess previous studies. English-language proficiency requirements, accepted certificates and minimum scores also vary, so use the programme's own criteria.</p>
+          <h4>Prepare documents carefully</h4>
+          <p>Follow the exact instructions on required certificates, translations, certified copies, identification and submission method. Attachments may need to be uploaded with the form or delivered separately before a deadline. The official page is the authority on what it accepts.</p>
+          <h4>Application fee and tuition are different costs</h4>
+          <div class="apply-alert"><strong>Application fee:</strong> Study in Finland's official Bachelor's and Master's admissions page, updated 3 December 2026, states that non-EU/EEA applicants must pay a <strong>100 EUR application fee</strong>. Check the official application-fee page for which applicants and programmes it covers and for any exemptions. The application fee is separate from tuition fees and living costs; tuition and scholarships depend on the programme and are explained on its page.</div>
+          <div class="guide-sources"><span>Official sources:</span><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland: admissions and fee</a><a href="https://studyinfo.fi/konfo/en/sivu/application-fee" target="_blank" rel="noopener">Studyinfo: application fee</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-exams">
+          <h3>After applying: entrance exams and selection</h3>
+          <p>After the application period closes, the institution checks eligibility and applies its published student selection criteria. Many programmes do not rely on school grades alone: entrance examinations and other assessments are common, especially where applicants have different qualification backgrounds.</p>
+          <h4>Types of assessment</h4>
+          <ul class="apply-list"><li><strong>Entrance examination:</strong> a programme-specific or jointly organised exam taken before selection.</li><li><strong>International UAS Exam:</strong> a joint digital entrance exam used by many Finnish UAS for Bachelor's programmes taught in English. It is completed remotely on the applicant's own computer. Check whether your programme uses it, the exam date and whether registration or identification steps are required.</li><li><strong>Interviews, assignments or portfolios:</strong> used by certain fields and programmes, often alongside other criteria.</li><li><strong>Certificate-based selection:</strong> some programmes select partly or wholly on previous academic performance; some combine certificates and exam performance.</li><li><strong>Master's admission:</strong> may assess your previous degree, grades, work experience, motivation or portfolio, and in some cases interviews or tests.</li></ul>
+          <h4>What you should do</h4>
+          <ol class="guide-actions"><li>Read how the programme selects students and whether attending an exam is compulsory.</li><li>Register for the exam or interview if the programme requires separate registration; submitting the application alone may not register you.</li><li>Prepare identification and technical requirements for a digital exam and arrive on time.</li><li>Check whether any pre-reading, pre-task or invitations are sent by email or through Studyinfo. Follow the programme's instructions exactly.</li><li>If a test result is required, arrange it before the deadline; do not assume it can be submitted late.</li></ol>
+          <div class="apply-alert blue"><strong>No single exam covers every programme.</strong> The International UAS Exam applies only where the programme states it is used. University programmes and Master's programmes may use different entrance exams, interviews or tests.</div>
+          <div class="guide-sources"><span>Official sources:</span><a href="https://www.uasinfo.fi/international-uas-exam/" target="_blank" rel="noopener">International UAS Exam</a><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland: admission requirements</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-results">
+          <h3>Admission results and waiting lists</h3>
+          <p>Admission results are published according to each programme's schedule and are available through Studyinfo/My Studyinfo; accepted applicants also receive instructions on how to confirm the place. A programme may publish results before another programme you applied to, so read each result carefully.</p>
+          <h4>Possible outcomes</h4>
+          <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Result</th><th>What it means</th></tr></thead><tbody><tr><td>Accepted</td><td>You have been offered a study place. You must accept it and register according to the official instructions and deadlines.</td></tr><tr><td>Accepted with conditions</td><td>The offer is conditional. You must fulfil the stated condition, such as completing qualifications or delivering documents, by the deadline. If you do not, you can lose the place.</td></tr><tr><td>On a waiting list</td><td>You may be offered admission later if applicants ahead of you in the queue do not accept their places. Follow the instructions on how long the offer remains valid and how to respond.</td></tr><tr><td>Not accepted</td><td>No study place was offered in that programme. You may still have other results or later application routes.</td></tr></tbody></table></div>
+          <p>For the spring joint application to English-taught programmes, official guidance notes that you do not need to rank choices in order of preference, so you may receive offers from several programmes in the same application. That does not mean you can accept all of them.</p>
+          <div class="guide-sources"><span>Official source:</span><a href="https://opintopolku.fi/konfo/en/sivu/admission-results-of-joint-application-to-higher-education" target="_blank" rel="noopener">Studyinfo: Admission results of joint application</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-accept">
+          <h3>Accepting your study place: the one-place rule</h3>
+          <div class="apply-alert rose"><strong>You can accept only one offer of admission per academic term.</strong> This applies to programmes leading to a higher-education degree in Finland that begin in the same academic term. If you are accepted to several programmes in one application or in several applications, you must choose the one offer you wish to accept.</div>
+          <h4>What happens when you accept one?</h4>
+          <ul class="apply-list"><li>According to Studyinfo's official guidance, once you accept an offer, <strong>all other study programmes you applied to that begin during the same academic term are cancelled automatically</strong>.</li><li>Accepting a study place is binding. Do not click accept casually or accept more than one place. Check the official provisions for any limited cancellation rules before making a decision.</li><li>An offer from a separate or rolling application is still an offer of a degree place. Accepting it can prevent you from accepting another degree place starting in the same term.</li></ul>
+          <h4>How to accept</h4>
+          <ol class="guide-actions"><li>Read your official offer or result letter completely, including any conditions and deadlines.</li><li>Check the rules if you have several offers; choose the single place you genuinely intend to take.</li><li>Accept electronically through the Studyinfo/My Studyinfo link when available. The official guidance mentions strong Finnish e-identification for electronic acceptance. If you cannot accept electronically, contact the higher-education institution for alternative instructions.</li><li>If an acceptance form is sent by post, it must reach the institution by the deadline; allow several working days for delivery. Keep proof of submission.</li><li><strong>In addition to accepting, register as a student.</strong> Follow the institution's registration instructions and deadline. Failure to register in time can cause you to lose your study right.</li></ol>
+          <div class="apply-cta"><a class="primary" href="https://opintopolku.fi/konfo/en/sivu/how-to-accept-an-offer-of-admission-in-joint-application-to-higher-education" target="_blank" rel="noopener">Official acceptance instructions &rarr;</a><a class="secondary" href="https://studyinfo.fi/konfo/en/sivu/provisions-and-restrictions-regarding-student-admissions-to-higher-education" target="_blank" rel="noopener">Official admission provisions &rarr;</a></div>
+          <div class="guide-sources"><span>Official sources:</span><a href="https://opintopolku.fi/konfo/en/sivu/how-to-accept-an-offer-of-admission-in-joint-application-to-higher-education" target="_blank" rel="noopener">Studyinfo: How to accept an offer of admission</a><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Study in Finland: one study place per term</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-enrol">
+          <h3>After accepting: enrolment and next steps</h3>
+          <ol class="guide-actions"><li><strong>Register as attending (or non-attending only if permitted).</strong> Enrolment is separate from accepting the offer. New students normally register for the academic year as directed; losing registration rights can affect your place.</li><li><strong>Check tuition and scholarship next steps.</strong> If you are liable for tuition, follow the programme's deadlines and conditions. Scholarships are often applied for at the same time as admission; check your programme and institution.</li><li><strong>Apply for your residence permit early if you need one.</strong> Non-EU/EEA degree students generally apply for a student residence permit. Use the official acceptance/study documents and begin the application as soon as admission is confirmed. EU/EEA citizens register their right of residence where required.</li><li><strong>Arrange insurance, housing and travel.</strong> Housing is competitive near intake, so apply early. Ensure insurance meets the requirements for your permit and stay.</li><li><strong>Check the institution's orientation and arrival instructions.</strong> Complete any enrolment tasks, activate your student account and follow the official start-of-studies schedule.</li><li><strong>After arrival in Finland,</strong> complete any required DVV address/population registration, activate student healthcare and transport benefits where eligible, and open local services only as needed. Our Directory links DVV, Kela/YTHS, housing, HSL and crisis support.</li></ol>
+          <div class="apply-alert blue"><strong>Do not wait for a permit decision before completing institution enrolment tasks</strong> if the institution allows early registration; follow their instructions. For immigration, always verify the current rules on the Migri website because documents and processing times can change.</div>
+          <div class="apply-cta"><a class="primary" href="https://migri.fi/en/information-for-students" target="_blank" rel="noopener">Migri: student guidance &rarr;</a><a class="secondary" href="https://dvv.fi/en/foreigner-registration" target="_blank" rel="noopener">DVV registration &rarr;</a><a class="secondary" href="https://www.kela.fi/students" target="_blank" rel="noopener">Kela for students &rarr;</a></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-deadlines">
+          <h3>Key upcoming deadlines (2027)</h3>
+          <p>These official-source dates are stored in the app's deadline dataset. They are not a substitute for checking your selected programme's current instructions.</p>
+          <div class="deadlines-grid" id="deadlines-grid"></div>
+        </div>
+
+        <div class="apply-block" id="guidelines-sources">
+          <h3>Official sources and review</h3>
+          <p>This guideline page was reviewed on <strong>2026-12-28</strong> against official Studyinfo/Opintopolku and Study in Finland guidance. Rules, fees and dates can change; always confirm them with the official programme and authority links above. This app is independent and is not an official Studyinfo service.</p>
+          <div class="guide-sources"><a href="https://opintopolku.fi/konfo/en/" target="_blank" rel="noopener">Studyinfo &rarr;</a><a href="https://www.studyinfinland.fi/admissions" target="_blank" rel="noopener">Study in Finland admissions &rarr;</a><a href="https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions" target="_blank" rel="noopener">Bachelor's and Master's admissions &rarr;</a><a href="https://www.uasinfo.fi/international-uas-exam/" target="_blank" rel="noopener">International UAS Exam &rarr;</a></div>
+        </div>
       </div>
     </section>
 
