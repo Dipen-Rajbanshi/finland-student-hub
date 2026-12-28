@@ -25,7 +25,7 @@ project is easy to run, read and extend.
 - **Server:** Uvicorn
 - **Storage:** SQLite (`data/app.db`), seeded from `data/seed_content.json`
 - **Frontend:** one HTML template with inline CSS and JavaScript
-- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `nvidia/nemotron-3.5-lightning-free` (zero-priced on Gateway)
+- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `openai/gpt-5-nano` (covered by the included $5 monthly Gateway credit for this small pilot)
 - **Local AI (optional):** [Ollama](https://ollama.com/) running locally, default `llama3.2:3b`
 - **Tests:** pytest with FastAPI's `TestClient`
 
@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.4.6** (catalogue snapshot 2026-12-26). The
+Current release: **v0.4.7** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -111,10 +111,10 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_URL` | `http://127.0.0.1:11434/api/chat` | Local Ollama chat endpoint |
 | `OLLAMA_MODEL` | `llama3.2:3b` | Model tag sent to Ollama |
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
-| `AI_GATEWAY_MODEL` | `nvidia/nemotron-3.5-lightning-free` | Zero-priced hosted model on Vercel AI Gateway; override with another eligible model ID if needed |
+| `AI_GATEWAY_MODEL` | `openai/gpt-5-nano` | Fast default covered by the included monthly Gateway credit; `nvidia/nemotron-3.5-lightning-free` is a zero-priced but slower alternative |
 | `AI_GATEWAY_URL` | `https://ai-gateway.vercel.sh/v1` | OpenAI-compatible Gateway base URL |
-| `AI_GATEWAY_TIMEOUT` | `90` | Gateway request timeout in seconds; the free reasoning model can take 20–30 seconds |
-| `AI_GATEWAY_MAX_TOKENS` | `3000` | Completion budget including hidden reasoning tokens; too small a budget returns empty content |
+| `AI_GATEWAY_TIMEOUT` | `90` | Gateway request timeout in seconds |
+| `AI_GATEWAY_MAX_TOKENS` | `1500` | Completion budget including hidden reasoning tokens; use about 3000 if selecting the free Nemotron reasoning model |
 | `AI_GATEWAY_REASONING_EFFORT` | `minimal` | Provider-agnostic reasoning effort sent to Gateway |
 | `AI_GATEWAY_API_KEY` | unset | Optional Gateway API key outside Vercel; on Vercel the per-request OIDC header is preferred |
 | `FSH_DISABLE_REMOTE_AI` | unset | Set to `1` to force local Ollama / grounded-notes mode during an incident |
@@ -137,15 +137,19 @@ payment method for the included monthly credit; Vercel otherwise returns HTTP
 403 `customer_verification_required`. An explicit `AI_GATEWAY_API_KEY` can be
 used outside Vercel or as an alternative credential.
 
-The default Nemotron free route has no Gateway token charge, but its provider
-terms say prompts and responses may be retained for model improvement. It is
-not marked for zero data retention or no-training. Do not submit passports,
-identity codes, health details, bank account data or other sensitive records.
-The chat UI warns users not to enter these and reminds them that generated
-answers can be wrong and should be checked against the cited official source.
-The first generated answer usually takes about 20–30 seconds because the free
-model still performs hidden reasoning; a repeated cached question returns much
-faster. Vercel gives the function a 120-second maximum duration.
+GPT-5 nano is the responsive default because it is covered by the included
+monthly Gateway credit at this pilot's tiny volume. The zero-priced
+`nvidia/nemotron-3.5-lightning-free` alternative produced a good answer in
+testing but took roughly 25 seconds and later exceeded 90 seconds under a
+stricter prompt, so it is not the default. If selecting it through
+`AI_GATEWAY_MODEL`, raise `AI_GATEWAY_MAX_TOKENS` to about 3000: it is a
+reasoning model and a small completion budget can be consumed entirely by
+hidden reasoning. Its provider terms say prompts/responses may be retained for
+model improvement. Regardless of model, do not submit passports, identity
+codes, health details or bank account data. The chat UI warns users not to
+enter these and reminds them that generated answers can be wrong and should be
+checked against the cited official source. Vercel gives the function a
+120-second maximum duration.
 
 If the configured model is unreachable, `/api/chat` still responds with the
 closest verified notes and a `fallback-kb` label; the interface says **Verified

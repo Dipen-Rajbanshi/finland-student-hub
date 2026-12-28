@@ -13,9 +13,9 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "45"))
 AI_GATEWAY_URL = os.getenv("AI_GATEWAY_URL", "https://ai-gateway.vercel.sh/v1").rstrip("/")
-AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "nvidia/nemotron-3.5-lightning-free")
+AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "openai/gpt-5-nano")
 AI_GATEWAY_TIMEOUT = float(os.getenv("AI_GATEWAY_TIMEOUT", "90"))
-AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "3000"))
+AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "1500"))
 AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "minimal").strip().lower()
 
 # Bump this whenever the cache-key format changes so older rows stop matching.

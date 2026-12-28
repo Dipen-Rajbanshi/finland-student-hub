@@ -11,6 +11,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.4.7] - 2026-12-28
+
+### Changed
+
+- Restored the faster `openai/gpt-5-nano` as the default hosted model after Vercel billing verification made Gateway access work. Its tiny usage is covered by the included $5 monthly Gateway credit at pilot volume.
+- Kept `nvidia/nemotron-3.5-lightning-free` as a configurable zero-priced alternative. It produced a sound cited answer in about 25 seconds, but a later stricter-prompt verification exceeded 90 seconds, so it is unsuitable as the responsive default.
+- Tuned the default completion budget to 1,500 tokens. Documented that the free reasoning model needs roughly 3,000 tokens because hidden reasoning can consume the entire allowance and return no visible answer.
+
 ## [0.4.6] - 2026-12-28
 
 ### Fixed
