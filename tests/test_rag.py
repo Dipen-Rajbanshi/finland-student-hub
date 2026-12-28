@@ -24,7 +24,8 @@ def test_retrieval_ranks_the_most_relevant_note_first(kb_conn):
 
 
 def test_retrieval_respects_limit_and_falls_back_to_first_notes(kb_conn):
-    assert len(rag.retrieve_chunks(kb_conn, FUNDS_QUESTION, limit=2)) == 2
+    focused = rag.retrieve_chunks(kb_conn, FUNDS_QUESTION, limit=2)
+    assert [c["topic"] for c in focused] == ["migri_funds"]
 
     # A question with no overlapping keywords still gets a couple of notes.
     chunks = rag.retrieve_chunks(kb_conn, "zzzz qqqq")
@@ -466,7 +467,7 @@ def test_gateway_answer_is_generated_cached_and_not_sent_to_local_ollama(kb_conn
     assert len(gateway_calls) == 1
     called_question, called_residency, called_credential, called_topics = gateway_calls[0]
     assert (called_question, called_residency, called_credential) == (FUNDS_QUESTION, "non_eu", "per-request-oidc")
-    assert called_topics[0] == "migri_funds" and len(called_topics) == 3
+    assert called_topics == ["migri_funds"]
 
     cached = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="rotated-oidc-token")
     assert cached["model"] == rag.AI_GATEWAY_MODEL
@@ -549,4 +550,5 @@ def test_fallback_keeps_all_retrieved_notes_as_sources(kb_conn, monkeypatch):
     monkeypatch.setattr(rag, "_call_ollama", lambda q, r, c: None)
     result = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")
     assert result["model"] == "fallback-kb"
-    assert [c["topic"] for c in result["citations"]] == ["migri_funds", "hoas_housing", "yths_fshs_fee"]
+    assert result["citations"][0]["topic"] == "migri_funds"
+    assert [c["topic"] for c in result["citations"]] == ["migri_funds"]

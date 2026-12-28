@@ -11,6 +11,21 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- Expanded Student Buddy with verified guidance for the application process: overview, joint application and six-choice rule, separate and rolling applications, eligibility/documents/fee, entrance exams, results and accepting/enrolling.
+- Connected retrieval to the official catalogue snapshot: 36 university profiles and 931 English-taught degree programmes, with searchable degree level, field, institution and provenance.
+- Connected retrieval to the verified Haaga-Helia ITBBA mapping: overview, four official majors with learning paths, 91 course units and 144 published implementations. Individual course mappings are available only for ITBBA; the rest of the catalogue is degree-level.
+- Added prominent quick questions for Applications, Universities and ITBBA courses alongside everyday student-life prompts.
+
+### Changed
+
+- Student Buddy's welcome now describes its real broader scope. When generated answers use the catalogue or ITBBA context, numbered citations point to official Studyinfo, institution or Peppi pages.
+- Improved retrieval with query synonyms, institution/course intent routing, a stronger relevance cutoff and dataset-aware cache invalidation. Everyday questions such as Migri funds now retrieve only the directly relevant verified note.
+- Added an explicit guard against presenting a partial retrieved list as a complete national list.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

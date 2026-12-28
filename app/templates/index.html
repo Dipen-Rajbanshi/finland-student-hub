@@ -770,16 +770,19 @@
       </div>
       <div class="chat-box">
         <div class="chat-messages" id="chat-messages" aria-live="polite">
-          <div class="msg"><strong>Hi! I'm Student Buddy.</strong><div style="margin-top:5px;">I can help you understand residence permit funds, DVV registration, student healthcare fees, housing and student discounts in Finland. Ask in your own words &mdash; I'll answer from verified notes and show the official sources.</div><div class="meta" style="margin-top:8px;">AI answers can be wrong &mdash; check the cited official source. Please don't enter passport numbers, identity codes, health or financial details.</div></div>
+          <div class="msg"><strong>Hi! I'm Student Buddy.</strong><div style="margin-top:5px;">I can help with your queries about research universities and universities of applied sciences (UAS), English-taught degree programmes and courses, the application process, entrance exams and results, and residence permit requirements. I can also help with everyday student life &mdash; DVV registration, healthcare fees, housing and student discounts.</div><div style="margin-top:5px;">Ask in your own words. I'll answer from verified notes and show the official sources I used.</div><div class="meta" style="margin-top:8px;">AI answers can be wrong &mdash; check the cited official source. Please don't enter passport numbers, identity codes, health or financial details.</div></div>
         </div>
         <div class="quick-prompts">
           <button class="chip" type="button" onclick="askPreset('How much money do I need for a Migri student permit?')">Migri funds</button>
+          <button class="chip" type="button" onclick="askPreset('How do I apply for a degree?')">Applications</button>
+          <button class="chip" type="button" onclick="askPreset('Which universities offer business programmes?')">Universities</button>
+          <button class="chip" type="button" onclick="askPreset('Which courses are in the Software Development major at ITBBA?')">ITBBA courses</button>
           <button class="chip" type="button" onclick="askPreset('How much is the YTHS/FSHS healthcare fee in 2027?')">YTHS 2027 fee</button>
           <button class="chip" type="button" onclick="askPreset('How do I register at DVV for a personal identity code?')">DVV registration</button>
           <button class="chip" type="button" onclick="askPreset('When should I apply for Hoas student housing?')">Hoas housing</button>
         </div>
         <form class="chat-form" onsubmit="sendChat(event)">
-          <input id="chat-input" type="text" placeholder="Ask a question about studying in Finland..." required />
+          <input id="chat-input" type="text" placeholder="Ask about degrees, applications, permits or student life..." required />
           <button type="submit" id="chat-send">Send</button>
         </form>
       </div>
@@ -1242,7 +1245,15 @@
           yths_fshs_fee: "YTHS/FSHS - student healthcare fee",
           dvv_registration: "DVV - foreigner registration",
           hoas_housing: "Hoas - student housing",
-          hsl_discount: "HSL - student discount"
+          hsl_discount: "HSL - student discount",
+          application_overview: "Studyinfo - application overview",
+          application_joint: "Studyinfo - joint application",
+          application_separate_rolling: "Studyinfo - separate and rolling application",
+          application_eligibility_fee: "Study in Finland - requirements and application fee",
+          application_entrance_exams: "Study in Finland - entrance exams",
+          application_results: "Studyinfo - admission results",
+          application_accept_enrol: "Studyinfo - accepting and enrolling",
+          higher_education_overview: "Studyinfo - universities and UAS in Finland"
         };
         const usedCitations = data.citations || [];
         const cites = usedCitations.map((c, i) => {

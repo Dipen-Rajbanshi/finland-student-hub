@@ -272,6 +272,54 @@
       "content": "Students residing in the HSL area who study full-time at a degree-awarding school can unlock discounted public transit tickets in the HSL mobile app.",
       "source_url": "https://www.hsl.fi/en/tickets-and-fares/discounted-tickets",
       "last_verified": "2026-12-25"
+    },
+    {
+      "topic": "application_overview",
+      "content": "Applications are made to degree programmes, not individual courses. Finland uses a centralised joint application and institution-specific separate applications; rolling admission is available only for some programmes. Studyinfo is the national application portal. Many Master's programmes and an increasing number of Bachelor's programmes are taught in English. Always check the programme's own admission criteria, application dates and required documents on Studyinfo before applying.",
+      "source_url": "https://opintopolku.fi/konfo/en/",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_joint",
+      "content": "Joint application is the centralised Studyinfo route for many Bachelor's programmes. In one electronic application a student may usually choose up to six study options from different higher education institutions and fields. The main joint application for autumn studies is in January; a limited number of English-taught programmes also use the autumn round for studies starting in January. The first spring 2027 joint application for English-taught programmes is 7 January 2027 at 08:00 UTC+2 to 21 January 2027 at 15:00 UTC+2, for studies starting autumn 2027. Submit any attachments and follow programme instructions for entrance exams or assignments.",
+      "source_url": "https://opintopolku.fi/konfo/en/sivu/spring-2027-joint-application-programmes-published",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_separate_rolling",
+      "content": "Separate application is arranged by a higher education institution or programme. It is common for many Master's programmes and is used by some Bachelor's programmes. The institution sets its own application period, form, criteria and maximum number of choices: the joint application's six-choice rule does not automatically apply. Some programmes use rolling or continuous admission, where applications are assessed as they arrive and the period may close once places are full. Rolling admission is available only where the programme explicitly offers it. Open or continuous studies do not automatically guarantee a degree place.",
+      "source_url": "https://opintopolku.fi/konfo/en/sivu/how-to-apply-for-bachelors-and-masters",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_eligibility_fee",
+      "content": "For Bachelor's programmes an applicant generally needs a qualification that gives higher education eligibility. For Master's programmes a suitable Bachelor's degree is normally required, and UAS Master's programmes also require relevant work experience; the official Study in Finland guide currently states two years. Admission may be based on certificates or grades, an entrance exam, interview, portfolio or another assignment. English-language tests and other requirements vary by programme. Study in Finland's admissions guide updated 3 December 2026 states that non-EU/EEA applicants must pay a 100 EUR application fee; check the official fee page for scope and exemptions. Tuition fees and scholarships are separate from the application fee.",
+      "source_url": "https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_entrance_exams",
+      "content": "Many programmes use an entrance examination, interview, assignment, portfolio or a combination of certificates and examination performance. The International UAS Exam is a joint digital entrance exam used by many Finnish UAS for English-taught Bachelor's programmes; it is completed remotely on the applicant's own computer. Check whether the specific programme uses that exam, whether separate registration is required, and the exam date. University programmes and Master's programmes may use different exams, interviews or tests. No single exam covers every programme.",
+      "source_url": "https://www.studyinfinland.fi/admissions/bachelors-and-masters-admissions",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_results",
+      "content": "Admission results may be accepted, accepted with conditions, on a waiting list, or not accepted. A conditional offer requires the applicant to meet the stated condition by the deadline or lose the place. A waiting-list applicant may receive an offer if applicants ahead do not accept theirs. Results dates vary by programme. In the spring joint application to English-taught programmes choices are not ranked, so an applicant may receive offers from several programmes; separate applications may also lead to more than one offer.",
+      "source_url": "https://opintopolku.fi/konfo/en/sivu/admission-results-of-joint-application-to-higher-education",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "application_accept_enrol",
+      "content": "An applicant may accept only one offer of admission to a degree programme in Finland beginning in the same academic term. Accepting is binding; official guidance says other same-term programmes the applicant applied to are cancelled automatically. Accept through Studyinfo/My Studyinfo if possible, or contact the institution if electronic acceptance is unavailable. A posted acceptance form must arrive by the deadline. Accepting does not replace registration: enrol as a student by the institution's deadline or the study right may be lost. Then check tuition and scholarship steps, apply for a residence permit if required, and arrange insurance, housing and arrival.",
+      "source_url": "https://opintopolku.fi/konfo/en/sivu/how-to-accept-an-offer-of-admission-in-joint-application-to-higher-education",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "topic": "higher_education_overview",
+      "content": "Finland has two main higher education sectors: research universities, which emphasise research and scientific education, and universities of applied sciences (UAS), which emphasise practical working-life education. Both award Bachelor's and Master's degrees; UAS Master's programmes also require relevant work experience. This app's official catalogue snapshot dated 26 December 2026 covers 36 institutions (23 UAS and 13 research universities) and 931 English-taught degree offerings: 294 Bachelor's, 573 Master's and 64 combined Bachelor's and Master's. Students can browse by institution type and institution under Schools in this app, then verify details in Studyinfo. The catalogue lists degree programmes; individual course mappings in this app currently exist only for Haaga-Helia ITBBA.",
+      "source_url": "https://opintopolku.fi/konfo/en/sivu/higher-education-degrees",
+      "last_verified": "2026-12-28"
     }
   ],
   "universities": [

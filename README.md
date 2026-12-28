@@ -17,7 +17,7 @@ project is easy to run, read and extend.
 | **Application guidelines** | Opened from the Application guidelines help card. Detailed plain-language guidance reviewed 2026-12-28: joint application (usually up to six options, single Studyinfo form, Spring 2027 dates), separate application, rolling/continuous admission, eligibility/documents, €100 non-EU/EEA application fee as stated by Study in Finland, entrance exams including International UAS Exam, results/waiting lists/conditional offers, the one-study-place-per-term rule, accepting and registering/enrolling, post-acceptance steps and the 2027 deadline cards. Includes official links to continue to the application or authority. |
 | **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Selecting an institution scrolls directly to its programme list. Each card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Clicking a card opens a detailed dialog with the full official overview, study facts, structure and specialisations, career opportunities, tuition and scholarship information where officially published. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
-| **AI Chat (Student Buddy)** | Retrieves curated knowledge-base notes, then generates a concise grounded answer through Vercel AI Gateway on hosted deployments (or local Ollama in development). Inline numbered citations link only to the sources actually used. Only successful generated answers are cached. During an outage it transparently returns labelled **Verified notes**, never a fake “AI generated” label. |
+| **AI Chat (Student Buddy)** | Answers from verified guidance and live catalogue retrieval: degree-programme applications and admissions, 36 university profiles and 931 English-taught degree offerings, the Haaga-Helia ITBBA major/course mapping, plus Migri, DVV, Kela/YTHS, Hoas and HSL notes. Generates a concise grounded answer through Vercel AI Gateway on hosted deployments (or local Ollama in development). Inline numbered citations link only to the sources actually used. During an outage it transparently returns labelled **Verified notes**. |
 
 ## Tech stack
 
@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.5.0** (catalogue snapshot 2026-12-26). The
+Current release: **v0.6.0** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -159,6 +159,13 @@ state is fixed. The public chat endpoint is best-effort rate limited per
 instance; additionally configure Vercel Firewall/bot controls or a durable
 limiter before high-traffic promotion.
 
+### What Student Buddy can retrieve
+
+- **13 curated guide notes:** the original five everyday-life topics plus eight official-source application/higher-education notes covering routes, deadlines, eligibility, fee, exams, results, acceptance, enrolment and UAS/university differences.
+- **Official catalogue context:** 931 English-taught programme records and 36 university profiles generated from the verified SQLite snapshot with official Studyinfo/institution links.
+- **ITBBA context:** one programme overview, four official-major summaries and 91 individual course documents from the Peppi mapping. Individual course data exists only for ITBBA; other institutions are degree-level.
+- The retriever canonicalises common synonyms (apply/application, course/module, university/UAS/college), routes intent to guide or catalogue/course context, keeps only high-relevance results, and tells the model to cite used chunks as `[1]`, `[2]` and so on. The backend strips raw URLs from generated answers, renumbers citations and returns only the sources actually cited.
+
 ## API overview
 
 | Method | Path | Query / body | Returns |
@@ -190,8 +197,9 @@ Caching is deliberately conservative because the content is time-sensitive:
 - Only successful model-generated answers are stored in `chat_cache`.
 - The cache key is a SHA-256 hash of the normalised question, residency,
   model name, a fingerprint of the system prompt, and a fingerprint of the
-  current knowledge-base rows.
-- Changing a knowledge-base note, the model, the prompt or the residency
+  current knowledge-base rows, the official programme/university catalogue and
+  the ITBBA pilot dataset.
+- Changing any of those sources, the model, the prompt or the residency
   therefore starts a fresh answer instead of serving stale text.
 - Fallback answers are recomputed on every request and never stored.
 

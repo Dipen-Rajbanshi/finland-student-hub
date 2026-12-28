@@ -3,10 +3,12 @@ import http.client
 import json
 import logging
 import os
+from pathlib import Path
 import re
 import sqlite3
 import urllib.error
 import urllib.request
+from collections import Counter
 from typing import Any
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
@@ -19,8 +21,9 @@ AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "1500"))
 AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "minimal").strip().lower()
 
 # Bump this whenever the cache-key format changes so older rows stop matching.
-CACHE_SCHEMA_VERSION = "v3"
+CACHE_SCHEMA_VERSION = "v4"
 logger = logging.getLogger(__name__)
+HAAGA_PILOT_PATH = Path(__file__).resolve().parents[2] / "data" / "haaga_itbba_pilot.json"
 
 SYSTEM_PROMPT = """You are Student Buddy for Finland Student Hub.
 Answer ONLY using the numbered CONTEXT chunks provided with the question.
@@ -34,6 +37,7 @@ HOW TO ANSWER
 6. If only part of the question is covered, answer that part and briefly say what the verified notes do not establish.
 7. Be concise, practical and easy to scan. Use plain English and short paragraphs or bullets.
 8. Never ask for or repeat passport numbers, personal identity codes, bank details, health information or other sensitive identifiers.
+9. If the question asks for a list and CONTEXT contains only some matching records, present them as examples from the verified snapshot, not as a complete national list.
 """
 
 
@@ -58,6 +62,27 @@ def _knowledge_fingerprint(conn: sqlite3.Connection) -> str:
         record = json.dumps(list(row), ensure_ascii=False, separators=(",", ":"))
         digest.update(record.encode("utf-8"))
         digest.update(b"\n")
+    # Retrieved programme/university and ITBBA course context must also
+    # invalidate old generated answers when those verified datasets change.
+    try:
+        catalogue_rows = conn.execute(
+            """
+            SELECT p.oid, p.title, p.degree_level, p.credits, p.duration_months,
+                   p.description, p.source_url, p.last_verified,
+                   u.name, u.short_name, u.institution_type, u.city, u.website_url
+            FROM programmes p JOIN universities u ON u.id = p.university_id
+            ORDER BY p.oid
+            """
+        ).fetchall()
+        for row in catalogue_rows:
+            digest.update(json.dumps(list(row), ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+            digest.update(b"\n")
+    except sqlite3.OperationalError:
+        digest.update(b"no-catalogue-tables")
+    try:
+        digest.update(HAAGA_PILOT_PATH.read_bytes())
+    except OSError:
+        digest.update(b"no-itbba-pilot-file")
     return digest.hexdigest()
 
 
@@ -72,25 +97,249 @@ def _cache_namespace(conn: sqlite3.Connection) -> str:
     return digest.hexdigest()
 
 
-def retrieve_chunks(conn: sqlite3.Connection, question: str, limit: int = 4) -> list[dict[str, Any]]:
+_TOKEN_ALIASES = {
+    "application": "apply", "applications": "apply", "applying": "apply", "applied": "apply",
+    "accept": "accept", "accepted": "accept", "accepting": "accept", "acceptance": "accept",
+    "enrol": "enrol", "enroll": "enrol", "enrolled": "enrol", "enrolling": "enrol", "enrolment": "enrol", "enrollment": "enrol",
+    "admission": "apply", "admissions": "apply",
+    "universities": "university", "institutions": "university", "institution": "university",
+    "colleges": "university", "college": "university", "schools": "university", "school": "university",
+    "polytechnic": "university", "polytechnics": "university", "uas": "university",
+    "courses": "course", "modules": "course", "module": "course", "subjects": "course", "subject": "course",
+    "classes": "course", "class": "course", "programmes": "programme", "programs": "programme", "program": "programme",
+    "degrees": "degree", "fees": "fee", "costs": "cost", "funds": "fund", "money": "fund",
+    "finance": "fund", "permits": "permit", "visa": "visa",
+    "accommodation": "housing", "apartments": "housing", "discounts": "discount", "tickets": "ticket",
+    "buses": "transport", "bus": "transport", "trains": "transport", "train": "transport", "tram": "transport",
+    "health": "healthcare", "fshs": "yths", "registration": "register", "registered": "register",
+    "deadlines": "deadline", "dates": "date", "requirements": "requirement", "requirement": "requirement",
+    "studies": "study", "students": "student", "applicants": "applicant", "scholarship": "scholarship",
+}
+_STOP_WORDS = {
+    "about", "after", "all", "also", "an", "and", "any", "are", "as", "at", "be", "been", "being", "by",
+    "can", "could", "do", "does", "for", "from", "get", "got", "have", "has", "had", "he", "her", "his",
+    "how", "i", "if", "in", "into", "is", "it", "its", "know", "make", "many", "me", "more", "most", "much",
+    "my", "need", "needs", "no", "not", "of", "on", "or", "our", "per",
+    "please", "possible", "should", "so", "some", "tell", "than", "that", "the", "their", "them", "then",
+    "there", "these", "they", "this", "those", "to", "us", "use", "using", "via", "want", "wants", "was",
+    "we", "were", "what", "when", "where", "which", "who", "why", "will", "with", "would", "you", "your", "tell",
+}
+_CATALOGUE_SIGNALS = {
+    "university", "programme", "degree", "course", "bachelor", "master", "tuition", "scholarship",
+    "campus", "english", "business", "technology", "engineering", "science", "nursing", "education",
+    "law", "economics", "management", "accounting", "tourism", "hospitality", "design", "computing",
+    "data", "analytics", "architecture", "medicine", "arts", "psychology", "social",
+}
+_ITBBA_SIGNALS = {
+    "course", "major", "itbba", "haaga", "helia", "curriculum", "module", "subject", "programming",
+    "software", "cloud", "ict", "technology", "digital", "data", "analytics",
+}
+
+
+def _canonical_token(word: str) -> str:
+    token = word.lower().replace("\u2019", "'")
+    token = _TOKEN_ALIASES.get(token, token)
+    if len(token) > 4 and token.endswith("s") and not token.endswith(("ss", "us", "is")):
+        token = token[:-1]
+    return token
+
+
+def _token_counts(text: str) -> Counter[str]:
+    counts: Counter[str] = Counter()
+    text = re.sub(r"\bapplied sciences\b", "", text, flags=re.IGNORECASE)
+    for raw in re.findall(r"[a-zA-Z0-9]+", text.lower()):
+        token = _canonical_token(raw)
+        if len(token) >= 3 and token not in _STOP_WORDS:
+            counts[token] += 1
+    return counts
+
+
+def _degree_level_label(level: str) -> str:
+    return {"bachelor": "Bachelor's degree", "master": "Master's degree", "bachelor_master": "Combined Bachelor's and Master's degree"}.get(level, level or "degree")
+
+
+def _catalogue_documents(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Build compact retrieval documents from the verified official catalogue."""
+    try:
+        rows = conn.execute(
+            """
+            SELECT p.title, p.degree_level, p.credits, p.duration_months, p.description,
+                   p.source_url, p.last_verified, u.name AS university_name, u.short_name,
+                   u.institution_type, u.city, u.website_url, u.last_verified AS university_verified
+            FROM programmes p JOIN universities u ON u.id = p.university_id
+            ORDER BY u.name COLLATE NOCASE, p.title COLLATE NOCASE
+            """
+        ).fetchall()
+    except sqlite3.OperationalError:
+        return []
+    if not rows:
+        return []
+    docs: list[dict[str, Any]] = []
+    by_university: dict[str, list[Any]] = {}
+    for row in rows:
+        item = dict(row)
+        by_university.setdefault(item["university_name"], []).append(item)
+        kind = "UAS" if item["institution_type"] == "uas" else "research university"
+        duration = f"{item['duration_months']} months" if item.get("duration_months") else "duration varies"
+        description = re.sub(r"\s+", " ", item.get("description") or "").strip()
+        if len(description) > 520:
+            description = description[:517].rstrip() + "..."
+        content = (
+            f"{item['title']} is an English-taught {_degree_level_label(item['degree_level'])} at "
+            f"{item['university_name']} ({kind}) in {str(item['city']).title()}. "
+            f"Credits: {item['credits']} ECTS. Duration: {duration}. "
+            + (f"Overview: {description}" if description else "")
+        ).strip()
+        docs.append({
+            "doc_type": "programme",
+            "topic": f"{item['title']} at {item['short_name']}",
+            "content": content,
+            "source_url": item["source_url"],
+            "last_verified": item["last_verified"],
+        })
+    for university, items in by_university.items():
+        first = items[0]
+        kind = "university of applied sciences (UAS)" if first["institution_type"] == "uas" else "research university"
+        programmes = "; ".join(
+            f"{item['title']} ({_degree_level_label(item['degree_level'])}, {item['credits']} ECTS)" for item in items
+        )
+        content = (
+            f"{university} is a {kind} in {str(first['city']).title()}. "
+            f"In this catalogue it offers {len(items)} English-taught degree programme(s): {programmes}. "
+            f"Official institution website: {first['website_url']}. "
+            "The catalogue lists degree programmes; individual course mappings in this app currently exist only for Haaga-Helia's ITBBA programme."
+        )
+        docs.append({
+            "doc_type": "university",
+            "topic": f"{first['short_name']} - university profile and English-taught programmes",
+            "content": content,
+            "source_url": first["website_url"],
+            "last_verified": first["university_verified"],
+        })
+    return docs
+
+
+def _itbba_documents() -> list[dict[str, Any]]:
+    """Build retrieval documents for the official-major ITBBA course explorer."""
+    try:
+        data = json.loads(HAAGA_PILOT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    verified = data.get("snapshot_date") or "2026-12-26"
+    source_url = data["source"]["listing_url"]
+    majors = data.get("majors", [])
+    courses = data.get("courses", [])
+    major_names = {major["id"]: major["name"] for major in majors}
+    all_ids = set(major_names)
+    shared = [c for c in courses if not c.get("majors") or set(c.get("majors", [])) >= all_ids]
+    docs: list[dict[str, Any]] = []
+    programme = data.get("programme", {})
+    paths = "; ".join(f"{m['name']} ({', '.join(m.get('learning_paths', []))})" for m in majors)
+    docs.append({
+        "doc_type": "itbba_overview",
+        "topic": "ITBBA - Business Information Technology at Haaga-Helia overview",
+        "content": (
+            f"ITBBA is {programme.get('title')} at {data.get('institution')} in {programme.get('campus')}; "
+            f"target intake {data.get('target_intake')}. Its four official majors and learning paths are: {paths}. "
+            f"The course explorer maps {len(courses)} English-taught course units with {sum(len(c.get('implementations', [])) for c in courses)} published implementations. "
+            f"{data.get('scheduling_notice')} Source: Haaga-Helia Peppi Study Guide. This app maps individual courses only for ITBBA, not for every degree programme."
+        ),
+        "source_url": source_url,
+        "last_verified": verified,
+    })
+    shared_titles = "; ".join(f"{c['title']} ({c.get('credits')})" for c in shared)
+    for major in majors:
+        specific = [
+            c for c in courses
+            if major["id"] in c.get("majors", []) and len(c.get("majors", [])) < len(all_ids)
+        ]
+        specific_titles = "; ".join(f"{c['title']} ({c.get('credits')})" for c in specific)
+        docs.append({
+            "doc_type": "itbba_major",
+            "topic": f"ITBBA {major['name']} major - courses and learning paths",
+            "content": (
+                f"{major['name']} is an official ITBBA major at Haaga-Helia. Learning paths: {', '.join(major.get('learning_paths', []))}. "
+                f"Courses assigned to this major with published implementations ({len(specific)}): {specific_titles}. "
+                f"Shared or elective ITBBA courses ({len(shared)}): {shared_titles}. "
+                f"{data.get('scheduling_notice')} These are latest published planning data, not a confirmed Autumn 2027 timetable."
+            ),
+            "source_url": source_url,
+            "last_verified": verified,
+        })
+    for course in courses:
+        implementation_bits = []
+        for impl in course.get("implementations", [])[:6]:
+            implementation_bits.append(
+                f"{impl.get('start_date', '?')} to {impl.get('end_date', '?')}: {impl.get('study_mode', 'mode not stated')}; "
+                f"{impl.get('enrolment_status', 'status not stated')}; language {impl.get('language', 'not stated')}"
+            )
+        course_majors = [major_names.get(mid, mid) for mid in course.get("majors", [])]
+        assignment = "Shared ITBBA course" if not course_majors or set(course.get("majors", [])) >= all_ids else ", ".join(course_majors)
+        docs.append({
+            "doc_type": "itbba_course",
+            "topic": f"{course['title']} - ITBBA course {course.get('code', '')}",
+            "content": (
+                f"{course['title']} ({course.get('code', 'code not stated')}) is a {course.get('credits', 'credit amount not stated')} "
+                f"ITBBA course in English. Assignment: {assignment}. "
+                f"Published implementations in this Peppi snapshot ({len(course.get('implementations', []))}): "
+                + ("; ".join(implementation_bits) if implementation_bits else "none in the latest published snapshot")
+                + f". {data.get('scheduling_notice')}"
+            ),
+            "source_url": course.get("official_url") or source_url,
+            "last_verified": verified,
+        })
+    return docs
+
+
+def retrieve_chunks(conn: sqlite3.Connection, question: str, limit: int = 6) -> list[dict[str, Any]]:
     rows = conn.execute(
         "SELECT id, topic, content, source_url, last_verified FROM kb_chunks"
     ).fetchall()
     if not rows:
         return []
-
-    tokens = set(re.findall(r"[a-z0-9]{3,}", question.lower()))
-    scored: list[tuple[int, dict[str, Any]]] = []
-
-    for r in rows:
-        row = dict(r)
-        haystack = f"{row['topic']} {row['content']}".lower()
-        score = sum(1 for t in tokens if t in haystack)
-        scored.append((score, row))
-
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    matched = [row for score, row in scored[:limit] if score > 0]
-    return matched if matched else [row for _, row in scored[: min(2, len(scored))]]
+    base_docs = [{**dict(row), "doc_type": "guide"} for row in rows]
+    query_tokens = set(_token_counts(question))
+    raw_tokens = set(re.findall(r"[a-z0-9]+", question.lower()))
+    if not query_tokens:
+        return base_docs[: min(2, len(base_docs))]
+    extra_docs: list[dict[str, Any]] = []
+    if query_tokens & _CATALOGUE_SIGNALS:
+        extra_docs.extend(_catalogue_documents(conn))
+    if query_tokens & _ITBBA_SIGNALS:
+        extra_docs.extend(_itbba_documents())
+    else:
+        for doc in _itbba_documents():
+            if doc.get("doc_type") in {"itbba_course", "itbba_major"}:
+                if len(query_tokens & _token_counts(doc["topic"]).keys()) >= 2:
+                    extra_docs.append(doc)
+    documents = base_docs + extra_docs
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    for index, doc in enumerate(documents):
+        topic_counts = _token_counts(doc["topic"])
+        content_counts = _token_counts(doc["content"])
+        score = 4 * len(query_tokens & topic_counts.keys()) + sum(
+            min(3, content_counts[token]) for token in query_tokens if token in content_counts
+        )
+        # Prefer profile summaries for institution-level questions and actual
+        # ITBBA mappings when the student asks about individual courses.
+        if "university" in query_tokens and doc.get("doc_type") == "university":
+            score += 12
+        elif doc.get("doc_type") == "university" and len(query_tokens & topic_counts.keys()) >= 2:
+            score += 3
+        if "course" in query_tokens and str(doc.get("doc_type", "")).startswith("itbba"):
+            score += 8
+        if doc.get("doc_type") == "guide" and "apply" in query_tokens and doc["topic"].startswith("application_"):
+            score += 25
+        if doc.get("topic") == "higher_education_overview" and raw_tokens & {"difference", "compare", "versus", "vs", "mean", "meaning", "types", "many", "number", "count", "finland", "universities"}:
+            score += 30
+        if doc.get("topic") == "application_accept_enrol" and raw_tokens & {"offer", "offers", "accepted", "accept", "accepting", "enrol", "enroll", "enrolling", "registration"}:
+            score += 15
+        scored.append((score, index, doc))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    top_score = scored[0][0] if scored else 0
+    minimum = max(2, int(top_score * 0.8)) if top_score >= 6 else 1
+    matched = [doc for score, _, doc in scored[:limit] if score >= minimum]
+    return matched if matched else base_docs[: min(2, len(base_docs))]
 
 
 def _context_text(chunks: list[dict[str, Any]]) -> str:
