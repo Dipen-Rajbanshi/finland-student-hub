@@ -20,6 +20,7 @@ AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "800"))
 # Bump this whenever the cache-key format changes so older rows stop matching.
 CACHE_SCHEMA_VERSION = "v3"
 logger = logging.getLogger(__name__)
+_last_gateway_error = ""
 
 SYSTEM_PROMPT = """You are the Finland Student Hub assistant.
 Answer ONLY using the provided CONTEXT chunks.
@@ -116,6 +117,11 @@ def configured_ai_mode(oidc_token: str | None = None) -> str:
     return "ollama-if-available"
 
 
+def last_gateway_diagnostic() -> str:
+    """Return the sanitized most-recent Gateway error for operator diagnostics."""
+    return _last_gateway_error
+
+
 def _call_ai_gateway(
     question: str,
     residency: str,
@@ -123,6 +129,7 @@ def _call_ai_gateway(
     credential: str,
 ) -> str | None:
     """Generate a grounded answer through Vercel AI Gateway's OpenAI-compatible API."""
+    global _last_gateway_error
     token = credential.strip()
     if not token or not AI_GATEWAY_URL.strip():
         return None
@@ -160,7 +167,11 @@ def _call_ai_gateway(
             content = "".join(
                 part.get("text", "") for part in content if isinstance(part, dict) and isinstance(part.get("text"), str)
             )
-        return content.strip() if isinstance(content, str) and content.strip() else None
+        if isinstance(content, str) and content.strip():
+            _last_gateway_error = ""
+            return content.strip()
+        _last_gateway_error = "HTTP 200 but response contained no assistant text"
+        return None
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
@@ -171,9 +182,11 @@ def _call_ai_gateway(
                 detail = f" type={str(error.get('type', ''))[:80]} message={str(error.get('message', ''))[:240]}"
         except Exception:
             pass
+        _last_gateway_error = f"HTTP {exc.code}{detail}"
         logger.warning("AI Gateway returned HTTP %s%s", exc.code, detail)
         return None
     except (OSError, TimeoutError, ValueError, http.client.HTTPException) as exc:
+        _last_gateway_error = type(exc).__name__
         logger.warning("AI Gateway request failed: %s", type(exc).__name__)
         return None
 
