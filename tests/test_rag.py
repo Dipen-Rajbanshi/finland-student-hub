@@ -389,6 +389,7 @@ def test_ai_gateway_request_is_openai_compatible_and_uses_bearer_credential(monk
     assert payload["model"] == rag.AI_GATEWAY_MODEL
     assert payload["stream"] is False
     assert payload["max_completion_tokens"] == rag.AI_GATEWAY_MAX_TOKENS
+    assert payload["reasoning"] == {"effort": rag.AI_GATEWAY_REASONING_EFFORT}
     assert payload["messages"][0]["role"] == "system"
     assert "Answer ONLY using the provided CONTEXT chunks." in payload["messages"][0]["content"]
     prompt = payload["messages"][1]["content"]

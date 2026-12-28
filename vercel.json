@@ -3,7 +3,8 @@
   "version": 2,
   "functions": {
     "app/main.py": {
-      "includeFiles": "data/*.json"
+      "includeFiles": "data/*.json",
+      "maxDuration": 120
     }
   }
 }
