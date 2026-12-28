@@ -32,8 +32,8 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.4.7`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
-| `/api/meta` | version `0.4.7`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.5.0`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
+| `/api/meta` | version `0.5.0`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
@@ -60,7 +60,7 @@ Then test by hand:
 3. **Schools:** choose UAS → select Haaga-Helia from the dropdown → Business Information Technology appears → open it → choose a major such as Software Development → courses populate; official links open.
 4. **Other institution:** choose a research university such as Aalto → open a degree → generic official programme details dialog works.
 5. **Directory:** search and category chips work; Housing card opens the housing category.
-6. **AI Chat:** ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `openai/gpt-5-nano`; an identical repeated question may show **Cached AI answer**. The answer includes an AI-can-make-mistakes verification reminder. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
+6. **AI Chat:** the page introduces **Student Buddy**. Ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `openai/gpt-5-nano`; an identical repeated question may show **Cached AI answer**. Generated answers use numbered inline citations, and **Sources used** lists only the cited sources. The answer includes an AI-can-make-mistakes verification reminder. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
 7. **Mobile:** open the deployed URL on a phone-width viewport; bottom navigation, cards, modal and tables remain usable.
 
 CLI smoke checks:

@@ -391,7 +391,11 @@ def test_ai_gateway_request_is_openai_compatible_and_uses_bearer_credential(monk
     assert payload["max_completion_tokens"] == rag.AI_GATEWAY_MAX_TOKENS
     assert payload["reasoning"] == {"effort": rag.AI_GATEWAY_REASONING_EFFORT}
     assert payload["messages"][0]["role"] == "system"
-    assert "Answer ONLY using the provided CONTEXT chunks." in payload["messages"][0]["content"]
+    system_prompt = payload["messages"][0]["content"]
+    assert "Student Buddy" in system_prompt
+    assert "Answer ONLY using the numbered CONTEXT chunks provided with the question." in system_prompt
+    assert "Do not include raw URLs, markdown links or a references list" in system_prompt
+    assert "Preserve the context's qualifications" in system_prompt
     prompt = payload["messages"][1]["content"]
     assert FUNDS_QUESTION in prompt
     assert "EUR 9,600" in prompt
@@ -458,6 +462,7 @@ def test_gateway_answer_is_generated_cached_and_not_sent_to_local_ollama(kb_conn
     assert first["cached"] is False
     assert first["answer"] == "Generated with the hosted model [1]."
     assert first["citations"][0]["topic"] == "migri_funds"
+    assert len(first["citations"]) == 1
     assert len(gateway_calls) == 1
     called_question, called_residency, called_credential, called_topics = gateway_calls[0]
     assert (called_question, called_residency, called_credential) == (FUNDS_QUESTION, "non_eu", "per-request-oidc")
@@ -467,6 +472,7 @@ def test_gateway_answer_is_generated_cached_and_not_sent_to_local_ollama(kb_conn
     assert cached["model"] == rag.AI_GATEWAY_MODEL
     assert cached["cached"] is True
     assert cached["answer"] == first["answer"]
+    assert cached["citations"] == first["citations"]
     assert len(gateway_calls) == 1
     assert len(_cache_rows(kb_conn)) == 1
 
@@ -514,3 +520,33 @@ def test_gateway_credential_prefers_request_header_then_env(monkeypatch):
     monkeypatch.setenv("FSH_DISABLE_REMOTE_AI", "1")
     assert rag.configured_ai_mode("request-oidc") == "ollama-if-available"
     assert rag._remote_ai_enabled("request-oidc") is False
+
+
+def test_only_cited_sources_are_returned_and_markers_are_renumbered():
+    citations = [
+        {"topic": "migri_funds"},
+        {"topic": "hoas_housing"},
+        {"topic": "dvv_registration"},
+        {"topic": "hsfee"},
+    ]
+    answer, selected = rag._citations_used_in_answer(
+        "Registration steps come from [3]. Funds evidence comes from [1] and is repeated [3]. Unknown [99].",
+        citations,
+    )
+
+    assert answer == "Registration steps come from [1]. Funds evidence comes from [2] and is repeated [1]. Unknown [99]."
+    assert [c["topic"] for c in selected] == ["dvv_registration", "migri_funds"]
+
+
+def test_generated_answer_without_citation_markers_does_not_claim_sources(kb_conn, monkeypatch):
+    monkeypatch.setattr(rag, "_call_ollama", lambda q, r, c: "An uncited generated answer.")
+    result = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")
+    assert result["cached"] is False
+    assert result["citations"] == []
+
+
+def test_fallback_keeps_all_retrieved_notes_as_sources(kb_conn, monkeypatch):
+    monkeypatch.setattr(rag, "_call_ollama", lambda q, r, c: None)
+    result = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu")
+    assert result["model"] == "fallback-kb"
+    assert [c["topic"] for c in result["citations"]] == ["migri_funds", "hoas_housing", "yths_fshs_fee"]

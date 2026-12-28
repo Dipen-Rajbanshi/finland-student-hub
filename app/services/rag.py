@@ -22,14 +22,18 @@ AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "minimal"
 CACHE_SCHEMA_VERSION = "v3"
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are the Finland Student Hub assistant.
-Answer ONLY using the provided CONTEXT chunks.
-Rules:
-1. If the context does not contain the answer, say you cannot confirm it and point to the official source URLs in context.
-2. Include exact source URLs and note the 'last_verified' date for any figures or deadlines.
-3. Keep answers concise, practical, and easy for students to scan.
-4. Never ask for or repeat passport numbers, personal identity codes, bank details or other sensitive identifiers.
-5. Do not add any fact, office name, step, recommendation or website that is not explicitly supported by CONTEXT. If the context is insufficient, say so and refer only to the official source URLs provided.
+SYSTEM_PROMPT = """You are Student Buddy for Finland Student Hub.
+Answer ONLY using the numbered CONTEXT chunks provided with the question.
+
+HOW TO ANSWER
+1. If CONTEXT contains the relevant facts, answer the question directly. Do not say you cannot confirm when the needed facts are present.
+2. Cover only what the student asked. Ignore unrelated chunks. Never add a fact, office name, step, recommendation or website that is not explicitly supported by CONTEXT.
+3. Cite every factual sentence with the number of the context chunk you used, like [1]. Use only numbers you actually rely on. Never invent a source number.
+4. Do not include raw URLs, markdown links or a references list in your answer. The interface shows a linked source list for your citations automatically.
+5. Preserve the context's qualifications: generally, usually, typically, can and may. Do not turn a typical practice into an absolute requirement.
+6. If only part of the question is covered, answer that part and briefly say what the verified notes do not establish.
+7. Be concise, practical and easy to scan. Use plain English and short paragraphs or bullets.
+8. Never ask for or repeat passport numbers, personal identity codes, bank details, health information or other sensitive identifiers.
 """
 
 
@@ -218,6 +222,27 @@ def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) ->
         return None
 
 
+_CITATION_MARKER = re.compile(r"\[(\d+)\]")
+
+
+def _citations_used_in_answer(answer: str, citations: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]:
+    """Keep only sources the generated answer numbered, renumbered to match the UI list."""
+    ordered: list[int] = []
+    for match in _CITATION_MARKER.finditer(answer):
+        number = int(match.group(1))
+        if 1 <= number <= len(citations) and number not in ordered:
+            ordered.append(number)
+    if not ordered:
+        return answer, []
+    mapping = {old: new for new, old in enumerate(ordered, start=1)}
+
+    def replace(match: re.Match[str]) -> str:
+        number = int(match.group(1))
+        return f"[{mapping[number]}]" if number in mapping else match.group(0)
+
+    return _CITATION_MARKER.sub(replace, answer), [citations[number - 1] for number in ordered]
+
+
 def answer_question(
     conn: sqlite3.Connection,
     question: str,
@@ -260,7 +285,7 @@ def answer_question(
         llm_answer = _call_ollama(question, residency, chunks)
         engine = OLLAMA_MODEL
     if llm_answer:
-        answer = llm_answer
+        answer, used_citations = _citations_used_in_answer(llm_answer, citations)
         # Only genuine model answers are cached. Fallback output is cheap to
         # rebuild and would otherwise pin the assistant to degraded replies.
         conn.execute(
@@ -268,7 +293,7 @@ def answer_question(
             INSERT OR REPLACE INTO chat_cache (question_hash, question, answer, citations_json)
             VALUES (?, ?, ?, ?)
             """,
-            (q_hash, question, answer, json.dumps(citations)),
+            (q_hash, question, answer, json.dumps(used_citations)),
         )
         conn.commit()
     else:
@@ -287,11 +312,12 @@ def answer_question(
                 "Please check Studyinfo or the relevant official authority website."
             )
         engine = "fallback-kb"
+        used_citations = citations
 
     return {
         "question": question,
         "answer": answer,
-        "citations": citations,
+        "citations": used_citations,
         "cached": False,
         "model": engine,
     }

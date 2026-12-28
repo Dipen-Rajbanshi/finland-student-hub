@@ -11,6 +11,20 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.5.0] - 2026-12-28
+
+### Added
+
+- Named the assistant **Student Buddy** with a welcoming introduction that explains the topics it can help with.
+- Numbered inline citations in generated answers. The interface displays only the sources the model actually used, with readable topic labels and verification dates.
+- A “Student Buddy is checking the verified notes…” status and a disabled **Thinking…** send button while an answer is generating.
+
+### Changed
+
+- Rewrote the grounded-answer prompt to answer directly when verified facts are present, ignore unrelated retrieved notes, cite with numbered markers only, preserve qualifiers such as “generally” and “typically”, and never add unsupported steps or recommendations.
+- Cleaned up answer metadata with separate styling and spacing for the AI-status badge and model name.
+- Added regression tests for citation filtering/renumbering, uncited generated answers, fallback sources and the new UI hooks.
+
 ## [0.4.7] - 2026-12-28
 
 ### Changed

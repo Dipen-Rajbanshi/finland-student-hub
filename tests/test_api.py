@@ -41,7 +41,7 @@ def test_meta_endpoint_reports_app_version_and_catalogue_provenance(client):
     response = client.get("/api/meta")
     assert response.status_code == 200
     meta = response.json()
-    assert meta["version"] == main_module.__version__ == "0.4.7"
+    assert meta["version"] == main_module.__version__ == "0.5.0"
     assert meta["catalogue"]["snapshot_date"] == "2026-12-26"
     assert meta["catalogue"]["institutions"] == 36
     assert meta["catalogue"]["programmes"] == 931
@@ -53,7 +53,7 @@ def test_health_endpoint_reports_database_and_catalogue_readiness(client):
     assert response.status_code == 200
     health = response.json()
     assert health["status"] == "ok"
-    assert health["version"] == "0.4.7"
+    assert health["version"] == "0.5.0"
     assert health["database"] == "ok"
     assert health["universities"] == 36
     assert health["programmes"] == 931
@@ -504,6 +504,8 @@ def test_chat_uses_per_request_vercel_oidc_token_for_hosted_generation(client, m
     assert data["model"] != "fallback-kb"
     assert data["cached"] is False
     assert data["answer"] == "This is a newly generated, grounded answer [1]."
+    assert len(data["citations"]) == 1
+    assert data["citations"][0]["topic"] == "migri_funds"
     assert seen_credentials == ["ephemeral-request-token"]
     assert "ephemeral-request-token" not in response.text
     assert "ephemeral-request-token" not in str(health)

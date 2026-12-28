@@ -17,7 +17,7 @@ project is easy to run, read and extend.
 | **Application guidelines** | Opened from the Application guidelines help card. Detailed plain-language guidance reviewed 2026-12-28: joint application (usually up to six options, single Studyinfo form, Spring 2027 dates), separate application, rolling/continuous admission, eligibility/documents, €100 non-EU/EEA application fee as stated by Study in Finland, entrance exams including International UAS Exam, results/waiting lists/conditional offers, the one-study-place-per-term rule, accepting and registering/enrolling, post-acceptance steps and the 2027 deadline cards. Includes official links to continue to the application or authority. |
 | **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Selecting an institution scrolls directly to its programme list. Each card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Clicking a card opens a detailed dialog with the full official overview, study facts, structure and specialisations, career opportunities, tuition and scholarship information where officially published. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
-| **AI Chat** | Retrieves curated knowledge-base notes, then generates a grounded answer through Vercel AI Gateway on hosted deployments (or local Ollama in development). Only successful generated answers are cached. During an outage it transparently returns labelled **Verified notes**, never a fake “AI generated” label. |
+| **AI Chat (Student Buddy)** | Retrieves curated knowledge-base notes, then generates a concise grounded answer through Vercel AI Gateway on hosted deployments (or local Ollama in development). Inline numbered citations link only to the sources actually used. Only successful generated answers are cached. During an outage it transparently returns labelled **Verified notes**, never a fake “AI generated” label. |
 
 ## Tech stack
 
@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.4.7** (catalogue snapshot 2026-12-26). The
+Current release: **v0.5.0** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 

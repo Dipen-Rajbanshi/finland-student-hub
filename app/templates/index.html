@@ -178,6 +178,18 @@
     .msg { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 0.92rem; max-width: 92%; white-space: pre-wrap; }
     .msg.user { background: var(--accent); color: #fff; border-color: var(--accent); align-self: flex-end; }
     .badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+    .answer-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .answer-meta .badge { margin-right: 0; }
+    .model-name { color: var(--muted); font-size: 0.74rem; font-weight: 600; }
+    .cite-ref { color: var(--accent); font-size: 0.72em; font-weight: 800; vertical-align: super; line-height: 0; }
+    .chat-sources { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); white-space: normal; }
+    .chat-sources-label { margin-bottom: 6px; color: var(--muted); font-size: 0.67rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+    .chat-source-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chat-source-list li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; font-size: 0.79rem; line-height: 1.4; }
+    .source-index { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; border-radius: 999px; background: var(--accent-light); color: var(--accent); font-size: 0.67rem; font-weight: 800; }
+    .chat-source-list a { color: #334155; font-weight: 700; }
+    .chat-source-date { color: var(--muted); font-size: 0.72rem; }
+    .chat-typing { color: var(--muted); font-size: 0.84rem; align-self: flex-start; padding: 4px 6px; }
     .quick-prompts { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); }
     .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: var(--surface); }
     .chat-form input { flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 0.94rem; }
@@ -746,7 +758,7 @@
     <!-- AI CHAT -->
     <section id="tab-chat" class="view">
       <div class="section-title">
-        <span>AI Student Assistant</span>
+        <span>Student Buddy</span>
         <span class="chat-scope-row">
           <span class="meta">Only for answers that depend on it &mdash; your status:</span>
           <span class="scope-toggle">
@@ -757,8 +769,8 @@
         </span>
       </div>
       <div class="chat-box">
-        <div class="chat-messages" id="chat-messages">
-          <div class="msg">Hi! Ask me about Migri residence permit funds, DVV registration, YTHS/FSHS healthcare fees, Hoas housing, or HSL student discounts.<div class="meta" style="margin-top:8px;">AI answers can be wrong &mdash; check the cited official source. Please don't enter passport numbers, identity codes, health or financial details.</div></div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+          <div class="msg"><strong>Hi! I'm Student Buddy.</strong><div style="margin-top:5px;">I can help you understand residence permit funds, DVV registration, student healthcare fees, housing and student discounts in Finland. Ask in your own words &mdash; I'll answer from verified notes and show the official sources.</div><div class="meta" style="margin-top:8px;">AI answers can be wrong &mdash; check the cited official source. Please don't enter passport numbers, identity codes, health or financial details.</div></div>
         </div>
         <div class="quick-prompts">
           <button class="chip" type="button" onclick="askPreset('How much money do I need for a Migri student permit?')">Migri funds</button>
@@ -1206,8 +1218,10 @@
       if (!q) return;
       const box = document.getElementById("chat-messages");
       box.innerHTML += `<div class="msg user">${esc(q)}</div>`;
+      box.innerHTML += `<div class="chat-typing" id="chat-typing">Student Buddy is checking the verified notes...</div>`;
       input.value = "";
       btn.disabled = true;
+      btn.textContent = "Thinking...";
       box.scrollTop = box.scrollHeight;
       try {
         const res = await fetch("/api/chat", {
@@ -1217,28 +1231,43 @@
         });
         const data = await res.json();
         if (!res.ok) {
+          document.getElementById("chat-typing")?.remove();
           box.innerHTML += `<div class="msg">${esc(data.detail || "The assistant is unavailable right now. Please try again shortly.")}</div>`;
           return;
         }
+        document.getElementById("chat-typing")?.remove();
         const isFallback = data.model === "fallback-kb";
-        const cites = (data.citations || []).map(c =>
-          `<li><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.topic || c.source_url)}</a> (${esc(c.last_verified || "")})</li>`
-        ).join("");
+        const topicLabels = {
+          migri_funds: "Migri - residence permit funds",
+          yths_fshs_fee: "YTHS/FSHS - student healthcare fee",
+          dvv_registration: "DVV - foreigner registration",
+          hoas_housing: "Hoas - student housing",
+          hsl_discount: "HSL - student discount"
+        };
+        const usedCitations = data.citations || [];
+        const cites = usedCitations.map((c, i) => {
+          const label = topicLabels[c.topic] || String(c.topic || c.source_url).replace(/_/g, " ");
+          return `<li><span class="source-index">${i + 1}</span><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(label)}</a><span class="chat-source-date">Verified ${esc(c.last_verified || "")}</span></li>`;
+        }).join("");
+        const answerHtml = esc(data.answer || data.detail || "Error").replace(/\[(\d+)\]/g, '<sup class="cite-ref">[$1]</sup>');
         const answerLabel = isFallback ? "Verified notes" : (data.cached ? "Cached AI answer" : "AI generated");
         const modelLabel = isFallback ? "Model temporarily unavailable" : (data.model || "n/a");
         const verifyNote = isFallback ? "" : `<div class="meta" style="margin-top:6px;">AI can make mistakes. Verify against the cited official source.</div>`;
+        const sourcesHtml = cites ? `<div class="chat-sources"><div class="chat-sources-label">Sources used</div><ol class="chat-source-list">${cites}</ol></div>` : "";
         box.innerHTML += `
           <div class="msg">
-            <div>${esc(data.answer || data.detail || "Error")}</div>
+            <div>${answerHtml}</div>
             ${verifyNote}
-            <div class="meta" style="margin-top:8px;"><span class="badge">${answerLabel}</span><span>${esc(modelLabel)}</span></div>
-            ${cites ? `<div class="meta"><ul style="margin:6px 0 0;padding-left:18px;">${cites}</ul></div>` : ""}
+            ${sourcesHtml}
+            <div class="answer-meta"><span class="badge">${answerLabel}</span><span class="model-name">${esc(modelLabel)}</span></div>
           </div>
         `;
       } catch {
+        document.getElementById("chat-typing")?.remove();
         box.innerHTML += `<div class="msg">Network error calling /api/chat.</div>`;
       } finally {
         btn.disabled = false;
+        btn.textContent = "Send";
         box.scrollTop = box.scrollHeight;
       }
     }
