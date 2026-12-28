@@ -17,7 +17,7 @@ project is easy to run, read and extend.
 | **Application guidelines** | Opened from the Application guidelines help card. Detailed plain-language guidance reviewed 2026-12-28: joint application (usually up to six options, single Studyinfo form, Spring 2027 dates), separate application, rolling/continuous admission, eligibility/documents, €100 non-EU/EEA application fee as stated by Study in Finland, entrance exams including International UAS Exam, results/waiting lists/conditional offers, the one-study-place-per-term rule, accepting and registering/enrolling, post-acceptance steps and the 2027 deadline cards. Includes official links to continue to the application or authority. |
 | **Schools** | Three-step explorer. First choose UAS or research universities, then browse every institution of that type, then view all English-taught degree programmes for the selected institution. Selecting an institution scrolls directly to its programme list. Each card shows the official title, degree level, ECTS credits, a brief official description and a link to its Studyinfo page. Clicking a card opens a detailed dialog with the full official overview, study facts, structure and specialisations, career opportunities, tuition and scholarship information where officially published. Includes course search, degree-level filters and a shortlist capped at six choices. |
 | **Directory** | Searchable list of official services with categories, links and phone numbers, including crisis lines. |
-| **AI Chat** | Answers questions from curated knowledge-base notes. Uses a local Ollama model when available and falls back to quoting the closest notes when it is not. |
+| **AI Chat** | Retrieves curated knowledge-base notes, then generates a grounded answer through Vercel AI Gateway on hosted deployments (or local Ollama in development). Only successful generated answers are cached. During an outage it transparently returns labelled **Verified notes**, never a fake “AI generated” label. |
 
 ## Tech stack
 
@@ -25,7 +25,8 @@ project is easy to run, read and extend.
 - **Server:** Uvicorn
 - **Storage:** SQLite (`data/app.db`), seeded from `data/seed_content.json`
 - **Frontend:** one HTML template with inline CSS and JavaScript
-- **AI (optional):** [Ollama](https://ollama.com/) running locally, default model `llama3.2:3b`
+- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `openai/gpt-5-nano`
+- **Local AI (optional):** [Ollama](https://ollama.com/) running locally, default `llama3.2:3b`
 - **Tests:** pytest with FastAPI's `TestClient`
 
 ## Project structure
@@ -84,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.2.1** (catalogue snapshot 2026-12-26). The
+Current release: **v0.3.3** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -110,7 +111,15 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_URL` | `http://127.0.0.1:11434/api/chat` | Local Ollama chat endpoint |
 | `OLLAMA_MODEL` | `llama3.2:3b` | Model tag sent to Ollama |
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
-| `FSH_DISABLE_OLLAMA` | unset | Set to `1` on Vercel to skip local Ollama and use grounded fallback immediately |
+| `AI_GATEWAY_MODEL` | `openai/gpt-5-nano` | Hosted model ID routed through Vercel AI Gateway |
+| `AI_GATEWAY_URL` | `https://ai-gateway.vercel.sh/v1` | OpenAI-compatible Gateway base URL |
+| `AI_GATEWAY_TIMEOUT` | `25` | Gateway request timeout in seconds |
+| `AI_GATEWAY_MAX_TOKENS` | `800` | Maximum generated answer tokens |
+| `AI_GATEWAY_API_KEY` | unset | Optional Gateway API key outside Vercel; on Vercel the per-request OIDC header is preferred |
+| `FSH_DISABLE_REMOTE_AI` | unset | Set to `1` to force local Ollama / grounded-notes mode during an incident |
+| `FSH_DISABLE_OLLAMA` | `1` on Vercel | Skips the local-only Ollama call on serverless deployments |
+| `FSH_CHAT_RATE_LIMIT` | `12` | Max uncached/generated chat requests per client IP, per function instance, per window |
+| `FSH_CHAT_WINDOW_SECONDS` | `60` | Rate-limit window length |
 | `FSH_DATA_DIR` | unset | Optional writable directory for the generated runtime SQLite DB. On Vercel it defaults to `/tmp/finland-student-hub` |
 
 To enable generated answers:
@@ -120,10 +129,20 @@ ollama pull llama3.2:3b
 ollama serve
 ```
 
-If Ollama is not reachable, `/api/chat` still responds: it returns the closest
-knowledge-base notes with their source links and a `fallback-kb` model label.
-Fallback answers are never cached, so the assistant starts giving generated
-answers as soon as Ollama is available.
+On Vercel, the chat route reads the short-lived `x-vercel-oidc-token` request
+header and sends it as a bearer credential to AI Gateway. It does not cache that
+token. The Vercel team must have OIDC enabled, AI Gateway access, and a valid
+payment method for the included monthly credit; Vercel otherwise returns HTTP
+403 `customer_verification_required`. An explicit `AI_GATEWAY_API_KEY` can be
+used outside Vercel or as an alternative credential.
+
+If the configured model is unreachable, `/api/chat` still responds with the
+closest verified notes and a `fallback-kb` label; the interface says **Verified
+notes** and **Model temporarily unavailable**. Fallback answers are never
+cached, so real generation resumes automatically when the provider or billing
+state is fixed. The public chat endpoint is best-effort rate limited per
+instance; additionally configure Vercel Firewall/bot controls or a durable
+limiter before high-traffic promotion.
 
 ## API overview
 
@@ -139,13 +158,15 @@ answers as soon as Ollama is available.
 | `GET` | `/api/universities` | `institution_type=all\|university\|uas` | Every institution with its type, city, official website and English-taught programme count |
 | `GET` | `/api/programmes` | `institution_type=all\|university\|uas`, `degree_level=all\|bachelor\|master\|bachelor_master`, `university_id`, `q` | English-taught programmes with institution, credits, duration, description and official Studyinfo URL |
 | `GET` | `/api/programmes/{oid}` | – | One programme with its full structured `details` object for the detail dialog (404 if unknown) |
-| `POST` | `/api/chat` | `{"question": "...", "residency": "non_eu"}` | Answer, citations, `cached` flag and `model` used |
+| `POST` | `/api/chat` | `{"question": "...", "residency": "non_eu"}` | Generated or fallback answer, citations, `cached` flag and `model` used; HTTP 429 with `Retry-After` when rate limited |
 
 Question length is validated between 2 and 500 characters. Residency, type,
 degree-level and institution ID filters are validated by FastAPI (invalid
 values return HTTP 422). The Schools page loads `/api/universities` once and
 then requests `/api/programmes?university_id=...` only for the selected
-institution.
+institution. `GET /api/health` reports `gateway:<model>` when the current
+request carries a usable hosted-AI credential, otherwise the local/fallback
+mode.
 
 ## How the AI answer cache works
 

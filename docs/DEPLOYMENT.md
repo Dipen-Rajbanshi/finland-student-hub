@@ -7,10 +7,10 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 - Vercel's **FastAPI** framework preset auto-detects the `FastAPI` instance named `app` in `app/main.py` and runs it as the single function handling all routes.
 - `vercel.json` configures that entrypoint (`app/main.py`) to include `data/*.json` in the function bundle. Do **not** add a catch-all rewrite or another framework entrypoint: the fastapi preset takes precedence over files under `api/` and a rewrite to a different path changes the request path FastAPI sees.
 - `.python-version` selects Python 3.12 for the Vercel runtime; local development uses 3.13.
-- Vercel's deployed bundle is read-only. On first database request in an instance, `ensure_database()` seeds SQLite into the writable `/tmp/finland-student-hub/app.db`.
+- Vercel's deployed bundle is read-only. On first database request an instance seeds a unique temp SQLite file, validates it, then atomically renames it to `/tmp/finland-student-hub/app.db`. Concurrent cold starts therefore cannot expose a partially seeded DB.
 - Small browser state such as shortlisted programmes stays in the visitor's `localStorage`.
 - `chat_cache` is ephemeral on Vercel. Cold starts or different instances do not share it.
-- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local model call and returns grounded knowledge-base notes. No model API or paid AI service is required.
+- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local-only Ollama call. On Vercel it uses the per-request OIDC header to generate grounded answers through AI Gateway (`openai/gpt-5-nano` by default). If the provider fails, it labels and returns verified notes instead; those fallback replies are never cached.
 
 ## Deploy via Vercel dashboard
 
@@ -18,8 +18,9 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 2. Choose **Add New → Project** and import the GitHub repository.
 3. Framework preset: **FastAPI** (auto-detected). Root directory: `./`. Leave build/output settings at their defaults; Vercel detects `app/main.py` and installs `requirements.txt`.
 4. Add environment variables:
-   - `FSH_DISABLE_OLLAMA` = `1` — recommended for the free pilot; uses grounded fallback.
+   - `FSH_DISABLE_OLLAMA` = `1` — skip the local-only model on Vercel.
    - Do not set `OLLAMA_URL` on Vercel unless you later host a reachable model service.
+   - Optional: `AI_GATEWAY_MODEL` to choose a different Gateway model; `FSH_CHAT_RATE_LIMIT` / `FSH_CHAT_WINDOW_SECONDS` to tune per-instance throttling.
    - `FSH_DATA_DIR` is optional. Without it, Vercel's `VERCEL` environment variable selects `/tmp/finland-student-hub`.
 5. Click **Deploy** and wait for the production URL, normally `https://<project>.vercel.app`.
 
@@ -31,12 +32,24 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.2.1`, 36 universities, 931 programmes, grounded-fallback AI mode |
-| `/api/meta` | version `0.2.1`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.3.3`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
+| `/api/meta` | version `0.3.3`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
 | `/api/haaga/pilot` | 4 majors, 91 courses, 144 implementations |
+
+### Enable real AI generation
+
+AI Gateway authentication is automatic on Vercel through OIDC, but Vercel requires team verification before the included monthly credit can be used.
+
+1. Open **Vercel Dashboard → your team → AI Gateway → Add credit card** (or follow the link in the `customer_verification_required` error).
+2. Keep a sensible Gateway budget/spend limit so the pilot cannot exceed the included credit unexpectedly.
+3. No source-code secret is required. Redeploy is not needed after adding the card; simply retry the chat.
+4. Confirm a fresh question returns `model: "openai/gpt-5-nano"`, `cached: false`, and a generated answer. A second identical request may return `cached: true`.
+5. If the response says **Verified notes / Model temporarily unavailable**, inspect **Logs → Runtime Logs** for a sanitized line such as `AI Gateway returned HTTP 403 type=customer_verification_required ...`. HTTP 403 can also mean the selected model is not free-tier eligible; choose a free-tier model or add credits. HTTP 402 means credits/budget are exhausted; HTTP 429 is an upstream rate limit.
+
+The public chat route is best-effort limited to 12 requests per client IP per 60-second window per function instance by default. For a larger launch, add a durable limiter or Vercel Firewall rule and monitor Gateway spend.
 
 Then test by hand:
 
@@ -45,7 +58,7 @@ Then test by hand:
 3. **Schools:** choose UAS → select Haaga-Helia from the dropdown → Business Information Technology appears → open it → choose a major such as Software Development → courses populate; official links open.
 4. **Other institution:** choose a research university such as Aalto → open a degree → generic official programme details dialog works.
 5. **Directory:** search and category chips work; Housing card opens the housing category.
-6. **AI Chat:** with Ollama disabled, a question returns verified knowledge-base notes and a `fallback-kb` label. No answer is cached permanently.
+6. **AI Chat:** ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `openai/gpt-5-nano`; an identical repeated question may show **Cached AI answer**. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
 7. **Mobile:** open the deployed URL on a phone-width viewport; bottom navigation, cards, modal and tables remain usable.
 
 CLI smoke checks:
@@ -86,7 +99,7 @@ Push to `main` triggers GitHub CI and, when connected, a new Vercel production d
 | Function crashes at import | Vercel build/runtime logs; confirm `requirements.txt` installed and `app/main.py` is the detected FastAPI entrypoint |
 | `/api/health` 503 | SQLite seed failure; confirm `data/*.json` are included in bundle, `/tmp` writable, then redeploy |
 | Old page still appears | hard refresh; confirm Vercel promoted latest production deployment |
-| AI slow or unavailable | set `FSH_DISABLE_OLLAMA=1`; grounded fallback should respond immediately |
+| AI unavailable / shows Verified notes | Runtime Logs → look for `AI Gateway returned HTTP ...`. For 403 `customer_verification_required`, add a payment method to the Vercel team. For 402 add credits/raise budget; for 429 retry later. Set `FSH_DISABLE_OLLAMA=1`; verified-notes fallback should respond immediately. |
 | Shortlists missing on new domain | browser `localStorage` is per origin; localhost entries do not transfer to `.vercel.app` |
 | Data refresh not visible | commit regenerated `data/*.json`, push, verify new deployment health snapshot/checksum |
 

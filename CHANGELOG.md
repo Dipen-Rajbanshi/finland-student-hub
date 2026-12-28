@@ -11,6 +11,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.3.3] - 2026-12-28
+
+### Added
+
+- Hosted AI generation through **Vercel AI Gateway** using `openai/gpt-5-nano` and the per-request `x-vercel-oidc-token` credential; no API key is stored in the app.
+- `AI_GATEWAY_MODEL`, timeout/token limits and optional API-key configuration; health reports `gateway:<model>` when hosted generation is configured.
+- Best-effort sliding-window rate limiting for public chat (12 requests per client IP, per instance, per 60 seconds by default), with HTTP 429 and `Retry-After`.
+- Transparent chat answer badges: **AI generated**, **Cached AI answer**, or **Verified notes / Model temporarily unavailable** during outages.
+- Regression tests for Gateway request shape, credentials, model-scoped caching, fallback, rate limiting and atomic runtime database recovery.
+
+### Fixed
+
+- Production chat no longer serves only static knowledge-base fallback when Vercel OIDC is available. Real generated answers are cached only when generation succeeds.
+- SQLite cold starts on Vercel are atomic: each process seeds a unique temporary file, validates it, then renames it into place; partially seeded `/tmp` databases are repaired. This removes a concurrent-start `no such table` race.
+- Gateway failures now log only sanitized HTTP error type/message, never bearer tokens.
+
+### Deployment requirement
+
+- The Vercel team must add a valid payment method before included AI Gateway credits can be used. Until then Vercel returns HTTP 403 `customer_verification_required`; the app stays usable with clearly labelled verified notes.
+
 ## [0.2.1] - 2026-12-28
 
 ### Fixed
