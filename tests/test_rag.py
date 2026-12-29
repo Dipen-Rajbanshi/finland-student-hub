@@ -552,3 +552,96 @@ def test_fallback_keeps_all_retrieved_notes_as_sources(kb_conn, monkeypatch):
     assert result["model"] == "fallback-kb"
     assert result["citations"][0]["topic"] == "migri_funds"
     assert [c["topic"] for c in result["citations"]] == ["migri_funds"]
+
+
+def test_call_gemini_uses_google_ai_studio_native_request(monkeypatch):
+    captured = {}
+
+    def fake_urlopen(req, timeout):
+        captured["url"] = req.full_url
+        captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+        captured["payload"] = json.loads(req.data.decode("utf-8"))
+        captured["timeout"] = timeout
+        return _FakeResponse(json.dumps({
+            "candidates": [{
+                "content": {"parts": [
+                    {"text": "hidden reasoning", "thought": True},
+                    {"text": "Useful grounded answer [1]."},
+                ]}
+            }]
+        }).encode())
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", fake_urlopen)
+    chunks = [{
+        "topic": "migri_funds",
+        "content": "Non-EU/EEA students need EUR 9,600.",
+        "source_url": MIGRI_URL,
+        "last_verified": "2026-12-25",
+    }]
+    answer = rag._call_gemini(FUNDS_QUESTION, "non_eu", chunks, "gemini-test-key")
+
+    assert answer == "Useful grounded answer [1]."
+    assert captured["url"] == f"{rag.GEMINI_API_BASE}/models/{rag.GEMINI_MODEL}:generateContent"
+    assert captured["headers"]["x-goog-api-key"] == "gemini-test-key"
+    assert captured["timeout"] == rag.GEMINI_TIMEOUT
+    payload = captured["payload"]
+    assert "Student Buddy" in payload["systemInstruction"]["parts"][0]["text"]
+    prompt = payload["contents"][0]["parts"][0]["text"]
+    assert FUNDS_QUESTION in prompt and MIGRI_URL in prompt
+    config = payload["generationConfig"]
+    assert config["maxOutputTokens"] == rag.GEMINI_MAX_OUTPUT_TOKENS
+    assert config["thinkingConfig"] == {"thinkingLevel": rag.GEMINI_THINKING_LEVEL}
+
+
+def test_call_gemini_rejects_empty_or_malformed_responses(monkeypatch, caplog):
+    for body in [b"not json", json.dumps({"candidates": []}).encode(), json.dumps({"candidates": [{"content": {"parts": [{"text": "thinking", "thought": True}]}}]}).encode()]:
+        monkeypatch.setattr(rag.urllib.request, "urlopen", lambda req, timeout, body=body: _FakeResponse(body))
+        assert rag._call_gemini("Question?", "non_eu", [], "secret") is None
+
+    monkeypatch.setattr(rag.urllib.request, "urlopen", lambda req, timeout: (_ for _ in ()).throw(OSError("offline")))
+    assert rag._call_gemini("Question?", "non_eu", [], "secret") is None
+    assert "Gemini API request failed: OSError" in caplog.text
+    assert "secret" not in caplog.text
+
+
+def test_gemini_key_selects_provider_before_gateway_and_uses_model_scoped_cache(kb_conn, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-key")
+    calls = []
+
+    def fake_gemini(question, residency, chunks, key):
+        calls.append((question, residency, key))
+        return "Gemini grounded answer [1]."
+
+    def gateway_must_not_run(*args):
+        raise AssertionError("Gateway should not run when Gemini is configured")
+
+    monkeypatch.setattr(rag, "_call_gemini", fake_gemini)
+    monkeypatch.setattr(rag, "_call_ai_gateway", gateway_must_not_run)
+    assert rag.configured_ai_mode("oidc-token") == f"gemini:{rag.GEMINI_MODEL}"
+
+    first = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc-token")
+    assert first["model"] == rag.GEMINI_MODEL
+    assert first["cached"] is False
+    assert first["answer"] == "Gemini grounded answer [1]."
+    assert [c["topic"] for c in first["citations"]] == ["migri_funds"]
+    assert calls == [(FUNDS_QUESTION, "non_eu", "gemini-test-key")]
+
+    second = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc-token")
+    assert second["cached"] is True and second["model"] == rag.GEMINI_MODEL
+    assert len(calls) == 1
+
+
+def test_gemini_outage_falls_back_to_gateway_credit_with_correct_model_cache(kb_conn, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-key")
+    monkeypatch.setattr(rag, "_call_gemini", lambda *args: None)
+    monkeypatch.setattr(rag, "_call_ai_gateway", lambda *args: "Gateway backup answer [1].")
+
+    first = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc-token")
+    assert first["model"] == rag.AI_GATEWAY_MODEL
+    assert first["cached"] is False
+    assert first["answer"] == "Gateway backup answer [1]."
+    assert [c["topic"] for c in first["citations"]] == ["migri_funds"]
+
+    second = rag.answer_question(kb_conn, FUNDS_QUESTION, "non_eu", gateway_token="oidc-token")
+    assert second["model"] == rag.AI_GATEWAY_MODEL
+    assert second["cached"] is True

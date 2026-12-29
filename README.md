@@ -25,7 +25,7 @@ project is easy to run, read and extend.
 - **Server:** Uvicorn
 - **Storage:** SQLite (`data/app.db`), seeded from `data/seed_content.json`
 - **Frontend:** one HTML template with inline CSS and JavaScript
-- **Hosted AI:** [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) with automatic OIDC authentication, default `openai/gpt-5-nano` (covered by the included $5 monthly Gateway credit for this small pilot)
+- **Hosted AI:** [Google AI Studio Gemini API](https://ai.google.dev/gemini-api/docs) when `GEMINI_API_KEY` is configured (default `gemini-3.5-flash-lite`, free tier), with [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) `openai/gpt-5-nano` as the existing credited backup/provider
 - **Local AI (optional):** [Ollama](https://ollama.com/) running locally, default `llama3.2:3b`
 - **Tests:** pytest with FastAPI's `TestClient`
 
@@ -85,7 +85,7 @@ On macOS or Linux the same steps work with `.venv/bin/python` instead.
 
 ## Versioning, releases and maintenance
 
-Current release: **v0.6.1** (catalogue snapshot 2026-12-26). The
+Current release: **v0.7.0** (catalogue snapshot 2026-12-26). The
 running version and catalogue provenance are visible in the site footer and at
 `GET /api/meta`.
 
@@ -112,6 +112,12 @@ The AI assistant is optional. Everything else works without it.
 | `OLLAMA_MODEL` | `llama3.2:3b` | Model tag sent to Ollama |
 | `OLLAMA_TIMEOUT` | `45` | Request timeout in seconds |
 | `AI_GATEWAY_MODEL` | `openai/gpt-5-nano` | Fast default covered by the included monthly Gateway credit; `nvidia/nemotron-3.5-lightning-free` is a zero-priced but slower alternative |
+| `GEMINI_API_KEY` | unset | Google AI Studio API key. When present, Gemini becomes the primary provider; add only to local environment or Vercel Environment Variables, never Git |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini API model ID; selected because Google lists it as free-tier eligible (limits are shown per project in AI Studio) |
+| `GEMINI_TIMEOUT` | `45` | Gemini request timeout in seconds |
+| `GEMINI_MAX_OUTPUT_TOKENS` | `1500` | Gemini output budget |
+| `GEMINI_THINKING_LEVEL` | `minimal` | Gemini 3.5 Flash-Lite thinking level; reduces thinking overhead |
+| `AI_PROVIDER` | `auto` | `auto` prefers Gemini when `GEMINI_API_KEY` is set, otherwise Gateway; use `gateway` to bypass Gemini or `gemini`/`google` to require it when a key exists |
 | `AI_GATEWAY_URL` | `https://ai-gateway.vercel.sh/v1` | OpenAI-compatible Gateway base URL |
 | `AI_GATEWAY_TIMEOUT` | `90` | Gateway request timeout in seconds |
 | `AI_GATEWAY_MAX_TOKENS` | `1500` | Completion budget including hidden reasoning tokens; use about 3000 if selecting the free Nemotron reasoning model |
@@ -136,6 +142,14 @@ token. The Vercel team must have OIDC enabled, AI Gateway access, and a valid
 payment method for the included monthly credit; Vercel otherwise returns HTTP
 403 `customer_verification_required`. An explicit `AI_GATEWAY_API_KEY` can be
 used outside Vercel or as an alternative credential.
+
+To enable Google AI Studio as primary provider:
+
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey) using your own Google account and review the project's free-tier limits.
+2. Add `GEMINI_API_KEY` as a Vercel Environment Variable for Production and Preview, then redeploy. Do not paste the key into chat or commit it.
+3. `/api/health` should report `ai_mode: "gemini:gemini-3.5-flash-lite"`. If Gemini fails or its quota is exhausted, the backend can use the existing Vercel Gateway credential as a backup and records that answer under the Gateway model key.
+
+Google AI Studio's free tier is subject to project-specific rate limits shown in AI Studio. Under Google's terms, prompts and generated responses sent through unpaid Gemini API quota may be used to improve Google products and machine learning. The chat's privacy warning remains important: do not enter sensitive personal data.
 
 GPT-5 nano is the responsive default because it is covered by the included
 monthly Gateway credit at this pilot's tiny volume. The zero-priced
@@ -165,6 +179,8 @@ limiter before high-traffic promotion.
 - **Official catalogue context:** 931 English-taught programme records and 36 university profiles generated from the verified SQLite snapshot with official Studyinfo/institution links.
 - **ITBBA context:** one programme overview, four official-major summaries and 91 individual course documents from the Peppi mapping. Individual course data exists only for ITBBA; other institutions are degree-level.
 - The retriever canonicalises common synonyms (apply/application, course/module, university/UAS/college), routes intent to guide or catalogue/course context, keeps only high-relevance results, and tells the model to cite used chunks as `[1]`, `[2]` and so on. The backend strips raw URLs from generated answers, renumbers citations and returns only the sources actually cited.
+- **Exhaustive institution matching:** questions such as “Which universities offer business programmes?” use a deterministic search across every catalogue record instead of the model or a top-N sample. It supports level filters (Bachelor's/Master's) and UAS/research filters, reports every matching institution with its programme count, and is labelled `Catalogue search` / `catalogue-search`. It covers English-taught degree titles and descriptions only.
+- **Course coverage is still ITBBA-only.** The public Studyinfo API did not link individual courses in a 105-record sample covering all 36 institutions. A true all-institution course map requires institution-specific connectors; see [docs/COURSE_COVERAGE.md](docs/COURSE_COVERAGE.md).
 
 ## API overview
 

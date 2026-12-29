@@ -10,7 +10,7 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 - Vercel's deployed bundle is read-only. On first database request an instance seeds a unique temp SQLite file, validates it, then atomically renames it to `/tmp/finland-student-hub/app.db`. Concurrent cold starts therefore cannot expose a partially seeded DB.
 - Small browser state such as shortlisted programmes stays in the visitor's `localStorage`.
 - `chat_cache` is ephemeral on Vercel. Cold starts or different instances do not share it.
-- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local-only Ollama call. On Vercel it uses the per-request OIDC header to generate grounded answers through AI Gateway (`openai/gpt-5-nano` by default, covered by the included monthly credit at this pilot's volume). If the provider fails, it labels and returns verified notes instead; those fallback replies are never cached. The UI warns students not to enter sensitive identifiers, health or financial details.
+- With `FSH_DISABLE_OLLAMA=1`, AI Chat skips the local-only Ollama call. If `GEMINI_API_KEY` is configured, Gemini API is primary; otherwise Vercel AI Gateway uses the per-request OIDC header (`openai/gpt-5-nano`, covered by included credit). A Gemini outage falls back to Gateway when OIDC is available, then to labelled verified notes. Fallback replies are never cached. The UI warns students not to enter sensitive identifiers, health or financial details.
 
 ## Deploy via Vercel dashboard
 
@@ -20,6 +20,7 @@ The app is configured as a Vercel Python serverless function with FastAPI. No se
 4. Add environment variables:
    - `FSH_DISABLE_OLLAMA` = `1` — skip the local-only model on Vercel.
    - Do not set `OLLAMA_URL` on Vercel unless you later host a reachable model service.
+   - Optional primary provider: `GEMINI_API_KEY` from Google AI Studio. Gemini becomes primary when this secret exists. Model defaults to `gemini-3.5-flash-lite`; tune with `GEMINI_MODEL`, `GEMINI_TIMEOUT`, `GEMINI_MAX_OUTPUT_TOKENS`, `GEMINI_THINKING_LEVEL`. Set `AI_PROVIDER=gateway` to bypass Gemini or `gemini` to require it.
    - Optional: `AI_GATEWAY_MODEL` to choose another Gateway model (default is `openai/gpt-5-nano`); `FSH_CHAT_RATE_LIMIT` / `FSH_CHAT_WINDOW_SECONDS` to tune per-instance throttling.
    - `FSH_DATA_DIR` is optional. Without it, Vercel's `VERCEL` environment variable selects `/tmp/finland-student-hub`.
 5. Click **Deploy** and wait for the production URL, normally `https://<project>.vercel.app`.
@@ -32,14 +33,23 @@ Open these URLs after deployment:
 
 | URL | Expected |
 | --- | --- |
-| `/api/health` | `status: ok`, `version: 0.6.1`, 36 universities, 931 programmes, `gateway:openai/gpt-5-nano` AI mode |
-| `/api/meta` | version `0.6.1`, snapshot date `2026-12-26`, 64-character checksum |
+| `/api/health` | `status: ok`, `version: 0.7.0`, 36 universities, 931 programmes, `gemini:gemini-3.5-flash-lite` when Google is configured, otherwise `gateway:openai/gpt-5-nano` |
+| `/api/meta` | version `0.7.0`, snapshot date `2026-12-26`, 64-character checksum |
 | `/` | Modern guide with "What do you need help with?" and no Journey tab |
 | `/api/universities` | 36 institutions |
 | `/api/programmes?university_id=1` | 20 Haaga-Helia English-taught degree offerings |
 | `/api/haaga/pilot` | 4 majors, 91 courses, 144 implementations |
 
-### Enable real AI generation
+### Option A — Google AI Studio Gemini API
+
+1. Sign in to [Google AI Studio](https://aistudio.google.com/apikey) and create a Gemini API key in a project you control.
+2. In Vercel → project → Settings → Environment Variables, add `GEMINI_API_KEY` for Production and Preview. Never send the key in chat or commit it.
+3. Redeploy after adding/changing environment variables. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`, which Google currently lists with free-tier input/output; check the rate limits shown for your project in AI Studio.
+4. Confirm `/api/health` reports `ai_mode: "gemini:gemini-3.5-flash-lite"` and a fresh chat answer reports `model: "gemini-3.5-flash-lite"`.
+5. If Gemini errors or hits its free quota, the app tries the existing Gateway credential as backup. Runtime Logs contain only sanitized `Gemini API returned HTTP ...` information, not the key.
+6. Review Google's terms: unpaid Gemini API inputs/outputs may be used to improve Google products. Keep the sensitive-data warning visible.
+
+### Option B — Vercel AI Gateway
 
 AI Gateway authentication is automatic on Vercel through OIDC, but Vercel requires team verification before the included monthly credit can be used.
 
@@ -60,9 +70,11 @@ Then test by hand:
 3. **Schools:** choose UAS → select Haaga-Helia from the dropdown → Business Information Technology appears → open it → choose a major such as Software Development → courses populate; official links open.
 4. **Other institution:** choose a research university such as Aalto → open a degree → generic official programme details dialog works.
 5. **Directory:** search and category chips work; Housing card opens the housing category.
-6. **AI Chat:** the page introduces **Student Buddy**. Ask a new question. After Vercel verification is complete, the answer badge says **AI generated** and the model is `openai/gpt-5-nano`; an identical repeated question may show **Cached AI answer**. Generated answers use numbered inline citations, and **Sources used** lists only the cited sources. The answer includes an AI-can-make-mistakes verification reminder. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
+6. **AI Chat:** the page introduces **Student Buddy**. Ask a new question. The answer badge says **AI generated** and shows the configured model — `gemini-3.5-flash-lite` when Google is configured, otherwise `openai/gpt-5-nano`. An identical repeated question may show **Cached AI answer**. Generated answers use numbered inline citations, and **Sources used** lists only the cited sources. On provider failure it instead says **Verified notes** and **Model temporarily unavailable**, and that reply is not cached.
 
-   Test the wider scope with questions such as “How do I apply for a degree?”, “Which universities offer business programmes?”, “Tell me about Haaga-Helia University of Applied Sciences”, “Which courses are in the Software Development major at ITBBA?” and “How much money do I need for a student residence permit?”. The first two should retrieve the official guidance/university profiles, the ITBBA question should cite the Peppi mapping, and the funds question should cite only Migri. Individual course mappings exist only for ITBBA; do not imply that every degree has course-level data.
+   Test the wider scope with questions such as “How do I apply for a degree?”, “Tell me about Haaga-Helia University of Applied Sciences”, “Which courses are in the Software Development major at ITBBA?” and “How much money do I need for a student residence permit?”. The application question should retrieve official guidance, the university question a complete profile, the ITBBA question the Peppi mapping, and the funds question only Migri.
+
+   “Which universities offer business programmes?” is a deterministic **Catalogue search**, not an LLM answer. It must show `model: "catalogue-search"`, list all 34 matching institutions (13 research universities + 21 UAS) and say 277 matching programmes out of 931. “Which universities offer English-taught master's programmes in business?” must apply the level filter across all records (currently 32 institutions, 164 programmes). Individual course mappings exist only for ITBBA; see [COURSE_COVERAGE.md](COURSE_COVERAGE.md).
 7. **Mobile:** open the deployed URL on a phone-width viewport; bottom navigation, cards, modal and tables remain usable.
 
 CLI smoke checks:

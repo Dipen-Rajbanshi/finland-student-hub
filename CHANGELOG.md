@@ -11,6 +11,20 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Collect pilot feedback after Vercel deployment.
 - Consider an optional donation/supporter feature without paywalling core guidance.
 
+## [0.7.0] - 2026-12-29
+
+### Added
+
+- Google AI Studio Gemini API provider (native `generateContent`), default `gemini-3.5-flash-lite` with minimal thinking. `GEMINI_API_KEY` makes Gemini primary; Vercel Gateway remains the backup and fallback provider. `/api/health` reports `gemini:<model>` or `gateway:<model>`.
+- Deterministic **Catalogue search** for broad institution-list questions. “Which universities offer business programmes?” now checks all 931 records and returns every matching institution — 34 institutions and 277 programmes for that query — rather than the earlier six-profile sample.
+- Degree-level filters (Bachelor's/Master's), UAS/research-university filters, per-institution match counts and explicit exhaustive-scope wording. Responses use model `catalogue-search`, a clear UI badge and one official catalogue citation.
+- [docs/COURSE_COVERAGE.md](docs/COURSE_COVERAGE.md): audit showing only ITBBA has verified course mappings; official national API links were empty across a 105-programme sample spanning all 36 institutions, so an all-institution course map requires per-institution connectors.
+
+### Changed
+
+- Updated documentation for Google AI Studio setup, free-tier data-use caveats and provider fallback behavior.
+- Course coverage was not fabricated or inferred: all other institutions remain degree-level until verified study-guide connectors exist.
+
 ## [0.6.1] - 2026-12-28
 
 ### Changed

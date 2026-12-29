@@ -19,6 +19,13 @@ AI_GATEWAY_MODEL = os.getenv("AI_GATEWAY_MODEL", "openai/gpt-5-nano")
 AI_GATEWAY_TIMEOUT = float(os.getenv("AI_GATEWAY_TIMEOUT", "90"))
 AI_GATEWAY_MAX_TOKENS = int(os.getenv("AI_GATEWAY_MAX_TOKENS", "1500"))
 AI_GATEWAY_REASONING_EFFORT = os.getenv("AI_GATEWAY_REASONING_EFFORT", "minimal").strip().lower()
+GEMINI_API_BASE = os.getenv("GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_TIMEOUT = float(os.getenv("GEMINI_TIMEOUT", "45"))
+GEMINI_MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS", "1500"))
+GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "minimal").strip().lower()
+AI_PROVIDER = os.getenv("AI_PROVIDER", "auto").strip().lower()
+CATALOGUE_META_PATH = Path(__file__).resolve().parents[2] / "data" / "catalogue_meta.json"
 
 # Bump this whenever the cache-key format changes so older rows stop matching.
 CACHE_SCHEMA_VERSION = "v4"
@@ -99,6 +106,7 @@ def _cache_namespace(conn: sqlite3.Connection) -> str:
 
 _TOKEN_ALIASES = {
     "application": "apply", "applications": "apply", "applying": "apply", "applied": "apply",
+    "businesses": "business", "studies": "study",
     "accept": "accept", "accepted": "accept", "accepting": "accept", "acceptance": "accept",
     "enrol": "enrol", "enroll": "enrol", "enrolled": "enrol", "enrolling": "enrol", "enrolment": "enrol", "enrollment": "enrol",
     "admission": "apply", "admissions": "apply",
@@ -362,8 +370,16 @@ def _remote_ai_enabled(token: str | None = None) -> bool:
     return bool(_gateway_credential(token)) and not disabled
 
 
+def _gemini_enabled() -> bool:
+    if AI_PROVIDER not in {"auto", "gemini", "google"}:
+        return False
+    return bool(os.getenv("GEMINI_API_KEY", "").strip())
+
+
 def configured_ai_mode(oidc_token: str | None = None) -> str:
     """Describe which answer engine the current deployment/request is configured to use."""
+    if _gemini_enabled():
+        return f"gemini:{GEMINI_MODEL}"
     if _remote_ai_enabled(oidc_token):
         return f"gateway:{AI_GATEWAY_MODEL}"
     if os.getenv("FSH_DISABLE_OLLAMA", "").strip().lower() in {"1", "true", "yes"}:
@@ -435,6 +451,63 @@ def _call_ai_gateway(
         return None
 
 
+def _call_gemini(question: str, residency: str, chunks: list[dict[str, Any]], api_key: str) -> str | None:
+    """Generate a grounded answer through Google AI Studio's Gemini REST API."""
+    key = api_key.strip()
+    if not key:
+        return None
+    payload: dict[str, Any] = {
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": _user_prompt(question, residency, chunks)}]}],
+        "generationConfig": {"maxOutputTokens": GEMINI_MAX_OUTPUT_TOKENS},
+    }
+    if GEMINI_THINKING_LEVEL:
+        payload["generationConfig"]["thinkingConfig"] = {"thinkingLevel": GEMINI_THINKING_LEVEL}
+    req = urllib.request.Request(
+        f"{GEMINI_API_BASE}/models/{GEMINI_MODEL}:generateContent",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "x-goog-api-key": key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "FinlandStudentHub/0.7",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        candidates = data.get("candidates") if isinstance(data, dict) else None
+        if not isinstance(candidates, list) or not candidates or not isinstance(candidates[0], dict):
+            return None
+        content = candidates[0].get("content")
+        parts = content.get("parts") if isinstance(content, dict) else None
+        if not isinstance(parts, list):
+            return None
+        texts = [
+            part.get("text", "")
+            for part in parts
+            if isinstance(part, dict) and not part.get("thought") and isinstance(part.get("text"), str)
+        ]
+        answer = "".join(texts).strip()
+        return answer or None
+    except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            raw = exc.read(2048).decode("utf-8", "replace")
+            parsed = json.loads(raw)
+            error = parsed.get("error", {}) if isinstance(parsed, dict) else {}
+            if isinstance(error, dict):
+                detail = f" status={str(error.get('status', ''))[:60]} message={str(error.get('message', ''))[:240]}"
+        except Exception:
+            pass
+        logger.warning("Gemini API returned HTTP %s%s", exc.code, detail)
+        return None
+    except (OSError, TimeoutError, ValueError, http.client.HTTPException) as exc:
+        logger.warning("Gemini API request failed: %s", type(exc).__name__)
+        return None
+
+
 def _call_ollama(question: str, residency: str, chunks: list[dict[str, Any]]) -> str | None:
     if os.getenv("FSH_DISABLE_OLLAMA", "").strip().lower() in {"1", "true", "yes"}:
         return None
@@ -492,16 +565,119 @@ def _citations_used_in_answer(answer: str, citations: list[dict[str, Any]]) -> t
     return _CITATION_MARKER.sub(replace, answer), [citations[number - 1] for number in ordered]
 
 
+_RANKING_STRUCTURAL = {
+    "about", "available", "bachelor", "best", "better", "college", "course", "degree", "education",
+    "english", "find", "finland", "finnish", "good", "higher", "institution", "level", "list",
+    "master", "name", "offer", "postgraduate", "programme", "recommend", "recommended", "research",
+    "school", "show", "study", "taught", "top", "types", "undergraduate", "universities", "university", "uas", "polytechnic",
+}
+
+
+def _catalogue_ranking_answer(conn: sqlite3.Connection, question: str) -> dict[str, Any] | None:
+    """Answer institution-list questions deterministically from every catalogue record."""
+    lower = question.lower().replace("\u2019", "'")
+    if not re.search(r"\b(universit(?:y|ies)|college|colleges|institution|institutions|uas|polytechnic|polytechnics)\b", lower):
+        if not re.search(r"\bwhere\b.*\bstudy\b", lower):
+            return None
+    if not re.search(r"\b(which|what|where|list|show|find|name|give|recommend|best|top)\b", lower):
+        return None
+    query_tokens = _token_counts(question)
+    field_tokens = sorted(token for token in query_tokens if token not in _RANKING_STRUCTURAL)
+    if not field_tokens:
+        return None
+    master = bool(re.search(r"\bmaster(?:'s|s)?\b|\bpostgraduate\b", lower))
+    bachelor = bool(re.search(r"\bbachelor(?:'s|s)?\b|\bundergraduate\b", lower))
+    level = None
+    if master and not bachelor:
+        level = {"master"}
+    elif bachelor and not master:
+        level = {"bachelor"}
+    uas_only = bool(re.search(r"\buas\b|universities of applied sciences|university of applied science|applied sciences", lower))
+    research_only = bool(re.search(r"\bresearch universit|\bresearch institutions\b", lower))
+    institution_type = "uas" if uas_only and not research_only else ("university" if research_only else None)
+    try:
+        rows = conn.execute(
+            """
+            SELECT p.title, p.description, p.degree_level, u.name, u.short_name, u.institution_type
+            FROM programmes p JOIN universities u ON u.id = p.university_id
+            """
+        ).fetchall()
+    except sqlite3.OperationalError:
+        return None
+    grouped: dict[tuple[str, str], dict[str, Any]] = {}
+    matched_count = 0
+    for row in rows:
+        if level and row["degree_level"] not in level:
+            continue
+        if institution_type and row["institution_type"] != institution_type:
+            continue
+        document_tokens = _token_counts(f"{row['title']} {row['description'] or ''}")
+        if not all(token in document_tokens for token in field_tokens):
+            continue
+        matched_count += 1
+        key = (row["name"], row["institution_type"])
+        if key not in grouped:
+            grouped[key] = {"name": row["name"], "count": 0}
+        grouped[key]["count"] += 1
+    if not grouped:
+        return None
+    meta = {}
+    try:
+        meta = json.loads(CATALOGUE_META_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    snapshot = meta.get("snapshot_date", "2026-12-26")
+    total_institutions = meta.get("institutions", 36)
+    total_programmes = meta.get("programmes", 931)
+    terms = " and ".join(f'"{token}"' for token in field_tokens)
+    level_label = "master's-level " if level == {"master"} else ("bachelor's-level " if level == {"bachelor"} else "")
+    type_label = "UAS" if institution_type == "uas" else ("research university" if institution_type == "university" else "")
+    scope = f" for {type_label} institutions" if type_label else ""
+    lines = [
+        f"Across the full verified catalogue snapshot ({snapshot}), {len(grouped)} institutions offer at least one English-taught {level_label}degree programme whose official title or description matches {terms}. I found {matched_count} matching programme(s) out of {total_programmes} degree offerings at {total_institutions} institutions.",
+        "",
+    ]
+    research = sorted((v["name"], v["count"]) for (name, kind), v in grouped.items() if kind == "university")
+    uas = sorted((name, v["count"]) for (name, kind), v in grouped.items() if kind == "uas")
+    if research:
+        lines.append(f"Research universities ({len(research)}):")
+        lines.extend(f"- {name} - {count} matching programme(s)" for name, count in research)
+        lines.append("")
+    if uas:
+        lines.append(f"Universities of applied sciences ({len(uas)}):")
+        lines.extend(f"- {name} - {count} matching programme(s)" for name, count in uas)
+        lines.append("")
+    lines.append(
+        f"This is an exhaustive match over the app's {total_programmes} English-taught degree records{scope}, not a ranked or selected sample. "
+        "It covers degree-level offerings only, matches programme titles/descriptions, and omits programmes taught only in Finnish or Swedish."
+    )
+    return {
+        "question": question,
+        "answer": "\n".join(lines),
+        "citations": [{
+            "topic": "Studyinfo - official degree catalogue snapshot",
+            "source_url": "https://opintopolku.fi/konfo/en/",
+            "last_verified": snapshot,
+        }],
+        "cached": False,
+        "model": "catalogue-search",
+    }
+
+
 def answer_question(
     conn: sqlite3.Connection,
     question: str,
     residency: str = "non_eu",
     gateway_token: str | None = None,
 ) -> dict[str, Any]:
+    ranking_answer = _catalogue_ranking_answer(conn, question)
+    if ranking_answer is not None:
+        return ranking_answer
     namespace = _cache_namespace(conn)
     credential = _gateway_credential(gateway_token)
-    use_gateway = _remote_ai_enabled(gateway_token)
-    active_model = AI_GATEWAY_MODEL if use_gateway else OLLAMA_MODEL
+    use_gemini = _gemini_enabled()
+    use_gateway = _remote_ai_enabled(gateway_token) and not use_gemini
+    active_model = GEMINI_MODEL if use_gemini else (AI_GATEWAY_MODEL if use_gateway else OLLAMA_MODEL)
     q_hash = _question_hash(question, residency, namespace, active_model)
 
     cached = conn.execute(
@@ -527,7 +703,28 @@ def answer_question(
         for c in chunks
     ]
 
-    if use_gateway:
+    if use_gemini:
+        llm_answer = _call_gemini(question, residency, chunks, os.getenv("GEMINI_API_KEY", ""))
+        engine = GEMINI_MODEL
+        if not llm_answer and _remote_ai_enabled(gateway_token):
+            # Keep the assistant useful if Gemini is temporarily unavailable or
+            # its free quota is exhausted; this uses the separate Gateway credit.
+            engine = AI_GATEWAY_MODEL
+            q_hash = _question_hash(question, residency, namespace, engine)
+            cached_backup = conn.execute(
+                "SELECT question, answer, citations_json FROM chat_cache WHERE question_hash = ?",
+                (q_hash,),
+            ).fetchone()
+            if cached_backup:
+                return {
+                    "question": cached_backup["question"],
+                    "answer": cached_backup["answer"],
+                    "citations": json.loads(cached_backup["citations_json"]),
+                    "cached": True,
+                    "model": AI_GATEWAY_MODEL,
+                }
+            llm_answer = _call_ai_gateway(question, residency, chunks, credential)
+    elif use_gateway:
         llm_answer = _call_ai_gateway(question, residency, chunks, credential)
         engine = AI_GATEWAY_MODEL
     else:

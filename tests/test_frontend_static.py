@@ -83,6 +83,8 @@ def test_schools_and_release_ui_hooks_are_present():
         "answer-meta",
         "chat-source-list",
         "Studyinfo - joint application",
+        "Complete match from verified catalogue",
+        "Catalogue search",
         "function onSchoolSelect",
         "function renderMajorExplorer",
         "function renderMajorCourse",

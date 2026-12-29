@@ -1240,6 +1240,7 @@
         }
         document.getElementById("chat-typing")?.remove();
         const isFallback = data.model === "fallback-kb";
+        const isCatalogueSearch = data.model === "catalogue-search";
         const topicLabels = {
           migri_funds: "Migri - residence permit funds",
           yths_fshs_fee: "YTHS/FSHS - student healthcare fee",
@@ -1261,9 +1262,9 @@
           return `<li><span class="source-index">${i + 1}</span><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(label)}</a><span class="chat-source-date">Verified ${esc(c.last_verified || "")}</span></li>`;
         }).join("");
         const answerHtml = esc(data.answer || data.detail || "Error").replace(/\[(\d+)\]/g, '<sup class="cite-ref">[$1]</sup>');
-        const answerLabel = isFallback ? "Verified notes" : (data.cached ? "Cached AI answer" : "AI generated");
-        const modelLabel = isFallback ? "Model temporarily unavailable" : (data.model || "n/a");
-        const verifyNote = isFallback ? "" : `<div class="meta" style="margin-top:6px;">AI can make mistakes. Verify against the cited official source.</div>`;
+        const answerLabel = isFallback ? "Verified notes" : (isCatalogueSearch ? "Catalogue search" : (data.cached ? "Cached AI answer" : "AI generated"));
+        const modelLabel = isFallback ? "Model temporarily unavailable" : (isCatalogueSearch ? "Complete match from verified catalogue" : (data.model || "n/a"));
+        const verifyNote = (isFallback || isCatalogueSearch) ? "" : `<div class="meta" style="margin-top:6px;">AI can make mistakes. Verify against the cited official source.</div>`;
         const sourcesHtml = cites ? `<div class="chat-sources"><div class="chat-sources-label">Sources used</div><ol class="chat-source-list">${cites}</ol></div>` : "";
         box.innerHTML += `
           <div class="msg">

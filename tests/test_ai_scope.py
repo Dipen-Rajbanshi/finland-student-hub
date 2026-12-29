@@ -96,3 +96,44 @@ def test_catalogue_change_invalidates_generated_answer_cache(tmp_path):
         assert before != after
     finally:
         conn.close()
+
+
+def test_business_university_answer_is_exhaustive_and_deterministic(scoped_conn):
+    result = rag.answer_question(scoped_conn, "Which universities offer business programmes?")
+    assert result["model"] == "catalogue-search"
+    assert result["cached"] is False
+    answer = result["answer"]
+    assert "34 institutions offer" in answer
+    assert "277 matching programme(s)" in answer
+    assert "Research universities (13):" in answer
+    assert "Universities of applied sciences (21):" in answer
+    # These were absent from the earlier top-six sample; they must now appear.
+    for institution in ["University of Vaasa", "Turku University of Applied Sciences", "LAB University of Applied Sciences"]:
+        assert institution in answer
+    assert "not a ranked or selected sample" in answer
+    assert result["citations"][0]["topic"] == "Studyinfo - official degree catalogue snapshot"
+    assert result["citations"][0]["last_verified"] == "2026-12-26"
+
+
+def test_master_level_ranking_filters_every_catalogue_record(scoped_conn):
+    result = rag.answer_question(scoped_conn, "Which universities offer English-taught master's programmes in business?")
+    assert result["model"] == "catalogue-search"
+    assert "32 institutions offer" in result["answer"]
+    assert "master's-level degree programme" in result["answer"]
+    assert "164 matching programme(s)" in result["answer"]
+    assert "Universities of applied sciences (19):" in result["answer"]
+
+
+def test_uas_ranking_lists_only_all_matching_uas(scoped_conn):
+    result = rag.answer_question(scoped_conn, "Which UAS offer engineering?")
+    assert result["model"] == "catalogue-search"
+    assert "19 institutions offer" in result["answer"]
+    assert "157 matching programme(s)" in result["answer"]
+    assert "Research universities" not in result["answer"]
+    assert "for UAS institutions" in result["answer"]
+    assert "Metropolia University of Applied Sciences" in result["answer"]
+
+
+def test_general_university_or_everyday_question_is_not_misrouted(scoped_conn):
+    assert rag._catalogue_ranking_answer(scoped_conn, "Which universities are in Finland?") is None
+    assert rag._catalogue_ranking_answer(scoped_conn, "How much money do I need for a student residence permit?") is None
